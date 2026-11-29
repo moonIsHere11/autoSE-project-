@@ -56,10 +56,12 @@ class CaseOutcome:
 def ensure_cobol_builds(pl: Pipeline) -> dict[str, CobolBinary]:
     if pl.cobol_bins:
         return pl.cobol_bins
-    items = [(pc.program.program_id, pc.pre) for pc in pl.active() if not pc.out_of_scope]
+    todo = [pc for pc in pl.active() if not pc.out_of_scope and pc.call_problem is None]
+    items = [(pc.program.program_id, pc.pre) for pc in todo]
+    links = {pc.program.program_id: pl.linked_sources(pc) for pc in todo}
     if items:
         pl.cobol_bins = build_all(pl.runner, pl.cfg.cobol, pl.ws_cobol, items, Path(pl.cfg.cache_dir),
-                                  str(pl.toolchain.get("gnucobol", "?")))
+                                  str(pl.toolchain.get("gnucobol", "?")), links=links)
     return pl.cobol_bins
 
 
@@ -161,7 +163,7 @@ def run_t1(pl: Pipeline, pc: ProgramCtx) -> TierResult:
                                          method="differential_testing")
     t1 = pl.cfg.t1
     fast = pl.req.mode == "fast"
-    pi = ProgramInputs.build(prog, pc.channels.accepts, pc.channels.files, analysis.literal_seeds(prog),
+    pi = ProgramInputs.build(prog, pc.channels.accepts, pc.channels.files, pl.callgraph.literal_seeds(prog.program_id),
                              bool(pc.nondeterminism))
     eff_seed = pl.effective_seed
     gen = Generator(pi, eff_seed, pl.req.mode, case_cap=t1.fast_case_cap if fast else t1.full_case_cap,

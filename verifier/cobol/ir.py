@@ -424,6 +424,23 @@ class Write(Stmt):
 
 
 @dataclass(eq=False)
+class CallArg:
+    ref: Ref
+    by: str  # reference | content
+
+
+@dataclass(eq=False)
+class Call(Stmt):
+    """CALL 'literal' [USING [BY REFERENCE | BY CONTENT] identifier ...] (static target only).
+
+    The interpreter runs the callee's IR: BY REFERENCE binds the callee's LINKAGE record to the
+    argument's bytes, BY CONTENT to a copy; afterwards the caller's RETURN-CODE is the callee's."""
+
+    target: str  # PROGRAM-ID of the callee (upper case)
+    args: list[CallArg]
+
+
+@dataclass(eq=False)
 class Unsupported(Stmt):
     construct: str
 
@@ -1957,6 +1974,45 @@ class StatementLowerer(Lowerer):
             raise LowerError("GOBACK RETURNING")
         return GoBack(loc, "GOBACK")
 
+    def _lower_call(self, st: Statement, loc: Loc) -> Stmt:
+        if st.branches:
+            raise LowerError("CALL ON EXCEPTION / ON OVERFLOW")
+        c = _Toks(st.tokens[1:])
+        t = c.next()
+        if t.kind == WORD:
+            raise LowerError(f"CALL identifier {t.up} (dynamic CALL)")
+        if t.kind != STR:
+            raise LowerError(f"CALL {t.text}")
+        target = t.value.strip().upper()
+        args: list[CallArg] = []
+        if c.accept("USING"):
+            by = "reference"
+            while not c.eof() and not c.at("RETURNING", "GIVING"):
+                c.accept("BY")
+                if c.accept("REFERENCE"):
+                    by = "reference"
+                    continue
+                if c.accept("CONTENT"):
+                    by = "content"
+                    continue
+                if c.at("VALUE"):
+                    raise LowerError("CALL ... USING BY VALUE")
+                if c.at("OMITTED"):
+                    raise LowerError("CALL ... USING OMITTED")
+                if c.at("ADDRESS", "LENGTH"):
+                    raise LowerError(f"CALL ... USING {c.next().up} OF")
+                e = self.operand(c)
+                if not isinstance(e, Ref):
+                    raise LowerError("CALL ... USING a literal")
+                if e.refmod is not None:
+                    raise LowerError("CALL ... USING a reference-modified item")
+                if e.item is self.return_code:
+                    raise LowerError("CALL ... USING RETURN-CODE")
+                args.append(CallArg(e, by))
+        if not c.eof():
+            raise LowerError(f"CALL ... {c.next().up}")  # RETURNING / GIVING / anything unexpected
+        return Call(loc, "CALL", target, args)
+
     def _lower_go(self, st: Statement, loc: Loc) -> Stmt:
         c = _Toks(st.tokens[1:])
         c.accept("TO")
@@ -2191,8 +2247,7 @@ def _program_issues(prog: Program, lw: StatementLowerer) -> list[str]:
     issues = [f"program {r}" for r in out_of_scope(prog)]
     if prog.parse_errors:
         issues.append(f"parse errors: {prog.parse_errors[0]}")
-    if prog.linkage or prog.using:
-        issues.append("LINKAGE SECTION / PROCEDURE DIVISION USING")
+    issues.extend(_linkage_issues(prog))
     if prog.local_storage:
         issues.append("LOCAL-STORAGE SECTION")
     if any(f.startswith("DECLARATIVES") for f in prog.features):
@@ -2240,6 +2295,25 @@ def _program_issues(prog: Program, lw: StatementLowerer) -> list[str]:
         if fd.kind != "FD":
             issues.append(f"{fd.kind} {fd.name}")
     return sorted(set(issues), key=issues.index)
+
+
+def _linkage_issues(prog: Program) -> list[str]:
+    """A subprogram is modelled when every LINKAGE record is a USING parameter (BY REFERENCE): the
+    interpreter binds each one to the caller's argument storage on CALL."""
+    issues = [f for f in prog.features if f.startswith("PROCEDURE DIVISION")]  # BY VALUE / RETURNING
+    records = {r.name: r for r in prog.linkage}
+    for name in prog.using:
+        rec = records.get(name)
+        if rec is None or rec.level not in (1, 77):
+            issues.append(f"PROCEDURE DIVISION USING {name}: not a LINKAGE SECTION 01/77 item")
+    for rec in prog.linkage:
+        if rec.name not in prog.using:
+            issues.append(f"LINKAGE item {rec.name} is not a PROCEDURE DIVISION USING parameter")
+        if rec.redefines:
+            issues.append(f"LINKAGE item {rec.name} REDEFINES {rec.redefines}")
+    if len(set(prog.using)) != len(prog.using):
+        issues.append("PROCEDURE DIVISION USING names an item twice")
+    return issues
 
 
 def _value_ok(it: DataItem) -> bool:
@@ -2321,6 +2395,8 @@ def _local_reason(ir: IrProgram, p: IrParagraph) -> str | None:
             return f"PERFORM of a section at {s.loc.file}:{s.loc.line}"
         if isinstance(s, ExitStmt) and s.kind in ("section", "program"):
             return f"EXIT {s.kind.upper()} at {s.loc.file}:{s.loc.line}"
+        if isinstance(s, Call):  # the callee is not modelled inside JBMC
+            return f"CALL {s.target} at {s.loc.file}:{s.loc.line}: covered by T1 with linked callees"
     return None
 
 
@@ -2352,6 +2428,8 @@ __all__ = [
     "Bin",
     "BoolConst",
     "Branch",
+    "Call",
+    "CallArg",
     "ClassTest",
     "Close",
     "Cond",

@@ -16,8 +16,16 @@ Findings and probes are documented in docs/spikes/S7.md. Anything the model cann
 `InterpUnsupported` (a model limitation, never a guess).
 
 Entry points:
-    run_program(ir, stdin=b"", files={}, args=[], env={}) -> ProgramResult
+    run_program(ir, stdin=b"", files={}, args=[], env={}, programs={}) -> ProgramResult
     run_paragraph(ir, name, values={}) -> ParagraphResult
+
+Inter-program CALL (`I.Call`, static literal targets; `programs` maps PROGRAM-ID -> IR), as measured
+with GnuCOBOL 3.2: each CALLed program gets one storage instance per run (WORKING-STORAGE persists
+across CALLs); its LINKAGE records are bound to the caller's argument bytes (BY REFERENCE) or to a
+copy of them (BY CONTENT); RETURN-CODE is per program (starts at 0, persists across CALLs, is NOT
+reset on entry) and the caller's RETURN-CODE is set to the callee's on return; GOBACK, EXIT PROGRAM
+and running past the last paragraph return to the caller; STOP RUN in a callee ends the run with the
+callee's RETURN-CODE; EXIT PROGRAM in the main program does nothing.
 """
 
 from __future__ import annotations
@@ -44,6 +52,14 @@ class CobolRuntimeError(Exception):
 
 class _StopRun(Exception):
     pass
+
+
+class _FallOff(_StopRun):
+    """Execution ran past the last paragraph: ends a main program, returns from a CALLed one."""
+
+
+class _GoBack(Exception):
+    """GOBACK / EXIT PROGRAM in a CALLed program: return to the caller."""
 
 
 class _GoTo(Exception):
@@ -1730,26 +1746,45 @@ STATEMENT_LIMIT = 5_000_000
 
 class Machine:
     def __init__(self, ir: I.IrProgram, stdin: bytes = b"", files: dict[str, bytes] | None = None,
-                 env: dict[str, str] | None = None, statement_limit: int = STATEMENT_LIMIT) -> None:
+                 env: dict[str, str] | None = None, statement_limit: int = STATEMENT_LIMIT,
+                 programs: dict[str, I.IrProgram] | None = None, root: Machine | None = None,
+                 standalone_linkage: bool = False) -> None:
+        """`root` is the run's main program when this machine is a CALLed program (it shares the
+        run's stdin, stdout/stderr, files and statement budget). `standalone_linkage` gives LINKAGE
+        records their own storage (paragraph runs of a subprogram, outside any CALL)."""
         reason = ir.interpretability()
         if reason is not None:
             raise InterpUnsupported(reason)
         self.ir = ir
         self.prog = ir.program
         self.rt = Rt()
-        self.stdin = Stdin(stdin)
-        self.out = bytearray()
-        self.err = bytearray()
-        self.fs: dict[str, bytearray] = {k: bytearray(v) for k, v in (files or {}).items()}
-        self.env = dict(env or {})
+        self.root: Machine = root or self
+        if root is None:
+            self.stdin = Stdin(stdin)
+            self.out = bytearray()
+            self.err = bytearray()
+            self.fs: dict[str, bytearray] = {k: bytearray(v) for k, v in (files or {}).items()}
+            self.env = dict(env or {})
+        else:
+            self.stdin, self.out, self.err, self.fs, self.env = root.stdin, root.out, root.err, root.fs, root.env
         self.statement_limit = statement_limit
         self.count = 0
+        self.programs: dict[str, I.IrProgram] = dict(programs or {})
+        self.instances: dict[str, Machine] = {}  # (root only) CALLed programs' storage, one per run
+        self.active: set[str] = set()  # (root only) programs currently executing a CALL
+        self.stop_rc: int | None = None  # (root only) RETURN-CODE of the program that ran STOP RUN
+        self.called = False  # running as a CALLed program
         self.size_error_lines: list[int] = []
         self.buffers: dict[int, bytearray] = {}
+        self.bases: dict[int, int] = {}  # LINKAGE record -> offset of the bound argument in its buffer
         self._attr_cache: dict[int, Attr] = {}
         self._lit_cache: dict[int, F] = {}
         self.dconst: dict[tuple[str, int, int], Dec] = {}
         self._setup_storage()
+        if standalone_linkage:
+            for r in self.prog.linkage:
+                self.buffers[id(r)] = bytearray(r.size)
+                self._init_storage(r, self.buffers[id(r)], 0)
         self.files: dict[str, FileState] = {}
         self._setup_files()
         self.return_code_field = F(bytearray(4), 0, 4, item_attr(ir.return_code))
@@ -1865,8 +1900,11 @@ class Machine:
         root = self.root_of(item)
         buf = self.buffers.get(id(root))
         if buf is None:
-            raise InterpUnsupported(f"no storage for {item.name}")
-        off = item.offset
+            raise InterpUnsupported(f"no storage for {item.name}" + (" (LINKAGE item not bound by a CALL)"
+                                                                     if any(root is r for r in self.prog.linkage)
+                                                                     else ""))
+        base = self.bases.get(id(root), 0)
+        off = base + item.offset
         if ref.subs:
             dims: list[DataItem] = []
             cur: DataItem | None = item
@@ -1890,7 +1928,8 @@ class Machine:
             a = Attr(T_ALNUM)
             if size <= 0:
                 raise InterpUnsupported(f"reference modification of {item.name} with length {size}")
-        if off < 0 or off + size > len(buf):
+        lo, hi = (base, base + root.size) if id(root) in self.bases else (0, len(buf))
+        if off < lo or off + size > hi:
             raise InterpUnsupported(f"subscript/reference modification of {item.name} outside its record")
         return F(buf, off, size, a)
 
@@ -2030,8 +2069,9 @@ class Machine:
 
     # ---- statements -------------------------------------------------------------------------
     def tick(self) -> None:
-        self.count += 1
-        if self.count > self.statement_limit:
+        r = self.root
+        r.count += 1
+        if r.count > r.statement_limit:
             raise InterpUnsupported("statement limit exceeded (the program may loop forever)")
 
     def exec_block(self, stmts: list[I.Stmt]) -> None:
@@ -2449,7 +2489,7 @@ class Machine:
             if last_in_section and end == ("section", p.section):
                 return
             i += 1
-        raise _StopRun()
+        raise _FallOff()
 
     def x_goto(self, s: I.GoTo) -> None:
         raise _GoTo(s.target)
@@ -2466,13 +2506,74 @@ class Machine:
             raise _ExitParagraph(True)
         if s.kind in ("perform", "perform-cycle"):
             raise _ExitPerform(s.kind == "perform-cycle")
+        if s.kind == "program":  # returns from a CALLed program; does nothing in the main program
+            if self.called:
+                raise _GoBack()
+            return
         raise InterpUnsupported(f"EXIT {s.kind.upper()}")
 
     def x_stop(self, s: I.StopRun) -> None:
+        self.root.stop_rc = self.return_code()  # the run ends with this program's RETURN-CODE
         raise _StopRun()
 
     def x_goback(self, s: I.GoBack) -> None:
+        if self.called:
+            raise _GoBack()
         raise _StopRun()
+
+    def x_call(self, s: I.Call) -> None:
+        root = self.root
+        callee_ir = root.programs.get(s.target)
+        if callee_ir is None:
+            raise InterpUnsupported(f"CALL {s.target}: the program is not available to the model")
+        if s.target in root.active or s.target == root.prog.program_id:
+            raise InterpUnsupported(f"CALL {s.target}: recursive CALL of an active program")
+        callee = root.instances.get(s.target)
+        if callee is None:
+            callee = self._new_callee(s.target, callee_ir)
+        params = callee.prog.using
+        if len(s.args) < len(params):
+            raise InterpUnsupported(f"CALL {s.target} passes {len(s.args)} argument(s) for {len(params)} "
+                                    "USING parameter(s)")
+        records = {r.name: r for r in callee.prog.linkage}
+        for arg, name in zip(s.args, params, strict=False):  # extra arguments are ignored
+            rec = records[name]
+            f = self.field(arg.ref)
+            if rec.size > f.size:
+                raise InterpUnsupported(f"CALL {s.target}: argument {arg.ref} ({f.size} bytes) is shorter than "
+                                        f"LINKAGE item {name} ({rec.size} bytes)")
+            if arg.by == "content":
+                callee.buffers[id(rec)] = bytearray(f.b[f.o: f.o + f.size])
+                callee.bases[id(rec)] = 0
+            else:
+                callee.buffers[id(rec)] = f.b
+                callee.bases[id(rec)] = f.o
+        root.active.add(s.target)
+        callee.called = True
+        callee.frames = []
+        try:
+            if callee.paras:
+                callee.run_from(0, None)
+        except (_GoBack, _FallOff):
+            pass
+        finally:
+            root.active.discard(s.target)
+            callee.called = False
+        self.return_code_field.b[:] = callee.return_code_field.b  # RETURN-CODE = the callee's
+
+    def _new_callee(self, pid: str, callee_ir: I.IrProgram) -> Machine:
+        root = self.root
+        try:
+            callee = Machine(callee_ir, root=root)
+        except InterpUnsupported as exc:
+            raise InterpUnsupported(f"CALL {pid}: {exc}") from exc
+        for other in [root, *root.instances.values()]:
+            shared = {f.path for f in other.files.values()} & {f.path for f in callee.files.values()}
+            if shared:
+                raise InterpUnsupported(f"programs {other.prog.program_id} and {pid} both use file "
+                                        f"{sorted(shared)[0]} (shared file buffers are not modelled)")
+        root.instances[pid] = callee
+        return callee
 
     def x_setcond(self, s: I.SetCond) -> None:
         for cn in s.conds:
@@ -2899,7 +3000,8 @@ class Machine:
         for r in self.prog.records():
             buf = self.buffers.get(id(r))
             if buf is not None:
-                out[_record_key(r)] = bytes(buf[: r.size])
+                base = self.bases.get(id(r), 0)
+                out[_record_key(r)] = bytes(buf[base: base + r.size])
         out["RETURN-CODE"] = bytes(self.return_code_field.b)
         return out
 
@@ -3041,6 +3143,7 @@ _DISPATCH: dict[type, Callable[[Machine, Any], None]] = {
     I.ExitStmt: Machine.x_exit,
     I.StopRun: Machine.x_stop,
     I.GoBack: Machine.x_goback,
+    I.Call: Machine.x_call,
     I.SetCond: Machine.x_setcond,
     I.Initialize: Machine.x_initialize,
     I.Display: Machine.x_display,
@@ -3225,11 +3328,14 @@ def _add_bcd(rt: Rt, fdst: F, fsrc1: F, fsrc2: F, opt: int, op: str) -> int:
 # =============================================================================================
 def run_program(ir: I.IrProgram, stdin: bytes = b"", files: dict[str, bytes] | None = None,
                 args: list[str] | None = None, env: dict[str, str] | None = None,
-                statement_limit: int = STATEMENT_LIMIT) -> ProgramResult:
-    """Run a whole program like the GnuCOBOL binary (cwd holds `files`; result has every file)."""
+                statement_limit: int = STATEMENT_LIMIT,
+                programs: dict[str, I.IrProgram] | None = None) -> ProgramResult:
+    """Run a whole program like the GnuCOBOL binary (cwd holds `files`; result has every file).
+
+    `programs` (PROGRAM-ID -> IR) are the programs a CALL can reach (linked into the executable)."""
     if args:
         raise InterpUnsupported("command-line arguments are not modelled")
-    m = Machine(ir, stdin, files, env, statement_limit)
+    m = Machine(ir, stdin, files, env, statement_limit, programs=programs)
     error: str | None = None
     try:
         if m.paras:
@@ -3238,9 +3344,9 @@ def run_program(ir: I.IrProgram, stdin: bytes = b"", files: dict[str, bytes] | N
         pass
     except CobolRuntimeError as exc:
         error = str(exc)
-    except (_GoTo, _ExitPerform, _ExitParagraph) as exc:
+    except (_GoTo, _ExitPerform, _ExitParagraph, _GoBack) as exc:
         raise InterpUnsupported(f"control transfer {type(exc).__name__} outside its context") from exc
-    rc = m.return_code() if error is None else 1
+    rc = (m.stop_rc if m.stop_rc is not None else m.return_code()) if error is None else 1
     return ProgramResult(bytes(m.out), bytes(m.err), rc & 0xFF, {k: bytes(v) for k, v in m.fs.items()},
                          error, m.count)
 
@@ -3255,7 +3361,7 @@ def run_paragraph(ir: I.IrProgram, name: str, values: dict[str, str] | None = No
     value text, stored with the exact encoding of that item's PICTURE/USAGE)."""
     from verifier.inputs.encode import decode_elementary, encode_elementary
 
-    m = Machine(ir, b"", {}, {}, statement_limit)
+    m = Machine(ir, b"", {}, {}, statement_limit, standalone_linkage=True)
     p = ir.paragraph(name)
     if p is None or _implicit(p):
         raise InterpUnsupported(f"no paragraph {name}")

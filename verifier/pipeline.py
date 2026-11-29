@@ -15,7 +15,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from verifier.cobol import analysis
+from verifier.cobol import analysis, ir
+from verifier.cobol.calls import CallClosure, CallGraph
 from verifier.cobol.gnucobol import CobolBinary
 from verifier.cobol.lexer import Token, tokenize
 from verifier.cobol.parser import ParseError, parse_source
@@ -87,6 +88,11 @@ class ProgramCtx:
     unit_tiers: dict[str, dict[str, TierResult]] = field(default_factory=dict)
     integrity_clean: bool = True
     selected_paragraphs: list[str] = field(default_factory=list)
+    calls: CallClosure | None = None  # programs linked into this program's oracle (literal CALLs)
+
+    @property
+    def call_problem(self) -> str | None:
+        return self.calls.problem() if self.calls is not None else None
 
 
 def optional(module: str, attr: str) -> Any:
@@ -164,6 +170,8 @@ class Pipeline:
         self.selected = [f"T{t}" for t in req.selected_tiers()]
         self.toolchain: dict[str, Any] = {}
         self.cobol_bins: dict[str, CobolBinary] = {}
+        self.callgraph = CallGraph([])
+        self._ir_cache: dict[str, ir.IrProgram | None] = {}
 
     @property
     def iteration(self) -> int:
@@ -246,6 +254,9 @@ class Pipeline:
                 ctx.nondeterminism = analysis.nondeterminism(prog)
                 ctx.channels = analysis.channels(prog)
                 self.programs.append(ctx)
+        self.callgraph = CallGraph([pc.program for pc in self.programs])
+        for pc in self.programs:
+            pc.calls = self.callgraph.closure(pc.program.program_id)
         self._select_units()
         self.timings["frontend"] = time.monotonic() - start
 
@@ -263,6 +274,28 @@ class Pipeline:
 
     def active(self) -> list[ProgramCtx]:
         return [pc for pc in self.programs if pc.selected_paragraphs]
+
+    def program_ctx(self, pid: str) -> ProgramCtx | None:
+        return next((pc for pc in self.programs if pc.program.program_id == pid), None)
+
+    def ir_program(self, pc: ProgramCtx) -> ir.IrProgram | None:
+        """The program's IR (lowered once per run); None when the lowering itself fails."""
+        pid = pc.program.program_id
+        if pid not in self._ir_cache:
+            try:
+                self._ir_cache[pid] = ir.lower_program(pc.program)
+            except Exception:  # our model failed; callers report it, never the candidate's fault
+                self._ir_cache[pid] = None
+        return self._ir_cache[pid]
+
+    def linked_sources(self, pc: ProgramCtx) -> list[Preprocessed]:
+        """Preprocessed sources of the programs `pc` CALLs (transitively), linked into its oracle."""
+        out: list[Preprocessed] = []
+        for pid in pc.calls.callees if pc.calls is not None else []:
+            callee = self.program_ctx(pid)
+            if callee is not None and callee.pre.source_rel not in {p.source_rel for p in [pc.pre, *out]}:
+                out.append(callee.pre)
+        return out
 
     def target_index(self) -> None:
         start = time.monotonic()
@@ -329,6 +362,8 @@ class Pipeline:
     def _gate_t1(self, pc: ProgramCtx) -> TierResult | None:
         if pc.out_of_scope:
             return TierResult.not_applicable("; ".join(pc.out_of_scope))
+        if pc.call_problem is not None:
+            return TierResult.not_applicable(pc.call_problem)
         t0 = pc.tiers.get("T0")
         if t0 is not None and t0.sub.get("T0a") is not None and t0.sub["T0a"].status != Status.PASS:
             return TierResult.skipped(f"gated by T0a build {t0.sub['T0a'].status.value}")
@@ -344,6 +379,8 @@ class Pipeline:
     def _gate_t2_t3(self, pc: ProgramCtx) -> TierResult | None:
         if pc.out_of_scope:
             return TierResult.not_applicable("; ".join(pc.out_of_scope))
+        if pc.call_problem is not None:
+            return TierResult.not_applicable(pc.call_problem)
         if not self.cfg.gating:
             return self._build_gate(pc)
         for k in ("T0", "T1"):

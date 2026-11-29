@@ -24,7 +24,6 @@ import time
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from verifier.cobol import analysis
 from verifier.cobol.datadiv import DataItem
 from verifier.inputs.encode import from_scaled
 from verifier.inputs.strategies import Generator, ProgramInputs, minimal_text
@@ -149,7 +148,7 @@ def run_t2a(pl: Pipeline, pc: ProgramCtx) -> TierResult:
     fast = pl.req.mode == "fast"
     limit = pl.cfg.t2.exhaustive_limit_fast if fast else pl.cfg.t2.exhaustive_limit
     assert pc.channels is not None and pc.resolved is not None
-    pi = ProgramInputs.build(prog, pc.channels.accepts, pc.channels.files, analysis.literal_seeds(prog),
+    pi = ProgramInputs.build(prog, pc.channels.accepts, pc.channels.files, pl.callgraph.literal_seeds(prog.program_id),
                              bool(pc.nondeterminism))
     dom = input_domain(pi, limit)
     if isinstance(dom, NotApplicable):

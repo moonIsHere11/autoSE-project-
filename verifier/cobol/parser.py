@@ -377,9 +377,13 @@ class _ProcedureParser:
         cur.next()  # DIVISION
         while not cur.eof() and cur.peek().kind != PERIOD:  # type: ignore[union-attr]
             hdr = cur.next()
+            if hdr.is_word("RETURNING"):
+                self.prog.add_feature("PROCEDURE DIVISION RETURNING", hdr.line)
             if hdr.is_word("USING"):
                 while not cur.eof() and cur.peek().kind == WORD and not cur.at_word("RETURNING"):  # type: ignore[union-attr]
                     w = cur.next()
+                    if w.up in ("VALUE", "CONTENT"):
+                        self.prog.add_feature(f"PROCEDURE DIVISION USING BY {w.up}", w.line)
                     if w.up not in ("BY", "REFERENCE", "VALUE", "CONTENT"):
                         self.prog.using.append(w.up)
         if not cur.eof():
