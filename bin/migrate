@@ -1,0 +1,4 @@
+#!/bin/sh
+# bin/migrate: COBOL directory -> KB -> plan -> orchestrated, verified Java (see migrate/cli.py).
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m migrate.cli "$@"
