@@ -76,6 +76,18 @@ bin/migrate run demo/estate --out /tmp/demo-run --llm replay:demo/replay --notes
 The replay stand-in drives the same tools a model would; the KB, plan, worktrees, verifier (including the
 counterexample that catches each planted bug), merges and report are all real. The report labels replay runs.
 
+Last run (about 12 minutes, 3 workers):
+- **Packages:** 9 of 10 merged; MEMBSYNC skipped (EXEC SQL).
+- **Plan:** 3 modules, 2 waves. FEECALC comes before its callers FEEASSES and STMTGEN.
+- **Planted bugs:**
+  - FEECALC: caught through the subprogram driver (interest -00000.02 expected, -00000.01 actual).
+  - LOANAGE: caught by differential testing (RETURN-CODE 8 expected, 0 actual).
+  - Both were repaired and re-verified.
+- **Module gates:** 3 of 3 green.
+- **Paragraphs:** 55 in total; 15 proven (complete JBMC bounds), 40 tested (I/O, CALL, division, ROUNDED
+  multiplication timeouts).
+- **Composition:** FEEASSES and STMTGEN are composed: they were tested with the verified FEECALC linked on both sides.
+
 ## Files
 `project.py` run directory + state · `notes.py` · `kbstage.py` Phase 0 + scope + KB facts + overlay ·
 `planstage.py` · `conventions.py` frozen decisions · `scaffold.py` wave 0 · `gitops.py` · `gate.py` +

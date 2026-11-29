@@ -86,7 +86,8 @@ def render_html(p: Project, ledger: dict) -> str:
            f"<span style='font-size:15px;color:var(--mute)'> / {len(pk)}</span></div></div>",
            f"<div class=card><div class=k>Paragraphs with a proof</div><div class=v>{totals['proven'] + totals['bounded']}"
            f"<span style='font-size:15px;color:var(--mute)'> / {n}</span></div></div>",
-           f"<div class=card><div class=k>Counterexamples found &amp; fixed</div><div class=v>{len(cex)}</div></div>",
+           f"<div class=card><div class=k>Counterexample repair rounds</div><div class=v>"
+           f"{len({(w, c.get('sid')) for w, c in cex})}</div></div>",
            f"<div class=card><div class=k>Module gates green</div><div class=v>"
            f"{sum(1 for m in ledger['modules'].values() if m['gate'] == 'green')}"
            f"<span style='font-size:15px;color:var(--mute)'> / {len(ledger['modules'])}</span></div></div>",

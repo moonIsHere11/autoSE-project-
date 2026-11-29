@@ -230,7 +230,7 @@ class Orchestrator:
             self.say(f"[module {module_id}] module gate: re-verifying {len(programs)} program(s) on main "
                      f"(tier {tier}) ...")
             res = self.gate.check(f"module-{module_id}", programs, self.repo.path, tier=tier)
-            complete = all(s == "merged" for s in statuses)
+            complete = all(s in ("merged", "skipped") for s in statuses)  # skipped = out of scope by design
             entry = {"status": res.status, "sid": res.sid, "summary": res.summary, "report": res.report,
                      "programs": programs, "complete": complete}
             self.p.update_state(lambda s, m=module_id, e=entry: s.setdefault("modules", {}).update({m: e}))

@@ -100,18 +100,19 @@ class KbFacts:
         """program -> reason it cannot be migrated and verified; in-scope programs are absent."""
         out = {}
         for pid, f in self.program_files().items():
-            status = f.get("parse_status")
-            if status not in (None, "strict"):
-                out[pid] = f"not accepted by the strict COBOL front end ({status}: {(f.get('parse_reason') or '')[:120]})"
-                continue
             try:
                 text = self.source_file(pid).read_text(errors="replace")
             except OSError:
+                text = None
+            reasons = [why for rx, why in OUT_OF_SCOPE if text and rx.search(text)]
+            status = f.get("parse_status")
+            if text is None and status in (None, "strict"):
                 out[pid] = "source file missing"
-                continue
-            reasons = [why for rx, why in OUT_OF_SCOPE if rx.search(text)]
-            if reasons:
+            elif reasons:
                 out[pid] = ", ".join(reasons)
+            elif status not in (None, "strict"):
+                why = (f.get("parse_reason") or "").split("; tolerant analyser")[0][:160]
+                out[pid] = f"not accepted by the strict COBOL front end ({why})"
         return out
 
     # ---- per-program facts for agents ----

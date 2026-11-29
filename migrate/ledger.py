@@ -108,6 +108,7 @@ def render_report(p: Project, ledger: dict) -> str:
     totals = ledger["totals"]
     n = sum(totals.values())
     cex = sum(len(v.get("counterexamples") or []) for v in pk.values())
+    rounds = sum(len({c.get("sid") for c in v.get("counterexamples") or []}) for v in pk.values())
     tokens = [v.get("usage") or {} for v in pk.values()]
     L = ["# Migration report", "",
          f"Input `{p.config['run'].get('input', '?')}` -> `{p.migrated}` (branch `main`: verified code only). "
@@ -122,7 +123,7 @@ def render_report(p: Project, ledger: dict) -> str:
          f"| Paragraphs verified | {n}: proven {totals['proven']} ({_pct(totals['proven'], n)}), bounded "
          f"{totals['bounded']} ({_pct(totals['bounded'], n)}), tested {totals['tested']} ({_pct(totals['tested'], n)}), "
          f"unchecked {totals['unchecked']} |",
-         f"| Counterexamples found and fixed | {cex} |",
+         f"| Repair rounds (red submission with a counterexample, then fixed) | {rounds} ({cex} distinct failure signatures) |",
          f"| Module gates | {', '.join(f'{m}: {v['gate'] or 'not run'}' for m, v in ledger['modules'].items())} |",
          f"| LLM tokens | in {sum(t.get('tokens_in', 0) for t in tokens):,}, out {sum(t.get('tokens_out', 0) for t in tokens):,} |",
          "", "## What the levels mean", "",
