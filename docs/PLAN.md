@@ -33,12 +33,12 @@ Each milestone ends with tests green, `make selftest`, RESULTS.md and a PROGRESS
 - [x] mutation operators (verifier/mutation, Java/Python/Go) + `make selftest` (tools/selftest.py)
 
 ## M3 — cheap breadth
-- [ ] Python and Go packs: T0 + T1 — code exists, **deferred** (Java-only scope, 6 Nov); not re-validated
+- [x] Python and Go packs: T0 + T1 (+ T2a) — validated 29 Nov: 0 false positives on 6 programs each; T1u against the validated COBOL model
 - [x] T2a exhaustive small-domain proofs (all languages)
 
 ## M4 — Java T2b
 - [x] runtime library `cobolrt` (Java, Python, Go) + RUNTIME_API.md + differential property tests vs GnuCOBOL (10,000 cases, 0 mismatches)
-- [ ] OpenJML ESC on the Java runtime core (script broken — LIMITATIONS.md)
+- [~] OpenJML ESC on the Java runtime core — runs since 29 Nov: 37/57 methods verified, rest annotation gaps (LIMITATIONS.md)
 - [x] semantics golden suite `tests/semantics/` (25 programs)
 - [x] subset parser → IR, interpreter, dataflow
 - [x] Java reference emitter, validation gate, JBMC harness, vacuity + mutation sanity, T1u — works; few units eligible (LIMITATIONS.md)
@@ -48,6 +48,7 @@ Each milestone ends with tests green, `make selftest`, RESULTS.md and a PROGRESS
 - [x] JML insertion + OpenJML ESC; loop-invariant hook (hint file `.verifier/invariants.json`; no automatic PERFORM VARYING invariants yet)
 
 ## M6 — wider coverage, integration
-- [ ] Python T2b/T3 via CrossHair; optional Go T1.5 fuzzing — deferred
-- [ ] integration with teammates' manifests/bundles — not started
+- [ ] Python T2b/T3 via CrossHair; optional Go T1.5 fuzzing — not done (Python/Go have T1u instead, D26)
+- [x] integration with the teammates' Phase 0 and adapter (java/python/go chain, `tools.chain_demo`; 29 Nov)
+- [ ] evaluation teammate's held-out bundles at scale
 - [x] RESULTS.md with self-test numbers (Java)

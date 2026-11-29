@@ -46,11 +46,17 @@ It never translates anything and never uses AI. Real COBOL (GnuCOBOL 3.2) is alw
 * **Every FAIL** comes with an exact input you can re-run. A crash or a missing tool is never a PASS.
   Unfinished parts are labelled STUB or NOT_APPLICABLE with the reason.
 
-## Measured results
+## Measured results (full tables in `RESULTS.md`)
 
-See `RESULTS.md` for the numbers.
-* **False alarms on the correct translations:** 0 in Java (14 programs), Python (6) and Go (6).
-* **Planted bugs caught:** see `RESULTS.md`; this round covers all bug types.
+| | Java | Python | Go |
+|---|---|---|---|
+| False alarms on correct translations | **0** (14 programs) | **0** (6 programs) | **0** (6 programs) |
+| Planted bugs caught | 75% (41/55) | 75% (18/24) | 88% (21/24) |
+| …counting only bugs that change behaviour | **80%** | **90%** | **91%** |
+| Paragraphs with a real proof (level 2–3) | 18 of 101 | 16 of 39 | 16 of 39 |
+
+"Bugs that change behaviour": some planted bugs were *proven* harmless, because trying every possible input gave
+the same output as real COBOL. No checker could ever catch those.
 
 ## What is not done
 
