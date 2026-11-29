@@ -219,7 +219,7 @@ def _unit(pl: Pipeline, pc: ProgramCtx, pt: ProgramT2b, para: str) -> tuple[Tier
         return t1u, TierResult.error(f"JBMC {eq.verdict}: {'; '.join(eq.errors)[:500]}", METHOD)
     # ---- vacuity ------------------------------------------------------------------------------------
     reach = jbmc.run_jbmc(_jbmc_runner(pl), pt.work, cp, h.qualified_harness, h.reach_function, unwind=k, timeout_s=tmo,
-                          tag=f"{slug}_reach", extra_mounts=mounts)
+                          tag=f"{slug}_reach", extra_mounts=mounts, trace=False)  # verdict only (memory)
     reach_ok = reach.verdict in ("COUNTEREXAMPLE", "BOUND_INSUFFICIENT") and any(
         f.kind == "assertion" for f in reach.failed)
     vac: dict[str, Any] = {"reachability": "end of both units reachable" if reach_ok else f"FAILED ({reach.verdict})"}

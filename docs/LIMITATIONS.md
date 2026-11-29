@@ -58,9 +58,10 @@ ever reported as PASS. Status as of 29 Nov 2026 (branch `nan-v2`).
   * **REDEFINES, COMP-5, reference modification, de-editing MOVE, GO TO, PERFORM THRU, intrinsic
     FUNCTIONs:** not in the reference emitter's subset. The reason names the construct.
   * **Two COBOL fields used by one paragraph that map to the same Java field.**
-* **Memory:** JBMC containers get their own cap (`t2.jbmc_memory_mb`, 5 GB; the WSL VM has 7 GB). A harness
-  with large alphanumeric state can still be killed (`OUT_OF_MEMORY`), and is then reported as ERROR, never
-  PASS.
+* **Memory:** JBMC containers get their own cap (`t2.jbmc_memory_mb`, 5 GB; the WSL VM has 7 GB), and the
+  vacuity (reachability) run asks for the verdict only, without a counterexample trace. Even so, the four empty
+  `*-EXIT` paragraphs of MERGE2 stay ERROR. Their equivalence run passes trivially, but the reachability query
+  over the record's hundreds of symbolic characters is killed at 5 GB, so the proof is not reported.
 * **Validation gate (b)** (reference vs COBOL model on random states) doesn't load OCCURS tables into the
   model, so units whose reference touches an OCCURS table are NOT_APPLICABLE.
 * **Mutation sanity** needs at least 2 applicable mutants. For very small methods (e.g. `SET-RETURN`) the kill
