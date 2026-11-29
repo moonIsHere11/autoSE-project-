@@ -141,7 +141,17 @@ class ReviewTests(unittest.TestCase):
         review(self.plan, self.g, self.kb, FailingLLM(), self.cfg, log=lambda *a: None)
         self.assertEqual(self.plan, before)
 
-    def test_explorer_limit_enforced(self):
+    def test_no_budget_caps_by_default(self):
+        from planner.architecture.config import ReviewBudget
+        b = ReviewBudget()
+        self.assertEqual((b.total_tokens, b.max_tokens, b.explorer_calls), (None, None, None))
+        explore = [call("explore_program", {"program_id": "CUSTSRCH", "question": f"q{i}"}, i) for i in range(8)]
+        self.run_review({f"Review module {self.card}": explore})
+        self.assertFalse(any("call limit" in r for r in self.llm.results[f"Review module {self.card}"]))
+
+    def test_explorer_limit_enforced_when_configured(self):
+        from dataclasses import replace
+        self.cfg = replace(self.cfg, review=replace(self.cfg.review, explorer_calls=5))
         explore = [call("explore_program", {"program_id": "CUSTSRCH", "question": f"q{i}"}, i) for i in range(6)]
         self.run_review({f"Review module {self.card}": explore})
         results = self.llm.results[f"Review module {self.card}"]

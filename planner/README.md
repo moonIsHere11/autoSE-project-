@@ -53,8 +53,8 @@ planner:
     low_kb_confidence: 0.8         # KB facts below this confidence (tolerant parse) are flagged
     seed: 7
     root_package: app
-    review: {pass_steps: 25, explorer_calls: 5, explorer_steps: 15, max_tokens: null,   # max_tokens: per pass
-             total_tokens: 500000}     # whole review; when spent, remaining passes are skipped and flagged
+    review: {pass_steps: 25, explorer_steps: 15,          # step limits: runaway-loop guards, always on
+             explorer_calls: null, max_tokens: null, total_tokens: null}   # optional caps; null = unlimited
 ```
 
 ## Open question kinds

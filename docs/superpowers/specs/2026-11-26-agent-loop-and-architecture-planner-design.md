@@ -300,7 +300,7 @@ LLM provider with enough quota; it is not required now.
 - Record copybooks become local/shared types by module count only; a layout every module uses is a shared type.
 - IDF damping is skipped in estates smaller than `band_min`; "isolated" means no links except to utilities.
 - New open question kinds: `undersized_module`, `oversized_module`; a review-wide token cap
-  (`review.total_tokens`, default 500,000); sub-agents spend from the parent's remaining token budget.
+  (`review.total_tokens`, optional; off by default since 2026-11-29); sub-agents spend from the parent's remaining token budget.
 - Repository interface names use all store qualifiers (`TRAN.VALID` -> `TranValidRepository`).
 - Module names must map to distinct packages, and not to the reserved `jobs` / `shared` packages.
 - The planner also depends on numpy and scipy (sparse similarity), next to networkx.

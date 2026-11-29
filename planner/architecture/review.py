@@ -63,7 +63,7 @@ def review(plan: ArchitecturePlan, g: nx.Graph, kb: KnowledgeSource, llm, cfg: P
         caps = [x for x in (budget.max_tokens, left()) if x is not None]
         spec = AgentSpec(name, _prompt(("role", role), ("rules", prompts.RULES)),
                          ToolPolicy(allow_tags={"read", "plan_edit", "agent"},
-                                    limits={"explore_program": budget.explorer_calls}),
+                                    limits={} if budget.explorer_calls is None else {"explore_program": budget.explorer_calls}),
                          max_steps=budget.pass_steps, max_tokens=min(caps) if caps else None, result_schema=schema)
         agent = Agent(llm, reg, spec, events=events, log=log)
         reg.replace(agent.as_tool("explore_program", "Ask a read-only helper one question about one program.",
