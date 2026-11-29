@@ -16,7 +16,8 @@ S1_TARGETS = {"python": "s1prog.py", "go": "s1prog/main.go"}
 # planted bug: CALC-PARA forgets ROUNDED (truncates instead)
 ROUNDING_BUG = {
     "python": ("self.ws_r = tmod(round_div(exact, 10), 10_000_000)", "self.ws_r = tmod(tdiv(exact, 10), 10_000_000)"),
-    "go": ("if r >= 5 || r <= -5 {", "if false {"),
+    # never rounds, but keeps `r` used (`if false {` left r unused: a Go compile error, not a rounding bug)
+    "go": ("if r >= 5 || r <= -5 {", "if r > 99 && r < -99 {"),
 }
 SYMBOLS = {"python": ("main_para", "ws_r"), "go": ("MainPara", "WsR")}
 
