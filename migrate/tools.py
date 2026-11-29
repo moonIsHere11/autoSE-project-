@@ -13,7 +13,7 @@ from harness.context import Scratchpad
 from harness.registry import I, S, ToolRegistry, obj
 from planner.ordering import MigrationOrder, WorkPackage
 
-from .gate import Gate, GateResult
+from .gate import Gate, GateResult, owner_of, pascal
 from .kbstage import KbFacts, Overlay
 from .project import Project
 from .scaffold import COBOLRT
@@ -21,8 +21,6 @@ from .scaffold import COBOLRT
 MAX_READ = 400
 
 
-def pascal(program_id: str) -> str:
-    return "".join(p[:1].upper() + p[1:].lower() for p in re.split(r"[-_]", program_id) if p)
 
 
 @dataclass
@@ -64,7 +62,10 @@ class WorkContext:
             return f"{path}: write directly in {self.wp.path}, no sub-directories"
         if not name.endswith(".java") or name == "package-info.java":
             return f"{path}: only .java class files of this package (package-info.java is part of the scaffold)"
-        if not any(name.startswith(c) for c in self.classes.values()):
+        owners = {cls: p for p, (path, cls) in self.gate.owners().items() if path == self.wp.path} \
+            if self.gate is not None else {}
+        owners.update({c: p for p, c in self.classes.items()})
+        if owner_of(name, owners) not in self.wp.programs:
             return (f"{path}: file names must start with one of this package's classes "
                     f"({', '.join(self.classes.values())}); other classes belong to other packages")
         return None

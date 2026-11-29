@@ -78,8 +78,10 @@ class WriteGuardTests(unittest.TestCase):
         self.p, _ = make_project()
         from planner.ordering import MigrationOrder
         order = MigrationOrder.from_dict(json.loads((self.p.plan_dir / "order.json").read_text()))
-        self.ctx = WorkContext(self.p, KbFacts(self.p.kb, self.p.source), None, order,
-                               order.package("WP-BILLING"), self.p.root, None, None)
+        from migrate.gate import Gate
+        facts = KbFacts(self.p.kb, self.p.source)
+        self.ctx = WorkContext(self.p, facts, None, order, order.package("WP-BILLING"), self.p.root,
+                               Gate(self.p, facts, runner=lambda a: {}), None)
 
     def tearDown(self):
         cleanup(self.p)
@@ -94,6 +96,14 @@ class WriteGuardTests(unittest.TestCase):
         self.assertIn("scaffold", r("src/main/java/app/billing/package-info.java"))
         self.assertIn("sub-directories", r("src/main/java/app/billing/x/Billing.java"))
         self.assertIn("only write under", r("AGENTS.md"))
+
+    def test_owner_of(self):
+        from migrate.gate import owner_of
+        classes = {"Loan": "LOAN", "Loanbill": "LOANBILL"}
+        self.assertEqual(owner_of("Loanbill.java", classes), "LOANBILL")
+        self.assertEqual(owner_of("LoanRecord.java", classes), "LOAN")
+        self.assertIsNone(owner_of("package-info.java", classes))
+        self.assertIsNone(owner_of("Other.java", classes))
 
     def test_pascal(self):
         self.assertEqual(pascal("LOANCALC"), "Loancalc")

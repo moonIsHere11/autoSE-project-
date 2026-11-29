@@ -18,6 +18,20 @@ from harness.types import Verdict
 from .kbstage import KbFacts
 from .project import REPO, Project
 
+def owner_of(filename: str, classes: dict[str, str]) -> str | None:
+    """The program owning a Java file in a package directory: the longest class name the file name starts with
+    (Loanbill.java belongs to LOANBILL, not to LOAN). package-info.java and unknown files belong to nobody."""
+    if filename == "package-info.java":
+        return None
+    hits = [c for c in classes if filename.startswith(c)]
+    return classes[max(hits, key=len)] if hits else None
+
+
+def pascal(program_id: str) -> str:
+    import re
+    return "".join(x[:1].upper() + x[1:].lower() for x in re.split(r"[-_]", program_id) if x)
+
+
 TIERS = {"tested": "0,1", "bounded": "0,1,2", "proven": "0,1,2,3"}
 SNAPSHOT_IGNORE = shutil.ignore_patterns(".git", "build", "*.class", "__pycache__")
 
@@ -83,6 +97,29 @@ class Gate:
             os.replace(tmp, d)
         return d
 
+    def owners(self) -> dict[str, tuple[str, str]]:
+        """program -> (package directory, class name), from the migration order."""
+        f = self.project.plan_dir / "order.json"
+        if not f.exists():
+            return {}
+        order = json.loads(f.read_text())
+        return {p: (w["path"], pascal(p)) for w in order["packages"] for p in w["programs"]}
+
+    def prune_java(self, target: Path, programs: list[str]) -> list[str]:
+        """Keep only the Java of `programs` and their transitive callees in a snapshot: other packages' merged
+        classes would otherwise be checked against this package's COBOL (e.g. their file names). Returns removed."""
+        owners = self.owners()
+        keep = set(self.closure(programs))
+        removed = []
+        for d in {path for path, _ in owners.values()}:
+            classes = {cls: p for p, (path, cls) in owners.items() if path == d}
+            for f in (target / d).glob("*.java") if (target / d).is_dir() else []:
+                owner = owner_of(f.name, classes)
+                if owner is not None and owner not in keep:
+                    f.unlink()
+                    removed.append(f"{d}{f.name}")
+        return removed
+
     def next_sid(self, wp: str) -> tuple[str, Path]:
         base = self.project.verify_dir / wp
         base.mkdir(parents=True, exist_ok=True)
@@ -109,6 +146,7 @@ class Gate:
         sid, sdir = self.next_sid(wp)
         target = sdir / "target"
         shutil.copytree(tree, target, ignore=SNAPSHOT_IGNORE)
+        self.prune_java(target, programs)
         prev = self.previous_report(wp, sid)
         args = {"cobol": str(self.cobol_view(programs)), "target": str(target), "units": ",".join(programs),
                 "tiers": TIERS[tier], "out": str(sdir), "sid": sid, "mode": self.project.config["verifier"]["mode"],

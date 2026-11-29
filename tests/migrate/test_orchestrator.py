@@ -16,6 +16,33 @@ def git(p, *args):
     return subprocess.run(["git", *args], cwd=p.migrated, capture_output=True, text=True).stdout
 
 
+class SharedPackageTests(unittest.TestCase):
+    """Two independent packages in one Java package: restoring one's green snapshot must not delete the other's
+    merged class, and neither snapshot may contain the other's class."""
+
+    def setUp(self):
+        self.p, self.replay = make_project(modules={"m01": ("billing", ["DATEFMT", "BILLING", "REPORT"])})
+
+    def tearDown(self):
+        cleanup(self.p)
+
+    def test_independent_packages_in_one_java_package(self):
+        runner = FakeRunner()
+        gate = Gate(self.p, KbFacts(self.p.kb, self.p.source), runner=runner)
+        orch = Orchestrator(self.p, ReplayLLM(str(self.replay)), gate=gate, log=lambda *a: None)
+        orch.p.config["orchestrator"]["workers"] = 1
+        result = orch.run()
+        self.assertEqual(result["packages"], {"merged": ["WP-BILLING", "WP-DATEFMT", "WP-REPORT"]})
+        d = self.p.migrated / "src/main/java/app/billing"
+        self.assertEqual(sorted(f.name for f in d.glob("*.java")),
+                         ["Billing.java", "Datefmt.java", "Report.java", "package-info.java"])
+        from pathlib import Path
+        for c in runner.calls:
+            names = {f.name for f in Path(c["target"]).rglob("*.java")}
+            if c["units"] == "REPORT":
+                self.assertNotIn("Datefmt.java", names)
+
+
 class OrchestratorTests(unittest.TestCase):
     def setUp(self):
         self.p, self.replay = make_project()
@@ -93,6 +120,18 @@ class OrchestratorTests(unittest.TestCase):
         self.assertIn("Counterexample-guided repair", report)
         self.assertIn("TOTAL 41", report)
         self.assertIn("replay", report)
+
+    def test_snapshot_holds_own_and_callee_classes_only(self):
+        runner = FakeRunner()
+        self.run_orch(runner)
+        from pathlib import Path
+        for c in runner.calls:
+            if "module-" in c["out"]:
+                continue
+            files = sorted(f.name for f in Path(c["target"]).rglob("*.java") if f.name != "package-info.java")
+            want = {"DATEFMT": ["Datefmt.java"], "BILLING": ["Billing.java", "Datefmt.java"],
+                    "REPORT": ["Report.java"]}[c["units"]]
+            self.assertEqual(files, want, c["units"])
 
     def test_scaffold(self):
         self.run_orch(FakeRunner())

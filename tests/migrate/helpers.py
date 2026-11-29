@@ -47,7 +47,7 @@ class StubKb:
         return "kbtest"
 
 
-def make_project(root: Path | None = None, config: dict | None = None):
+def make_project(root: Path | None = None, config: dict | None = None, modules: dict | None = None):
     """Returns (Project, replay_dir). The run directory has source/, kb/, plan/ and config.yaml."""
     from migrate.project import Project
     root = Path(root or tempfile.mkdtemp(prefix="migrate-test-"))
@@ -81,9 +81,10 @@ def make_project(root: Path | None = None, config: dict | None = None):
     (kb / "call_graph.json").write_text(json.dumps({"edges": []}))
     (kb / "data_flow.json").write_text(json.dumps({"fields": [], "files": []}))
     (p.kb / "manifest.json").write_text(json.dumps({"kb_version": "kbtest" + "0" * 58}))
+    modules = modules or MODULES
     plan = ArchitecturePlan(modules=[Module(mid, name, f"{name} purpose", "domain",
-                                            [Assignment(x, 1.0) for x in progs]) for mid, (name, progs) in MODULES.items()])
-    plan.layout = {mid: f"src/main/java/app/{name}/" for mid, (name, _) in MODULES.items()}
+                                            [Assignment(x, 1.0) for x in progs]) for mid, (name, progs) in modules.items()])
+    plan.layout = {mid: f"src/main/java/app/{name}/" for mid, (name, _) in modules.items()}
     order = make_order(plan, StubKb())
     p.plan_dir.mkdir()
     (p.plan_dir / "architecture.json").write_text(json.dumps(plan.to_dict()))

@@ -25,7 +25,7 @@ from planner.architecture.plan import ArchitecturePlan
 from planner.ordering import MigrationOrder, WorkPackage
 
 from .engineer import engineer, review
-from .gate import Gate, GateResult
+from .gate import Gate, GateResult, owner_of
 from .gitops import Repo
 from .kbstage import KbFacts, Overlay
 from .project import Project
@@ -176,11 +176,14 @@ class Orchestrator:
         green = next(r for r in reversed(ctx.state["results"]) if r.green)
         snap = self.p.verify_dir / w.id / green.sid / "target" / w.path
         mine = tree / w.path
+        classes = {cls: p for p, (path, cls) in self.gate.owners().items() if path == w.path}
+        ours = lambda name: owner_of(name, classes) in w.programs  # noqa: E731
         for f in mine.glob("*.java"):
-            if f.name != "package-info.java" and not (snap / f.name).exists():
-                f.unlink()
+            if ours(f.name) and not (snap / f.name).exists():
+                f.unlink()  # written after the green submission: not what the verifier accepted
         for f in snap.glob("*.java"):
-            shutil.copy2(f, mine / f.name)
+            if ours(f.name):
+                shutil.copy2(f, mine / f.name)
 
     def evidence(self, w: WorkPackage, ctx: WorkContext, result) -> dict:
         results = ctx.state["results"]
