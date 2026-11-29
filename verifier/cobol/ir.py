@@ -2247,7 +2247,7 @@ def _program_issues(prog: Program, lw: StatementLowerer) -> list[str]:
     issues = [f"program {r}" for r in out_of_scope(prog)]
     if prog.parse_errors:
         issues.append(f"parse errors: {prog.parse_errors[0]}")
-    issues.extend(_linkage_issues(prog))
+    issues.extend(linkage_issues(prog))
     if prog.local_storage:
         issues.append("LOCAL-STORAGE SECTION")
     if any(f.startswith("DECLARATIVES") for f in prog.features):
@@ -2297,7 +2297,7 @@ def _program_issues(prog: Program, lw: StatementLowerer) -> list[str]:
     return sorted(set(issues), key=issues.index)
 
 
-def _linkage_issues(prog: Program) -> list[str]:
+def linkage_issues(prog: Program) -> list[str]:
     """A subprogram is modelled when every LINKAGE record is a USING parameter (BY REFERENCE): the
     interpreter binds each one to the caller's argument storage on CALL."""
     issues = [f for f in prog.features if f.startswith("PROCEDURE DIVISION")]  # BY VALUE / RETURNING

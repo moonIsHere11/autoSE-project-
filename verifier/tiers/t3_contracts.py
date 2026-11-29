@@ -142,7 +142,8 @@ def run_t3(pl: Pipeline, pc: ProgramCtx) -> dict[str, TierResult]:
     dur = time.monotonic() - start
     for para, (c, _loc, closure) in plans.items():
         method = str(res.units[para])
-        v = openjml.classify(esc, method, has_unannotated_loop=loops[para], calls_unspecified=calls[para])
+        v = openjml.classify(esc, method, has_unannotated_loop=loops[para], calls_unspecified=calls[para],
+                             cls=res.type_sym.qualified)
         scope = Scope(level="unit", what=_what(c, closure), domain="all states satisfying the generated requires "
                       "(every touched numeric field within its PIC)", bound="unbounded (deductive)",
                       oracle="contracts generated from the COBOL IR and PICTUREs",

@@ -10,7 +10,24 @@ None of it is ever reported as PASS. Status as of 6 Nov 2026.
 * **Out of scope:** `EXEC SQL`, `EXEC CICS`, indexed/relative files, SORT/MERGE. Programs using them
   get T1+ NOT_APPLICABLE "uses <feature>". (`corpus/sqldemo` is an empty placeholder for such a test
   program; the self-test skips it.)
-* CALL between programs is not supported.
+* **Inter-program CALL** (details and the Java convention: `INTERFACE.md` section 8). Supported:
+  static `CALL 'LITERAL' [USING [BY REFERENCE|BY CONTENT] identifier ...]` to programs defined in
+  the COBOL directory (oracle linked with the callees; interpreter models the CALL), and
+  subprograms tested on their own through generated drivers. Not supported, NOT_APPLICABLE with the
+  reason: CALL targets missing from the directory, dynamic CALL (`CALL identifier`), recursive
+  CALLs, `ON EXCEPTION`/`ON OVERFLOW`, `RETURNING`, `BY VALUE`, `OMITTED`, literal or
+  reference-modified arguments, `CANCEL`, LINKAGE items not in `PROCEDURE DIVISION USING`, two
+  programs of one run using the same file, drivers for LINKAGE records with OCCURS/REDEFINES/FILLER/
+  edited/JUSTIFIED/SYNC/P-scaled items or non-unique names, subprogram drivers for Python/Go.
+* A paragraph whose PERFORM closure contains a CALL never gets T2b/T3: the callee is not modelled
+  inside JBMC ("covered by T1 with linked callees"). The caller's other paragraphs and the callee's
+  paragraphs are checked separately.
+* A subprogram is exercised by its driver with **one CALL per run** from freshly ACCEPTed LINKAGE
+  values: state that persists across CALLs (WORKING-STORAGE, RETURN-CODE) is only exercised through
+  the callers' T1 runs. A FAIL seen only through the driver could in principle come from the driver
+  (cobolrt ACCEPT/DISPLAY), never a PASS.
+* The CALL literal is matched to PROGRAM-IDs case-insensitively; GnuCOBOL resolves it at run time,
+  so a case mismatch shows up as COBOL runtime errors (excluded cases, T1 ERROR), never as PASS.
 
 ## T1: differential testing
 

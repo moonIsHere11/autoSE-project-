@@ -173,3 +173,15 @@ program only performs the paragraph when hours > 40, so T1 passes.
 *Decision:* keep the check (spec: T1u/T2b quantify over the PIC domain; "never weaken a check") and
 fix the translation to drop the sign like COBOL. LIMITATIONS.md explains that unit-level tiers are
 stricter than program context.
+
+### D21 — Inter-program CALL: link the oracle, model the CALL, drive subprograms
+*Context:* migration is leaf-first and the project needs proofs that compose to module scale, but the
+verifier rejected every program with CALL or LINKAGE.
+*Decision:* (1) callers' GnuCOBOL oracles are linked with their transitive literal-CALL closure
+(`cobc -x main.cbl sub.cbl`), anything not linkable is NOT_APPLICABLE; (2) the interpreter executes
+`CALL 'lit' USING [BY REFERENCE|BY CONTENT]` against the callee's IR with the RETURN-CODE rules
+measured on GnuCOBOL 3.2 (per program, persistent, copied to the caller), so gate (a) holds and the
+caller's other paragraphs get T2b; a paragraph that CALLs is never sent to JBMC (the callee is not
+modelled there; T1 covers it); (3) subprograms are tested through a generated COBOL/Java driver pair
+(one CALL per run) and get T1/T2a/T2b/T3 like any program. The Java CALL convention
+(`call(byte[]... args)`, INTERFACE.md section 8) keeps the byte-level BY REFERENCE semantics exact.

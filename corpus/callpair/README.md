@@ -1,8 +1,9 @@
 # callpair — inter-program CALL (caller + subprogram)
 
 * `FEECALC` (subprogram, `PROCEDURE DIVISION USING L-AMOUNT L-TIER L-FEE`): the fee for one bill.
-  P tier: `amount * 0.015` ROUNDED; S tier: `amount * 0.025 + 1.50` ROUNDED; other tiers: fee 0
-  and RETURN-CODE 4. The fee is silently truncated to `S9(5)V99`, then capped at 999.99.
+  P tier: `amount * 0.015` ROUNDED; S tier: `amount * 0.025` ROUNDED, then `ADD 1.50`; other tiers: fee 0
+  and RETURN-CODE 4 (COMPUTE-FEE). The fee is silently truncated to `S9(5)V99`; ADJUST-FEE adds the
+  S surcharge and caps the fee at 999.99.
   RETURN-CODE is never reset, so once an unknown tier was seen it stays 4 for every later CALL of
   the run (GnuCOBOL keeps RETURN-CODE per program, persistent across CALLs).
 * `BILLRUN` (caller): reads `tier` / `amount` line pairs from stdin until a blank tier line or end of

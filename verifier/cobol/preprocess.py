@@ -152,6 +152,12 @@ def preprocess_all(
     return results
 
 
+def synthetic(rel: str, text: str, fmt: Format, flags: list[str]) -> Preprocessed:
+    """A `Preprocessed` for a source the verifier generated itself (no COPY/REPLACE: `text` is already
+    what `cobc -E` would produce), e.g. a subprogram driver."""
+    return _make(rel, text, fmt, flags, True, "")
+
+
 def _make(rel: str, text: str, fmt: Format, flags: list[str], ok: bool, diag: str) -> Preprocessed:
     lines = [SourceLine(_strip_src(sl.file), sl.line, sl.text) for sl in map_lines(text, rel)]
     return Preprocessed(

@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, Any
 
 from verifier.cobol import analysis
 from verifier.cobol.gnucobol import CobolBinary, build_all
+from verifier.cobol.preprocess import Preprocessed
 from verifier.cobol.trace import case_coverage, combine, greedy_minimise, parse_trace
 from verifier.diagnose.classifier import classify
 from verifier.diagnose.compare import CompareCtx, Mismatch, compare
@@ -56,13 +57,60 @@ class CaseOutcome:
 def ensure_cobol_builds(pl: Pipeline) -> dict[str, CobolBinary]:
     if pl.cobol_bins:
         return pl.cobol_bins
-    todo = [pc for pc in pl.active() if not pc.out_of_scope and pc.call_problem is None]
-    items = [(pc.program.program_id, pc.pre) for pc in todo]
-    links = {pc.program.program_id: pl.linked_sources(pc) for pc in todo}
+    todo = [pc for pc in pl.active() if not pc.out_of_scope and pc.run_problem() is None]
+    items: list[tuple[str, Preprocessed]] = []
+    links: dict[str, list[Preprocessed]] = {}
+    for pc in todo:
+        pid = pc.program.program_id
+        if pc.driver is not None:  # subprogram: the driver is the main program, the subprogram is linked
+            items.append((pid, pc.driver.pre))
+            links[pid] = [pc.pre, *pl.linked_sources(pc)]
+        else:
+            items.append((pid, pc.pre))
+            links[pid] = pl.linked_sources(pc)
     if items:
         pl.cobol_bins = build_all(pl.runner, pl.cfg.cobol, pl.ws_cobol, items, Path(pl.cfg.cache_dir),
                                   str(pl.toolchain.get("gnucobol", "?")), links=links)
     return pl.cobol_bins
+
+
+def target_command(pl: Pipeline, pc: ProgramCtx) -> list[str] | NotApplicable:
+    """How to run the target side of `pc`: the program itself, or the Java driver of a subprogram."""
+    assert pc.resolved is not None
+    if not pc.subprogram:
+        return pl.pack.run_command(pl.pack_ctx(), pc.resolved)
+    drv = pc.driver
+    if drv is None:
+        return NotApplicable(pc.driver_reason or "subprogram without a driver")
+    if drv.target_cmd is None and drv.target_reason is None:
+        if pl.req.lang != "java":
+            drv.target_reason = f"subprogram drivers are implemented for Java only (not {pl.req.lang})"
+        else:
+            from verifier.langpacks.java.driver import prepare
+
+            got = prepare(pl.pack_ctx(), drv.spec, pc.resolved.type_sym)
+            if isinstance(got, NotApplicable):
+                drv.target_reason = got.reason
+            else:
+                drv.target_cmd = got
+    if drv.target_cmd is None:
+        return NotApplicable(drv.target_reason or "no driver")
+    return drv.target_cmd
+
+
+def _via_driver(pc: ProgramCtx) -> str:
+    if pc.driver is None:
+        return ""
+    return (f", run through the generated driver {pc.driver.spec.program_id} (ACCEPTs every LINKAGE item, "
+            f"CALLs {pc.program.program_id}, DISPLAYs every LINKAGE item and RETURN-CODE)")
+
+
+def stdin_accepts(pc: ProgramCtx) -> list[analysis.AcceptSite]:
+    """The ACCEPTs that read the run's stdin: the driver's for a subprogram (one per LINKAGE item)."""
+    if pc.driver is not None:
+        return pc.driver.channels.accepts
+    assert pc.channels is not None
+    return pc.channels.accepts
 
 
 class SideRunner:
@@ -71,10 +119,11 @@ class SideRunner:
     def __init__(self, pl: Pipeline, pc: ProgramCtx, binary: CobolBinary, target_cmd: list[str]) -> None:
         self.pl, self.pc, self.binary, self.target_cmd = pl, pc, binary, target_cmd
         prog = pc.program
+        shown = pc.driver.program if pc.driver is not None else prog  # the program whose DISPLAYs decode stdout
         assert pc.channels is not None
         self.ctx = CompareCtx(
-            prog,
-            {(s.file, s.line): s for s in analysis.display_sites(prog)},
+            shown,
+            {(s.file, s.line): s for s in analysis.display_sites(shown)},
             {f.path: f for f in pc.channels.files if f.path},
             list(pl.cfg.normalisers),
         )
@@ -152,8 +201,7 @@ def run_t1(pl: Pipeline, pc: ProgramCtx) -> TierResult:
     if binary is None or not binary.ok:
         diag = binary.diagnostics[-600:] if binary else "not built"
         return TierResult.error(f"GnuCOBOL build of {prog.program_id} failed: {diag}", method="differential_testing")
-    assert pc.resolved is not None
-    cmd = pl.pack.run_command(pl.pack_ctx(), pc.resolved)
+    cmd = target_command(pl, pc)
     if isinstance(cmd, NotApplicable):
         return TierResult.not_applicable(cmd.reason, method="differential_testing")
     assert pc.channels is not None
@@ -163,7 +211,7 @@ def run_t1(pl: Pipeline, pc: ProgramCtx) -> TierResult:
                                          method="differential_testing")
     t1 = pl.cfg.t1
     fast = pl.req.mode == "fast"
-    pi = ProgramInputs.build(prog, pc.channels.accepts, pc.channels.files, pl.callgraph.literal_seeds(prog.program_id),
+    pi = ProgramInputs.build(prog, stdin_accepts(pc), pc.channels.files, pl.callgraph.literal_seeds(prog.program_id),
                              bool(pc.nondeterminism))
     eff_seed = pl.effective_seed
     gen = Generator(pi, eff_seed, pl.req.mode, case_cap=t1.fast_case_cap if fast else t1.full_case_cap,
@@ -193,7 +241,7 @@ def run_t1(pl: Pipeline, pc: ProgramCtx) -> TierResult:
         strategies[o.spec.strategy.split(":", 1)[0]] += 1
     scope = Scope(
         level="program",
-        what=f"stdout bytes, every output file's bytes and the return code of {prog.program_id}",
+        what=f"stdout bytes, every output file's bytes and the return code of {prog.program_id}" + _via_driver(pc),
         inputs=f"{len(outcomes)} generated cases ({dict(sorted(strategies.items()))}), effective seed {eff_seed}, "
                f"mode {pl.req.mode}",
         oracle=f"{pl.toolchain.get('gnucobol', 'GnuCOBOL')} with {' '.join(pc.pre.flags)}",
@@ -387,7 +435,7 @@ def repro_case(case_dir: Path, report_path: Path) -> int:
     if pc is None or pc.resolved is None:
         raise VerifierError(f"program {spec.program} not found in the report's workspace")
     binary = ensure_cobol_builds(pl).get(pc.program.program_id)
-    cmd = pl.pack.run_command(pl.pack_ctx(), pc.resolved)
+    cmd = target_command(pl, pc)
     if binary is None or isinstance(cmd, NotApplicable):
         raise VerifierError("cannot rebuild/run this program")
     res = SideRunner(pl, pc, binary, cmd).run([spec], "repro", repeat=1)

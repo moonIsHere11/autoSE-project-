@@ -314,6 +314,58 @@ def test_callee_literal_seeds_flow_to_caller_arguments() -> None:
 
 
 # ---------------------------------------------------------------------------------------------
+# subprogram drivers
+# ---------------------------------------------------------------------------------------------
+DRVSUB = """
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DRVSUB.
+       DATA DIVISION.
+       LINKAGE SECTION.
+       01 L-REC.
+          05 L-AMT PIC S9(5)V99 COMP-3.
+          05 L-CODE PIC X(2).
+       01 L-CNT PIC S9(4) COMP.
+       01 L-SEP PIC S9(3) SIGN IS LEADING SEPARATE.
+       PROCEDURE DIVISION USING L-REC L-CNT L-SEP.
+       P1.
+           ADD 1 TO L-CNT
+           MOVE "OK" TO L-CODE
+           GOBACK.
+"""
+
+
+def test_driver_for_a_subprogram_runs_in_the_model() -> None:
+    from verifier.cobol.driver import make_driver, preprocessed_text
+    from verifier.langpacks.java.driver import java_source
+
+    sub = _parse(DRVSUB, "DRVSUB.cbl")
+    spec = make_driver(sub, {"DRVSUB"})
+    assert not isinstance(spec, str), spec
+    assert spec.records == [("L-REC", 6), ("L-CNT", 2), ("L-SEP", 4)]
+    assert [(f.name, f.record, f.offset, f.size, f.usage, f.sign) for f in spec.fields] == [
+        ("L-AMT", 0, 0, 4, "COMP-3", ""), ("L-CODE", 0, 4, 2, "DISPLAY", ""), ("L-CNT", 1, 0, 2, "COMP", ""),
+        ("L-SEP", 2, 0, 4, "DISPLAY", "LEADING SEPARATE")]
+    assert all(len(ln) <= 72 for ln in spec.text.splitlines())
+    drv = parse_source(tokenize(map_lines(preprocessed_text(spec), spec.source_rel)), spec.source_rel)[0]
+    irs = {"DRVSUB": ir.lower_program(sub), drv.program_id: ir.lower_program(drv)}
+    res = interp.run_program(irs[drv.program_id], b"-12.5\nAB\n41\n-7\n", programs=irs)
+    assert res.runtime_error is None
+    assert res.stdout == b"L-AMT=-00012.50\nL-CODE=OK\nL-CNT=+0042\nL-SEP=-007\nRETURN-CODE=+000000000\n"
+    java = java_source(spec, "acme.Drvsub")
+    assert "int rc = acme.Drvsub.call(r0, r1, r2);" in java
+    assert 'pic("S9(3)", "DISPLAY", "LEADING SEPARATE")' in java
+
+
+@pytest.mark.parametrize("bad", ["05 L-CODE PIC X OCCURS 2.", "05 FILLER PIC X(2).", "05 L-CODE PIC ZZ9."])
+def test_no_driver_for_linkage_shapes_it_cannot_reproduce(bad: str) -> None:
+    from verifier.cobol.driver import make_driver
+
+    src = DRVSUB.replace("05 L-CODE PIC X(2).", bad).replace('MOVE "OK" TO L-CODE', "CONTINUE")
+    spec = make_driver(_parse(src, "DRVSUB.cbl"), set())
+    assert isinstance(spec, str) and spec.startswith("no exact driver for LINKAGE item L-REC"), spec
+
+
+# ---------------------------------------------------------------------------------------------
 # the measured facts above, re-measured
 # ---------------------------------------------------------------------------------------------
 @pytest.mark.docker
@@ -329,3 +381,22 @@ def test_gnucobol_still_behaves_as_measured(runner: DockerRunner, tmp_path: Path
     assert int((tmp_path / "rc1").read_text()) == MAINP_RC
     assert (tmp_path / "out2").read_bytes() == MAINS_STDOUT
     assert int((tmp_path / "rc2").read_text()) == MAINS_RC
+
+
+@pytest.mark.docker
+def test_gnucobol_runs_the_generated_driver_like_the_model(runner: DockerRunner, tmp_path: Path) -> None:
+    from verifier.cobol.driver import make_driver
+
+    sub = _parse(DRVSUB, "DRVSUB.cbl")
+    spec = make_driver(sub, set())
+    assert not isinstance(spec, str)
+    (tmp_path / "DRVSUB.cbl").write_text(_fixed(DRVSUB) + "\n", "latin-1")
+    (tmp_path / "DRV.cbl").write_text(spec.text, "latin-1")
+    (tmp_path / "in.txt").write_bytes(b"-12.5\nAB\n41\n-7\n")
+    script = ("set -e; cd /w; cobc -x -std=default -fformat=fixed -o /tmp/d DRV.cbl DRVSUB.cbl\n"
+              "set +e; /tmp/d < in.txt > out; echo $? > rc\n")
+    res = runner.run(["bash", "-c", script], mounts=[Mount(tmp_path, "/w", False)], timeout_s=300)
+    assert res.ok, res.text()
+    assert (tmp_path / "out").read_bytes() == \
+        b"L-AMT=-00012.50\nL-CODE=OK\nL-CNT=+0042\nL-SEP=-007\nRETURN-CODE=+000000000\n"
+    assert int((tmp_path / "rc").read_text()) == 0

@@ -103,12 +103,25 @@ def check_gate(pl: Pipeline, pc: ProgramCtx, irp: ir.IrProgram) -> TierResult | 
             return TierResult.not_applicable(f"validation gate: the COBOL model cannot interpret CALLed program "
                                              f"{callee} ({why})", METHOD)
         programs[callee] = cir
+    main = irp
+    if pc.driver is not None:  # a subprogram's T1 cases ran its driver: the model runs the driver too
+        from verifier.cobol import ir as ir_mod
+
+        try:
+            main = ir_mod.lower_program(pc.driver.program)
+        except Exception as exc:
+            return TierResult.error(f"validation gate: IR lowering of the subprogram driver failed ({exc})", METHOD)
+        why = main.interpretability()
+        if why is not None:
+            return TierResult.not_applicable(f"validation gate: the COBOL model cannot interpret the driver ({why})",
+                                             METHOD)
+        programs[pid] = irp
     cases_root = pl.req.out / "cases" / pid
     if not cases_root.is_dir():
         return TierResult.not_applicable("validation gate needs the program's T1 cases (run T1 together with T2)",
                                          METHOD)
     try:
-        r = validate_against_cobol(irp, cases_root, programs)
+        r = validate_against_cobol(main, cases_root, programs)
     except Exception as exc:  # our model crashed: never the candidate's fault
         return TierResult.error(f"validation gate: COBOL model crashed ({type(exc).__name__}: {exc})", METHOD)
     details = {"validation_gate": {"compared": r.compared, "excluded": r.excluded,

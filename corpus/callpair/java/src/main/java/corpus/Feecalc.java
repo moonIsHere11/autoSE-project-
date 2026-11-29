@@ -47,17 +47,24 @@ public class Feecalc {
     void mainPara() {
         wsCalls = (wsCalls + 1) % 100000;
         computeFee();
+        adjustFee();
         // GOBACK
     }
 
     void computeFee() {
         if (lTier[0] == 'P') {
-            lFee = roundScale3(lAmount * 15) % 10000000L;            // * 0.015, ROUNDED, S9(5)V99
+            lFee = roundScale3(lAmount * 15) % 10000000L;   // * 0.015, ROUNDED, S9(5)V99
         } else if (lTier[0] == 'S') {
-            lFee = roundScale3(lAmount * 25 + 150000) % 10000000L;   // * 0.025 + 1.50
+            lFee = roundScale3(lAmount * 25) % 10000000L;   // * 0.025, ROUNDED
         } else {
             lFee = 0;
             returnCode = 4;
+        }
+    }
+
+    void adjustFee() {
+        if (lTier[0] == 'S') {
+            lFee = (lFee + 150) % 10000000L;                // ADD 1.50: high-order truncation
         }
         if (lFee > 99999) {
             lFee = 99999;

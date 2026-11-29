@@ -53,3 +53,13 @@ def test_missing_method_and_wall_clock() -> None:
     out = _load("Account")
     assert classify(out, "nope").status == Status.ERROR
     assert classify(parse_esc_output("", 124, timed_out=True), "deposit").status == Status.TIMEOUT
+
+
+def test_same_method_name_in_two_classes_is_disambiguated_by_class() -> None:
+    text = ("Starting proof of corpus.Billrun.mainPara() with prover z3-5.1.0\n"
+            "Completed proof of corpus.Billrun.mainPara() with prover z3-5.1.0 - with warnings [6.9 secs]\n"
+            "Starting proof of corpus.Feecalc.mainPara() with prover z3-5.1.0\n"
+            "Completed proof of corpus.Feecalc.mainPara() with prover z3-5.1.0 - no warnings [1.0 secs]\n")
+    out = parse_esc_output(text, 0)
+    assert classify(out, "mainPara").status == Status.ERROR  # ambiguous without the class
+    assert classify(out, "mainPara", cls="corpus.Feecalc").status == Status.PASS

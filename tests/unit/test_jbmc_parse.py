@@ -77,3 +77,22 @@ def test_javap_prescan_finds_unmodelled_jdk_calls() -> None:
     # String concatenation in the unit body is flagged (invokedynamic or StringBuilder)
     concat = unmodelled_calls(classes, "s2/Gotchas", "picXStringConcat")
     assert concat and all("JBMC does not model" in r for r in concat)
+
+
+def test_bounded_run_switches_unwinding_assertions_off() -> None:
+    # JBMC 6.8 has unwinding assertions on by default: without the flag the bounded fallback reports the
+    # same unwinding failure as the complete run (BOUND_INSUFFICIENT) instead of a bounded verdict.
+    from verifier.tiers.t2_symbolic import bounded_flags
+
+    assert bounded_flags(7) == ["--unwind", "7", "--no-unwinding-assertions"]
+
+
+def test_unwind_covers_the_harness_pic_loops() -> None:
+    # pic(digits) / RT.pow10(digits) loop `digits` times: a smaller unwind cuts every path through them
+    # and makes even a bounded proof vacuous.
+    from verifier.langpacks.java.harness import Slot
+    from verifier.tiers.t2_symbolic import harness_loop_bound
+
+    slots = [Slot("RETURN-CODE", "num", digits=9), Slot("WS-COUNT", "num", digits=4), Slot("WS-X", "alnum", length=30)]
+    assert harness_loop_bound(slots) == 11
+    assert harness_loop_bound([]) == 2

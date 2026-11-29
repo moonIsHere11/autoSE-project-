@@ -141,14 +141,20 @@ def _model(pi: ProgramInputs, combo: list[str]) -> dict[str, Any]:
 
 # ---------------------------------------------------------------------------------------------
 def run_t2a(pl: Pipeline, pc: ProgramCtx) -> TierResult:
-    from verifier.tiers.t1_diff import SideRunner, _diagnose, ensure_cobol_builds
+    from verifier.tiers.t1_diff import (
+        SideRunner,
+        _diagnose,
+        ensure_cobol_builds,
+        stdin_accepts,
+        target_command,
+    )
 
     start = time.monotonic()
     prog = pc.program
     fast = pl.req.mode == "fast"
     limit = pl.cfg.t2.exhaustive_limit_fast if fast else pl.cfg.t2.exhaustive_limit
     assert pc.channels is not None and pc.resolved is not None
-    pi = ProgramInputs.build(prog, pc.channels.accepts, pc.channels.files, pl.callgraph.literal_seeds(prog.program_id),
+    pi = ProgramInputs.build(prog, stdin_accepts(pc), pc.channels.files, pl.callgraph.literal_seeds(prog.program_id),
                              bool(pc.nondeterminism))
     dom = input_domain(pi, limit)
     if isinstance(dom, NotApplicable):
@@ -156,7 +162,7 @@ def run_t2a(pl: Pipeline, pc: ProgramCtx) -> TierResult:
     binary = ensure_cobol_builds(pl).get(prog.program_id)
     if binary is None or not binary.ok:
         return TierResult.error(f"GnuCOBOL build of {prog.program_id} failed", method=METHOD)
-    cmd = pl.pack.run_command(pl.pack_ctx(), pc.resolved)
+    cmd = target_command(pl, pc)
     if isinstance(cmd, NotApplicable):
         return TierResult.not_applicable(cmd.reason, method=METHOD)
     t1 = pl.cfg.t1

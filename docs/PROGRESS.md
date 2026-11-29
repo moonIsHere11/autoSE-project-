@@ -1,5 +1,10 @@
 # Progress
 
+> **Interface notice (29 Nov 2026):** `INTERFACE.md` gains section 8, *Inter-program CALL*: the Java
+> CALL convention for subprograms (`public static int call(byte[]... args)`, LINKAGE items as fields,
+> per-program persistent RETURN-CODE returned to the caller) and what the verifier checks for callers
+> and subprograms (DECISIONS D21). Nothing else in v1.0 changed.
+
 > **Interface notice:** no change to `INTERFACE.md` (v1.0) or to the conventions in `RUNTIME_API.md`
 > in this round. Scope was narrowed to **COBOL → Java** on 6 Nov 2026; the Python/Go code is kept but
 > not re-validated (DECISIONS D16).

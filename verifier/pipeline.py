@@ -16,11 +16,12 @@ from pathlib import Path
 from typing import Any
 
 from verifier.cobol import analysis, ir
-from verifier.cobol.calls import CallClosure, CallGraph
+from verifier.cobol.calls import CallClosure, CallGraph, is_subprogram
+from verifier.cobol.driver import DriverSpec, make_driver, preprocessed_text
 from verifier.cobol.gnucobol import CobolBinary
 from verifier.cobol.lexer import Token, tokenize
 from verifier.cobol.parser import ParseError, parse_source
-from verifier.cobol.preprocess import Preprocessed, find_cobol_sources, preprocess_all
+from verifier.cobol.preprocess import Preprocessed, find_cobol_sources, preprocess_all, synthetic
 from verifier.cobol.syntax import Program
 from verifier.config import VERIFIER_VERSION, VerifierConfig
 from verifier.langpacks.base import LangPack, PackContext, ResolvedProgram, SymbolIndex
@@ -89,10 +90,34 @@ class ProgramCtx:
     integrity_clean: bool = True
     selected_paragraphs: list[str] = field(default_factory=list)
     calls: CallClosure | None = None  # programs linked into this program's oracle (literal CALLs)
+    subprogram: bool = False  # entered through CALL (PROCEDURE DIVISION USING): runs through a driver
+    driver: SubDriver | None = None
+    driver_reason: str | None = None  # why a subprogram has no driver
 
     @property
     def call_problem(self) -> str | None:
         return self.calls.problem() if self.calls is not None else None
+
+    def run_problem(self) -> str | None:
+        """Why the program cannot be run at all (missing callee, subprogram without a driver)."""
+        if self.call_problem is not None:
+            return self.call_problem
+        if self.subprogram and self.driver is None:
+            return self.driver_reason or "subprogram without a driver"
+        return None
+
+
+@dataclass
+class SubDriver:
+    """The generated COBOL driver of a subprogram (verifier/cobol/driver.py); its Java side is prepared
+    after the target build (`target_cmd`, or `target_reason` when it cannot be)."""
+
+    spec: DriverSpec
+    program: Program
+    pre: Preprocessed
+    channels: analysis.Channels
+    target_cmd: list[str] | None = None
+    target_reason: str | None = None
 
 
 def optional(module: str, attr: str) -> Any:
@@ -257,8 +282,31 @@ class Pipeline:
         self.callgraph = CallGraph([pc.program for pc in self.programs])
         for pc in self.programs:
             pc.calls = self.callgraph.closure(pc.program.program_id)
+            pc.subprogram = is_subprogram(pc.program)
         self._select_units()
+        self._make_drivers()
         self.timings["frontend"] = time.monotonic() - start
+
+    def _make_drivers(self) -> None:
+        """A COBOL driver (workspace copy only) for every selected subprogram; see cobol/driver.py."""
+        taken = {pc.program.program_id for pc in self.programs}
+        for pc in self.active():
+            if not pc.subprogram:
+                continue
+            pid = pc.program.program_id
+            spec = make_driver(pc.program, taken)
+            if isinstance(spec, str):
+                pc.driver_reason = f"subprogram {pid} cannot be driven: {spec}"
+                continue
+            taken.add(spec.program_id)
+            (self.ws_cobol / spec.source_rel).write_text(spec.text, "latin-1")
+            pre = synthetic(spec.source_rel, preprocessed_text(spec), pc.pre.format, pc.pre.flags)
+            try:
+                prog = parse_source(tokenize(pre.lines), spec.source_rel)[0]
+            except (ParseError, ValueError, IndexError) as exc:  # our generator's bug, never the candidate's
+                pc.driver_reason = f"subprogram {pid}: the generated driver does not parse ({exc})"
+                continue
+            pc.driver = SubDriver(spec, prog, pre, analysis.channels(prog))
 
     def _select_units(self) -> None:
         wanted = [u.upper() for u in (self.req.units or [])]
@@ -362,8 +410,8 @@ class Pipeline:
     def _gate_t1(self, pc: ProgramCtx) -> TierResult | None:
         if pc.out_of_scope:
             return TierResult.not_applicable("; ".join(pc.out_of_scope))
-        if pc.call_problem is not None:
-            return TierResult.not_applicable(pc.call_problem)
+        if pc.run_problem() is not None:
+            return TierResult.not_applicable(str(pc.run_problem()))
         t0 = pc.tiers.get("T0")
         if t0 is not None and t0.sub.get("T0a") is not None and t0.sub["T0a"].status != Status.PASS:
             return TierResult.skipped(f"gated by T0a build {t0.sub['T0a'].status.value}")
@@ -379,8 +427,8 @@ class Pipeline:
     def _gate_t2_t3(self, pc: ProgramCtx) -> TierResult | None:
         if pc.out_of_scope:
             return TierResult.not_applicable("; ".join(pc.out_of_scope))
-        if pc.call_problem is not None:
-            return TierResult.not_applicable(pc.call_problem)
+        if pc.run_problem() is not None:
+            return TierResult.not_applicable(str(pc.run_problem()))
         if not self.cfg.gating:
             return self._build_gate(pc)
         for k in ("T0", "T1"):
