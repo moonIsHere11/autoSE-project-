@@ -1,7 +1,8 @@
 # planner: Phase 2, migration planning
 
 Part 1 is architecture planning: from the KB to a reviewed, evidence-backed module plan for the target language.
-(Part 2, the migration order, will live in `planner/ordering/` and consume this plan.)
+Part 2 is the migration order (`planner/ordering/`): work packages and leaf-first waves over the CALL graph.
+Both run inside `bin/migrate` (see `migrate/README.md`); `bin/planner` runs part 1 alone.
 
 ## How to call me
 ```
@@ -36,6 +37,16 @@ document a human reviews). Prints `{"plan", "modules", "open_questions", "edits"
      invariants and recorded in `edits`.
    - **Failures:** if the LLM fails or a pass runs out of budget, the draft and the edits made so far still go
      out, with a `review_incomplete` question.
+
+## Part 2: migration order (`ordering/order.py`)
+`make_order(plan, kb, scope)`:
+- **Work packages:** one per program; programs that CALL each other (a strongly connected component) form one package.
+- **Waves:** a package's wave is 1 + the highest wave of the packages it calls, so callees are migrated, verified and
+  merged before their callers.
+- **Skipped and blocked:** programs in `scope` (out of scope, with a reason) are `skipped`. Packages that call a skipped
+  package, or a program outside the estate, are `blocked`, transitively.
+- **Output:** `plan/order.json` (schema 1.0, `MigrationOrder`) and `plan/order.md`. Each package carries its module,
+  Java package and source directory, taken from the plan's layout.
 
 ## Config (`config.yaml`, all optional)
 ```yaml
