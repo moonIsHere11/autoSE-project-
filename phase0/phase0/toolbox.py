@@ -6,7 +6,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from verifier.config import VerifierConfig
+from verifier.config import VerifierConfig, config_for_dialect
 from verifier.sandbox.docker_runner import DockerRunner
 from verifier.sandbox.limits import SandboxLimits
 
@@ -36,10 +36,12 @@ class Toolbox:
         return out
 
 
-def make_toolbox(cache_dir: Path) -> Toolbox:
-    # Phase 2 calls verifier.api.verify without a config file, i.e. VerifierConfig() defaults
-    # (-std=default, default copy dirs); Phase 0 must see the same program (principle 2).
+def make_toolbox(cache_dir: Path, dialect: str | None = None) -> Toolbox:
+    # Phase 0 must see the program exactly as Phase 2's oracle does (principle 2): both turn
+    # config.yaml source.dialect into the verifier config with the same function (TEAM_NOTES 2).
     cfg = VerifierConfig()
+    if dialect is not None:
+        cfg = config_for_dialect(dialect)
     runner = DockerRunner(cfg.image, SandboxLimits.from_config(cfg.limits))
     runner.check_available()
     return Toolbox(cfg, runner, cache_dir)

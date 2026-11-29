@@ -131,9 +131,16 @@ def check(workspace, sid, until=None):
         return infra(f"verifier package not importable (run under the cobol-verifier venv): {e}")
     out = art / "verifier"
     try:
+        from verifier.config import UnsupportedDialect, config_for_dialect
+        vcfg = config_for_dialect((cfg.get("source") or {}).get("dialect"))  # same rule as Phase 0's toolbox
+    except UnsupportedDialect as e:
+        return infra(str(e), "build_error", "red")
+    except ImportError:  # older verifier without dialect support: its defaults are -std=default
+        vcfg = None
+    try:
         vrep = verify(cobol=cobol_dir(root, cfg), target=view, lang=cfg["target"]["language"], out=out,
                       mode="full" if required == "proven" and not until else "fast",
-                      units=list(id_map), tiers=tiers, previous_report=prev)
+                      units=list(id_map), tiers=tiers, previous_report=prev, config=vcfg)
     except Exception as e:  # docker missing, bad manifest, tool crash: a checker error, not a red verdict
         return infra(f"verifier failed: {type(e).__name__}: {e}")
     return finish(convert(json.loads(vrep.to_json()), out, sid, id_map, required))
