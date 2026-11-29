@@ -59,6 +59,7 @@ def main(argv=None) -> int:
     ap.add_argument("--previous")
     ap.add_argument("--mode", default="fast")
     ap.add_argument("--sid", default="S-0001")
+    ap.add_argument("--config", help="verifier TOML config (verifier/config.py)")
     a = ap.parse_args(argv)
     out = Path(a.out)
     try:
@@ -66,7 +67,8 @@ def main(argv=None) -> int:
         from verifier.api import verify
         units = [u for u in a.units.split(",") if u]
         rep_obj = verify(cobol=a.cobol, target=a.target, lang="java", out=out / "verifier", mode=a.mode,
-                         units=units, tiers=[int(t) for t in a.tiers.split(",")], previous_report=a.previous)
+                         units=units, tiers=[int(t) for t in a.tiers.split(",")], previous_report=a.previous,
+                         config=a.config)
         rep = json.loads(rep_obj.to_json())
         conv = convert(rep, out / "verifier", a.sid, {}, "tested")
         if conv["verdict"] == "error":

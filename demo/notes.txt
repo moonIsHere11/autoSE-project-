@@ -1,0 +1,7 @@
+# Team notes for the LVMC demo (bin/migrate run demo/estate --notes-file demo/notes.txt)
+TXNVALID: a withdrawal over 2,500.00 is rejected at validation ("OVER WITHDRAWAL LIMIT").
+TXNPOST: overdraft limits by tier are gold -500.00, saver -100.00, basic 0.00; charges always post, even into overdraft.
+FEECALC: all money rounding is ROUNDED (half away from zero), including for negative amounts.
+FEECALC: interest larger than 99,999.99 is not applied and FEECALC returns RETURN-CODE 8.
+LOANAGE: hardship-plan loans (rate code H) pay half the late penalty, and no penalty is above 750.00.
+Year-to-date fees wrap silently at 99,999.99; this legacy behaviour must be kept.

@@ -112,7 +112,8 @@ class Gate:
         prev = self.previous_report(wp, sid)
         args = {"cobol": str(self.cobol_view(programs)), "target": str(target), "units": ",".join(programs),
                 "tiers": TIERS[tier], "out": str(sdir), "sid": sid, "mode": self.project.config["verifier"]["mode"],
-                "previous": str(prev) if prev else None}
+                "previous": str(prev) if prev else None,
+                "config": self.project.config["verifier"].get("config")}
         (sdir / "request.json").write_text(json.dumps(args, indent=2))
         self.project.events.emit("gate_started", unit_id=wp, submission_id=sid, programs=programs, tier=tier)
         raw = self.runner(args)

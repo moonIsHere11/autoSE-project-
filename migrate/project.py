@@ -31,7 +31,8 @@ DEFAULTS = {
     "orchestrator": {"workers": 2, "reviewer": True},
     "harness": {"llm": {"adapter": "groq", "model": "openai/gpt-oss-120b"}},
     "planner": {"architecture": {}},
-    "verifier": {"python": str(Path.home() / ".venvs" / "cobol-verifier" / "bin" / "python"), "mode": "fast"},
+    "verifier": {"python": str(Path.home() / ".venvs" / "cobol-verifier" / "bin" / "python"), "mode": "fast",
+                 "config": str(Path(__file__).resolve().parent / "verifier.toml")},
 }
 IGNORE = shutil.ignore_patterns(".git", "__pycache__", "*.class", "kb", "plan", "migrated", "worktrees", "verify")
 

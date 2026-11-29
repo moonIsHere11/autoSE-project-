@@ -1,0 +1,6 @@
+# Verifier settings used by the migration gate (verifier/config.py). The default fast-mode loop bound (4) is too
+# small for the T2b harness to build PIC domains of 4+ digits, so every eligible paragraph ended as
+# BOUND_INSUFFICIENT; 19 covers the widest PIC the estates use (18 digits + sign).
+[t2]
+unwind_fast = 19
+fast_budget_s = 300.0

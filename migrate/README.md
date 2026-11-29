@@ -71,7 +71,7 @@ a human and rejects the rest with the reason. Later briefs include accepted fact
 `demo/estate` is a small original batch system (copybooks, a subprogram called by two programs, a JCL job, one
 EXEC SQL program that is out of scope); `demo/replay` holds reference translations and two planted bugs.
 ```
-bin/migrate run demo/estate --out /tmp/demo-run --llm replay:demo/replay --notes-file demo/estate/notes.txt --yes
+bin/migrate run demo/estate --out /tmp/demo-run --llm replay:demo/replay --notes-file demo/notes.txt --yes
 ```
 The replay stand-in drives the same tools a model would; the KB, plan, worktrees, verifier (including the
 counterexample that catches each planted bug), merges and report are all real. The report labels replay runs.
