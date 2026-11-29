@@ -72,8 +72,11 @@ class EscOutcome:
     command: str = ""
     raw: str = ""
 
-    def block_for(self, method: str) -> MethodBlock | None:
-        hits = [b for b in self.blocks.values() if b.method == method]
+    def block_for(self, method: str, cls: str | None = None) -> MethodBlock | None:
+        """The proof block of `method`; `cls` (qualified class) disambiguates equal method names in
+        several classes (e.g. MAIN-PARA of a caller and of its subprogram)."""
+        hits = [b for b in self.blocks.values() if b.method == method
+                and (cls is None or b.signature.split("(")[0] == f"{cls}.{method}")]
         return hits[0] if len(hits) == 1 else None
 
 
@@ -127,7 +130,7 @@ class MethodVerdict:
 
 
 def classify(out: EscOutcome, method: str, *, has_unannotated_loop: bool = False,
-             calls_unspecified: bool = False) -> MethodVerdict:
+             calls_unspecified: bool = False, cls: str | None = None) -> MethodVerdict:
     """S3 classification table, rules 1–11."""
     if out.timed_out or out.exit_code in (124, 137):
         return MethodVerdict(Status.TIMEOUT, "OpenJML wall-clock limit")
@@ -135,7 +138,7 @@ def classify(out: EscOutcome, method: str, *, has_unannotated_loop: bool = False
         msg = "; ".join(out.errors[:3]) or ("parse or type errors in the instrumented code" if out.parse_errors
                                              else f"openjml exit {out.exit_code}")
         return MethodVerdict(Status.ERROR, f"OpenJML error: {msg}")
-    b = out.block_for(method)
+    b = out.block_for(method, cls)
     if b is None or b.status is None:
         return MethodVerdict(Status.ERROR, f"no completed proof for method {method} (not found or ambiguous)")
     if b.status == "ERROR":

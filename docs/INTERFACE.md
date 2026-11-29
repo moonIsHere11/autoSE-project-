@@ -4,7 +4,8 @@ Audience: the corpus/evaluation teammate and the generation/repair-loop teammate
 Owner: Nandini. **Any change to this file after v1.0 is announced at the top of `docs/PROGRESS.md`.**
 
 Contents: 1. CLI / Python API · 2. Translation manifest · 3. Test-case bundle · 4. Report ·
-5. Feedback files · 6. Held-out separation and seeds · 7. How target programs are run.
+5. Feedback files · 6. Held-out separation and seeds · 7. How target programs are run ·
+8. Inter-program CALL (convention and what is verified).
 
 ---
 
@@ -265,3 +266,70 @@ held-out evaluation data. See `docs/REPAIR_LOOP_GUIDE.md` for how to use it.
   flaky (counted and reported).
 * Environment: `LANG=C.UTF-8`, `TZ=UTC`, plus the case's `env`. GnuCOBOL runtime settings are in the
   report's `config.runtime_env`.
+
+---
+
+## 8. Inter-program CALL
+
+Programs are migrated leaf-first (callees before callers). The verifier checks both a subprogram on
+its own and every program that CALLs it.
+
+### 8.1 Java CALL convention (what the migration agents must produce)
+
+* **Subprogram** (`PROCEDURE DIVISION USING ...` / LINKAGE SECTION): a class `PascalCase(PROGRAM-ID)`
+  (any package). LINKAGE elementary items are non-private instance fields named camelCase, like
+  WORKING-STORAGE items; one method per paragraph as usual. Entry point:
+
+  ```java
+  public static int call(byte[]... args)
+  ```
+
+  `args[i]` is the exact COBOL storage of the i-th USING item (length = its byte length; DISPLAY,
+  COMP, COMP-3, COMP-5 encodings as in memory; `cobolrt.Codec.encode/decode` do this). On entry the
+  callee decodes its LINKAGE items from the arrays, runs, writes them back into the same arrays
+  (BY REFERENCE semantics; writing back only the items it may modify is fine) and returns its
+  RETURN-CODE. WORKING-STORAGE **and RETURN-CODE** live in one instance that persists across calls
+  (create it once, e.g. lazily in `call`). DISPLAY output goes to `System.out` in program order.
+  STOP RUN inside the callee: flush and `System.exit(returnCode)` with the callee's RETURN-CODE.
+* **Caller**: encode each USING item to bytes, `int rc = Sub.call(a, b, ...)`, decode the arrays back
+  into its fields **except BY CONTENT arguments**, then set its own RETURN-CODE to `rc`.
+
+RETURN-CODE, as measured with GnuCOBOL 3.2 (`tests/unit/test_call_semantics.py` re-measures it):
+
+| situation | behaviour |
+|---|---|
+| callee entered for the first time | its RETURN-CODE is 0, whatever the caller's is |
+| callee entered again | its RETURN-CODE is the value it had when it last returned (per program, never reset on entry) |
+| after the CALL returns | the caller's RETURN-CODE = the callee's RETURN-CODE |
+| GOBACK / EXIT PROGRAM / end of the last paragraph in the callee | return to the caller |
+| STOP RUN in the callee | the run ends; exit code = the callee's RETURN-CODE |
+| EXIT PROGRAM in the main program | does nothing (execution continues) |
+
+### 8.2 What the verifier does
+
+* **Callers (T1, T2a):** for `CALL 'LITERAL'` targets defined in the COBOL directory, the GnuCOBOL
+  oracle is linked with every transitively CALLed program (`cobc -x MAIN.cbl SUB1.cbl SUB2.cbl`, plain
+  and `-ftraceall`; the callees' preprocessed text is in the build cache key). Coverage stays per
+  program. The Java side needs nothing special (the caller's `main` runs the callee's class).
+  Literal seeds of a callee's conditions on its LINKAGE items are mapped to the caller's USING
+  arguments for input generation. A CALL whose target is not in the directory, a dynamic CALL
+  (`CALL identifier`) or a recursive CALL makes the program's T1/T2 NOT_APPLICABLE with the reason.
+* **Subprograms (T1, T2a):** a subprogram cannot run on its own. The verifier generates, in its
+  workspace copies only, a driver pair: a COBOL driver (WORKING-STORAGE copy of the LINKAGE records;
+  one ACCEPT per elementary item; `CALL 'SUB' USING ...`; `DISPLAY "NAME=" NAME` per elementary item;
+  `DISPLAY "RETURN-CODE=" RETURN-CODE`; GOBACK) and a Java driver doing the same through `call`
+  (cobolrt ACCEPT/encoding/DISPLAY, which are validated against GnuCOBOL). T1 compares the two
+  drivers' runs; coverage comes from the subprogram's own trace events. The driver never appears in
+  the report; units are `SUB::PARAGRAPH`. LINKAGE shapes without an exact driver (OCCURS, REDEFINES,
+  FILLER, edited pictures, JUSTIFIED, SYNC, P scaling, non-unique names, BY VALUE, RETURNING, a
+  LINKAGE item missing from USING) give NOT_APPLICABLE with the reason. A missing or non-conforming
+  `call` entry point gives NOT_APPLICABLE (the unit is not accepted).
+* **T2b / T3:** the COBOL interpreter executes `CALL 'LIT' [USING [BY REFERENCE|BY CONTENT]
+  identifier ...] [END-CALL]` against the callee's IR (LINKAGE bound to the caller's bytes or to a
+  copy, per-run persistent callee storage, the RETURN-CODE rules above), so the validation gate (a)
+  passes for callers and for subprograms (on the driver cases) and their other paragraphs are
+  eligible. A paragraph whose PERFORM closure contains a CALL is T2b/T3 NOT_APPLICABLE
+  ("CALL X: covered by T1 with linked callees"): the callee is not modelled inside JBMC.
+* Not supported (Unsupported construct, named in the reason): dynamic CALL, `ON EXCEPTION` /
+  `ON OVERFLOW`, `RETURNING`, `BY VALUE`, `OMITTED`, literal or reference-modified arguments,
+  `CANCEL`, LOCAL-STORAGE, nested programs, Java drivers for Python/Go targets.

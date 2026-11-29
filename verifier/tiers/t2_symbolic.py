@@ -197,7 +197,7 @@ def _unit(pl: Pipeline, pc: ProgramCtx, pt: ProgramT2b, para: str) -> tuple[Tier
         return t1u, t1u_fail
     # ---- JBMC -----------------------------------------------------------------------------------
     fast = pl.req.mode == "fast"
-    k = max(pl.cfg.t2.unwind_fast if fast else pl.cfg.t2.unwind_full, ref.loop_bound + 2)
+    k = max(pl.cfg.t2.unwind_fast if fast else pl.cfg.t2.unwind_full, ref.loop_bound + 2, harness_loop_bound(slots))
     k = min(k, 64)
     tmo = pl.cfg.t2.checker_timeout_fast_s if fast else pl.cfg.t2.checker_timeout_s
     cp = _harness_cp(pt, uw)
@@ -358,7 +358,21 @@ def _bounded(pl: Pipeline, work: Path, tag: str, cp: list[str], h: Harness, k: i
              mounts: list[Mount]) -> jbmc.JbmcOutcome:
     """Bounded check: `--unwind k` without unwinding assertions (paths beyond k are cut)."""
     return jbmc.run_jbmc(pl.runner, work, cp, h.qualified_harness, h.check_function, unwind=None, timeout_s=tmo,
-                         tag=tag, extra_mounts=mounts, extra_flags=["--unwind", str(k)])
+                         tag=tag, extra_mounts=mounts, extra_flags=bounded_flags(k))
+
+
+def harness_loop_bound(slots: list[Slot]) -> int:
+    """Unwinding the harness and reference need for their own constant loops: `pic(digits)` and
+    `RT.pow10(digits)` run `digits` iterations, so k must exceed the widest numeric field. With a smaller
+    k every path through them is cut, and a bounded run (no unwinding assertions) proves nothing (the
+    reachability check then rejects it)."""
+    return max((s.digits for s in slots if s.kind == "num"), default=0) + 2
+
+
+def bounded_flags(k: int) -> list[str]:
+    """JBMC 6.8 turns unwinding assertions on by default: a bounded run must switch them off explicitly,
+    otherwise it reports the same unwinding failure as the complete run (BOUND_INSUFFICIENT)."""
+    return ["--unwind", str(k), "--no-unwinding-assertions"]
 
 
 def _replay(pl: Pipeline, pt: ProgramT2b, uw: Path, h: Harness, lines: list[str]) -> str:

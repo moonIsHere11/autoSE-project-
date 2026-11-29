@@ -88,12 +88,13 @@ def _excluded(run: CaseRun | None) -> str | None:
     return None
 
 
-def compare_case(ir: IrProgram, spec: CaseSpec, exp: CaseRun) -> tuple[list[CaseMismatch], str | None]:
+def compare_case(ir: IrProgram, spec: CaseSpec, exp: CaseRun,
+                 programs: dict[str, IrProgram] | None = None) -> tuple[list[CaseMismatch], str | None]:
     """Run the interpreter on one case and compare with GnuCOBOL's result."""
     cid = spec.case_id()
     files = {f.name: f.data for f in spec.files_in}
     try:
-        res = run_program(ir, spec.stdin, files, spec.args, spec.env)
+        res = run_program(ir, spec.stdin, files, spec.args, spec.env, programs=programs)
     except InterpUnsupported as exc:
         return [], str(exc)
     out: list[CaseMismatch] = []
