@@ -400,3 +400,48 @@ def test_gnucobol_runs_the_generated_driver_like_the_model(runner: DockerRunner,
     assert (tmp_path / "out").read_bytes() == \
         b"L-AMT=-00012.50\nL-CODE=OK\nL-CNT=+0042\nL-SEP=-007\nRETURN-CODE=+000000000\n"
     assert int((tmp_path / "rc").read_text()) == 0
+
+
+def test_t0_file_checks_attribute_each_class_to_its_own_program(tmp_path: Path) -> None:
+    # A module puts several programs' classes in one target repo. With --units selecting only some of
+    # them, the other classes' file opens must not be charged to the selected programs.
+    from verifier.config import VerifierConfig
+    from verifier.langpacks.base import PackContext
+    from verifier.langpacks.java.pack import JavaPack
+    from verifier.tiers.t0_static import StaticInput, run_t0b
+
+    opener = """
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. OPENER.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT OUT-FILE ASSIGN TO "OUTF" ORGANIZATION IS LINE SEQUENTIAL.
+       DATA DIVISION.
+       FILE SECTION.
+       FD OUT-FILE.
+       01 OUT-REC PIC X(10).
+       PROCEDURE DIVISION.
+       P1.
+           OPEN OUTPUT OUT-FILE
+           CLOSE OUT-FILE
+           STOP RUN.
+"""
+    src = tmp_path / "src" / "app"
+    src.mkdir(parents=True)
+    (src / "Opener.java").write_text('package app;\npublic class Opener {\n  void p1() throws Exception {\n'
+                                     '    new java.io.FileOutputStream("OUTF").close();\n  }\n}\n', "utf-8")
+    (src / "Subp.java").write_text("package app;\npublic class Subp {\n  public static int call(byte[]... a) "
+                                   "{ return 0; }\n  void subMain() {}\n}\n", "utf-8")
+    pack = JavaPack()
+    cfg = VerifierConfig()
+    ctx = PackContext(cfg, DockerRunner(cfg.image), tmp_path, None, None)
+    idx = pack.index(tmp_path)
+    subp, opn = _parse(SUBP, "SUBP.cbl"), _parse(opener, "OPENER.cbl")
+    rs, ro = pack.resolve_program(ctx, idx, subp, None), pack.resolve_program(ctx, idx, opn, None)
+    alone = run_t0b(StaticInput("java", pack.static_rules(), idx, tmp_path, [(subp, rs)], set(), None, []))
+    charged = [c for c in alone.by_program["SUBP"] if c.name == "forbidden_api"]
+    assert charged and charged[0].status.value == "FAIL"  # Opener.java looks shared without the owners
+    owned = run_t0b(StaticInput("java", pack.static_rules(), idx, tmp_path, [(subp, rs)], set(), None, [],
+                                owners=[(subp, rs), (opn, ro)]))
+    assert all(c.status.value != "FAIL" for c in owned.by_program["SUBP"] if c.name == "forbidden_api")

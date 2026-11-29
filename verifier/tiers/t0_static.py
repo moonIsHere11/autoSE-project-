@@ -42,6 +42,9 @@ class StaticInput:
     previous: Report | None
     heldout_dirs: list[Path]
     dependency_files: dict[str, str] = field(default_factory=dict)  # name -> content (pom.xml, go.mod, ...)
+    # every program of the COBOL directory with its target class (not only the selected ones): a file
+    # owned by another program's class is checked against that program, never against the selection
+    owners: list[tuple[Program, ResolvedProgram]] = field(default_factory=list)
 
 
 @dataclass
@@ -312,7 +315,7 @@ def check_anti_overfitting(si: StaticInput, files: set[str]) -> list[Finding]:
 def run_t0b(si: StaticInput) -> StaticResult:
     start = time.monotonic()
     owned: dict[str, str] = {}  # file -> program id
-    for prog, rp in si.programs:
+    for prog, rp in [*si.programs, *si.owners]:
         if rp.type_sym is not None:
             owned.setdefault(rp.type_sym.file, prog.program_id)
     all_files = set(si.index.files)

@@ -369,7 +369,8 @@ class Pipeline:
                 dep_files[name] = p.read_text("utf-8", errors="replace")
         si = StaticInput(self.req.lang, self.pack.static_rules(), self.index, self.ws_target,
                          [(pc.program, pc.resolved) for pc in self.active() if pc.resolved is not None],
-                         cobol_lits, self.previous, self.cfg.all_heldout_dirs(), dep_files)
+                         cobol_lits, self.previous, self.cfg.all_heldout_dirs(), dep_files,
+                         owners=[(pc.program, pc.resolved) for pc in self.programs if pc.resolved is not None])
         st = run_t0b(si)
         for pc in self.active():
             checks: list[Check] = []
