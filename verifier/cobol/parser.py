@@ -401,6 +401,8 @@ class _ProcedureParser:
                 cur.skip_to_period()
                 continue
             if t.kind in (WORD, NUM) and t.up not in VERBS and cur.at_word("SECTION", k=1):
+                if para is not None:  # the paragraph before a SECTION header ends here (Phase 0 TEAM_NOTES 5)
+                    para.end_line = self._prev_line()
                 section = t.up
                 self.prog.sections.append(section)
                 cur.next()

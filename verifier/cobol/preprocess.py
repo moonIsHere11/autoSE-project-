@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shlex
 import shutil
 import tempfile
@@ -16,6 +17,7 @@ from verifier.config import CobolConfig
 from verifier.sandbox.docker_runner import DockerRunner, Mount
 
 Format = Literal["fixed", "free"]
+_HEADER = re.compile(r"\b(?:IDENTIFICATION|ID)\s+DIVISION\b|\bPROGRAM-ID\b")
 
 
 @dataclass
@@ -35,6 +37,16 @@ def detect_format(text: str) -> Format:
     head = " ".join(lines[:5]).upper()
     if ">>SOURCE" in head and "FREE" in head:
         return "free"
+    # Decisive: in fixed format the division headers and PROGRAM-ID start in Area A (column 8 or later).
+    # One of them starting in columns 1-7 means free format, however deeply other lines are indented
+    # (Phase 0 TEAM_NOTES 7: free-format PAYROLL with column-36 continuation lines was read as fixed).
+    for ln in lines:
+        up = ln.upper()
+        m = _HEADER.search(up)
+        if m is not None:
+            if m.start() < 7:
+                return "free"
+            break
     fixed = free = 0
     for ln in lines:
         if len(ln) >= 7 and ln[6] in "*/-dD" and (ln[:6].strip() == "" or ln[:6].strip().isdigit()):
