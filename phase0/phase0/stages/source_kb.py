@@ -29,7 +29,8 @@ from phase0.stages.tolerant import TolerantProgram, analyse_file
 from phase0.toolbox import Toolbox
 
 # failure modes of Phase 1's regex analyser on unusual input; anything else is a bug and propagates
-TOLERANT_ERRORS = (ValueError, KeyError, IndexError, AttributeError, TypeError, UnicodeDecodeError)
+TOLERANT_ERRORS = (ValueError, KeyError, IndexError, AttributeError, TypeError, UnicodeDecodeError,
+                   ImportError)  # ImportError: Phase 1's analyser is not in this checkout; the file is "failed"
 
 
 @dataclass
