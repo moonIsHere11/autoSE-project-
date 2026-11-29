@@ -36,8 +36,8 @@ gate. Not production grade; honest about what each check proves.
      program (all paragraphs + all callees) and per module (all programs + module gate).
 4. KB updates during the run: agents file typed findings (append-only log); a deterministic curator
    accepts those whose evidence exists at each wave boundary into a versioned overlay
-   (`kb/overlay/learned.json`, new overlay version); later briefs include accepted facts; everything
-   else is listed for a human in the report. User notes live in `kb/overlay/notes.json`.
+   (`kb_overlay/learned.json`, new overlay version); later briefs include accepted facts; everything
+   else is listed for a human in the report. User notes live in `kb_overlay/notes.json` (outside `kb/`, which Phase 0 rebuilds from scratch).
 
 ## Non-goals / anti-goals
 
@@ -62,7 +62,8 @@ gate. Not production grade; honest about what each check proves.
 ```
 OUT/ config.yaml  state.json  REPORT.md  ledger.json
      source/            copy of INPUT (read-only for agents)
-     kb/                Phase 0 KB + overlay/{notes.json, findings.jsonl, learned.json, version}
+     kb/                Phase 0 KB (rebuilt by Phase 0; never edited by agents)
+     kb_overlay/        notes.json, findings.jsonl, learned.json, version (the run's own KB layer)
      plan/              architecture.{json,md} (planner part 1), order.{json,md} (part 2)
      migrated/          git repo, branch main = verified code only; AGENTS.md map, build.sh, src/main/java/app/...
      worktrees/WP-*/    one git worktree per running package (branch wp/WP-*)

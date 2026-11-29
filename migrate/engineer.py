@@ -47,7 +47,9 @@ def brief(ctx: WorkContext, module_name: str, module_purpose: str) -> str:
     tier = ctx.project.config["gate"]["required_tier"]
     L = [f"# Work package {wp.id} (wave {wp.wave})", "",
          f"Module: {module_name} (`{wp.module}`): {module_purpose or 'no purpose recorded'}",
-         f"Java package: `{wp.package}`, directory `{wp.path}`. Write only there.", "", "## What to build", ""]
+         f"Java package: `{wp.package}`, directory `{wp.path}`. Write only there; every file name must start with "
+         f"one of your class names (helpers like `{pascal(wp.programs[0])}Record.java` are fine).", "",
+         "## What to build", ""]
     for p in wp.programs:
         kind = "SUBPROGRAM: entry point `public static int call(byte[]... args)`, no main" \
             if facts.is_subprogram(p) else "main program: `public static void main(String[] args)`"

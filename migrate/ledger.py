@@ -179,7 +179,9 @@ def render_report(p: Project, ledger: dict) -> str:
 
 
 def write_report(p: Project) -> Path:
+    from .html import render_html
     ledger = build_ledger(p)
     out = p.root / "REPORT.md"
     out.write_text(render_report(p, ledger))
+    (p.root / "REPORT.html").write_text(render_html(p, ledger))
     return out
