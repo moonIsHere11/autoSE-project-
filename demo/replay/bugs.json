@@ -1,0 +1,16 @@
+{
+  "LOANAGE": [
+    {
+      "file": "Loanage.java",
+      "find": "        long sum = lnPrincipal + wsPenalty;\n        if (sum > 999999999L) {\n            wsOverflowCount = (wsOverflowCount + 1) % 100000;     // ON SIZE ERROR: principal unchanged\n        } else {\n            lnPrincipal = sum;\n            wsTotalPenalty = (wsTotalPenalty + wsPenalty) % 100000000000L;\n        }",
+      "replace": "        lnPrincipal = (lnPrincipal + wsPenalty) % 1000000000L;    // PIC 9(7)V99\n        wsTotalPenalty = (wsTotalPenalty + wsPenalty) % 100000000000L;"
+    }
+  ],
+  "FEECALC": [
+    {
+      "file": "Feecalc.java",
+      "find": "        long q = v / d;\n        long r = v % d;\n        if ((r < 0 ? -r : r) * 2 >= d) {\n            q += v < 0 ? -1 : 1;\n        }\n        return q;",
+      "replace": "        return (v + d / 2) / d;"
+    }
+  ]
+}
