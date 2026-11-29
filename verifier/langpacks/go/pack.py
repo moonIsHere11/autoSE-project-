@@ -657,7 +657,7 @@ def go_type_base(type_text: str) -> str:
 
 
 GO_STDLIB_ALLOWED = [
-    "bufio", "bytes", "cmp", "container", "encoding/binary", "encoding/hex", "errors", "fmt", "io", "math",
+    "bufio", "bytes", "cmp", "container", "encoding/binary", "encoding/hex", "encoding/json", "errors", "fmt", "io", "math",
     "os", "path", "path/filepath", "slices", "maps", "sort", "strconv", "strings", "time", "unicode",
     "unicode/utf8", "unicode/utf16", "cobolrt",
 ]

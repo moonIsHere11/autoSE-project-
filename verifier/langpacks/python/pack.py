@@ -726,7 +726,7 @@ def parse_python_dependencies(content: str) -> list[str]:
 
 PY_STDLIB_ALLOWED = [
     "__future__", "abc", "array", "binascii", "bisect", "builtins", "calendar", "cmath", "codecs", "collections",
-    "contextlib", "copy", "dataclasses", "datetime", "decimal", "enum", "fractions", "functools", "heapq", "io",
+    "contextlib", "copy", "dataclasses", "datetime", "decimal", "enum", "json", "fractions", "functools", "heapq", "io",
     "itertools", "math", "numbers", "operator", "os", "pathlib", "random", "re", "string", "struct", "sys",
     "textwrap", "time", "typing", "unicodedata", "warnings", "zoneinfo", "cobolrt",
 ]
