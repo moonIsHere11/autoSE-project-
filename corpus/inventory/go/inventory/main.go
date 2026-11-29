@@ -166,7 +166,8 @@ func (p *Inventory) ValueItem() {
 		p.WsStatus = "R"
 		p.WsReorderCount = (p.WsReorderCount + 1) % 10000
 	}
-	p.WsTotalValue = p.WsTotalValue + p.WsAmount
+	// ADD without ON SIZE ERROR: S9(11)V99 keeps the low-order 13 digits (Go's % keeps the sign)
+	p.WsTotalValue = (p.WsTotalValue + p.WsAmount) % 10000000000000
 }
 
 // RejectItem is REJECT-ITEM.

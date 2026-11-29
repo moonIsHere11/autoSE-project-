@@ -173,3 +173,64 @@ program only performs the paragraph when hours > 40, so T1 passes.
 *Decision:* keep the check (spec: T1u/T2b quantify over the PIC domain; "never weaken a check") and
 fix the translation to drop the sign like COBOL. LIMITATIONS.md explains that unit-level tiers are
 stricter than program context.
+
+### D21 — Branch and ownership for the second phase (29 Nov)
+*Context:* teammates built Phase 0 (`phase0` branch) and the harness/planner/adapter (`phase2`, which contains
+`phase0`). Neither touched `verifier/`.
+*Decision:* verifier work continues on `nan-v2`, branched from `phase2`. Changes outside the verifier are kept to
+what integration needs, each covered by the owners' own tests (all suites green):
+- Phase 0 `target.py`, `toolbox.py`, `cli.py`, two driver templates and the gap-id scan path;
+- the adapter's verify call (one line: `config=`).
+
+### D22 — One dialect rule for the KB and the oracle (Phase 0 TEAM_NOTES 2)
+*Context:* the adapter ignored `config.yaml: source.dialect`; the verifier's layout model is validated for
+`-std=default` only (`binary-size 1-2-4-8`), and other dialects change layouts.
+*Decision:* `verifier.config.config_for_dialect` is the single function both sides use. `default` is unchanged;
+any other dialect is refused with the reason (adapter: red `build_error`; `phase0 build`: exit 2).
+*Alternatives:* pass any dialect through — rejected: the KB and the verifier's decoding would silently use the
+wrong field sizes.
+
+### D23 — CardDemo CBSTM03A is out of scope as written, not a parser bug
+*Context:* TEAM_NOTES 6 reported a `datadiv` error. The copybook `CUSTREC.cpy` is TAB-indented.
+*Decision:* GnuCOBOL 3.2 (`cobc -fsyntax-only -std=default -fformat=fixed`) itself rejects it, because tabs expand
+past column 72 and `PIC X(25).` becomes `PIC X(2`. The verifier agrees with its oracle; nothing to fix. The
+other report (qualified `OCCURS … DEPENDING ON X OF Y`, CSUTLDTC) was a real gap and is fixed.
+
+### D24 — Binary floating point anywhere in program code is a T0 ERROR
+*Context:* 8 of the 12 surviving planted bugs (6 Nov) did decimal arithmetic in `double`. T0 only warned on
+floating-point *types*, and missed `.doubleValue()` and Java float literals.
+*Decision:* any binary floating point in the program's code is an ERROR:
+- Java: a `double`/`float` type or cast, a float literal, `doubleValue()`/`floatValue()`;
+- Python: `float(...)` or a float literal;
+- Go: `float32`/`float64`.
+
+It stays allowed when the COBOL program itself has COMP-1/COMP-2 items. No correct corpus translation in any
+language uses floating point.
+
+### D25 — Self-test sampling covers every bug type
+*Context:* `sample_mutants` round-robined categories in alphabetical order, so with 3 mutants per program only
+branch_swap/comparison/double/loop_bound were ever sampled.
+*Decision:* the category order is a seeded shuffle per program (still deterministic for seed and program). The
+6 Nov numbers were produced with the old sampler and are not comparable mutant for mutant.
+
+### D26 — Unit-level evidence for Python and Go: T1u against the validated COBOL interpreter
+*Context:* the spec's Python T2b (CrossHair against an emitted Python reference) and any Go model checking were
+out of reach tonight; Python and Go had no per-paragraph evidence at all.
+*Decision:* `verifier/tiers/t1u_model.py` generates a harness in the target language that loads random
+PIC-domain states into the candidate object, runs the unit's method, and compares every touched field with
+`interp.run_paragraph`.
+- The harness is a Python driver module, or a `_test.go` file in a copy of the Go package.
+- The interpreter is trusted only after validation gate (a) (D17).
+- The result is labelled `unit_differential` (testing, not proof).
+- A failure makes the unit's T2b FAIL, as for Java.
+- Python T2b itself stays NOT_APPLICABLE (STUB); Go T2b stays NOT_APPLICABLE by design.
+- Fields under REDEFINES, FILE SECTION record fields and OCCURS tables are excluded with reasons. Random
+  independent values there would be impossible COBOL states (found as 200/200 false mismatches on CHECKDIG and
+  INVENTORY before the exclusion).
+
+### D27 — INVENTORY totals truncate like COBOL (all three translations)
+*Context:* the new Python T1u found `ADD WS-AMOUNT TO WS-TOTAL-VALUE` (no ON SIZE ERROR, `S9(11)V99`)
+translated as an unbounded addition in Python, Go and Java. The program never reaches such totals (T1 passes),
+but the paragraph is wrong for valid PIC states.
+*Decision:* fix the translations (keep the low-order 13 digits, sign kept), as D20 did for PAYROLL. The check is
+not weakened.

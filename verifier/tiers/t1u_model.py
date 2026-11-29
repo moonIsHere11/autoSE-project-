@@ -156,6 +156,7 @@ def _unit(pl: Pipeline, pc: ProgramCtx, irp: ir.IrProgram, para: str) -> TierRes
     if params:
         raise Unsupported(f"target method {method} takes parameters ({', '.join(params)})")
     closure = [para] + [p for p in ir.perform_closure(irp, para) if p != para]
+    _check_constructs(irp, closure)
     slots = _slots(pc, irp, closure, lang)
     if not slots:
         raise Unsupported("the unit touches no data field")
@@ -209,6 +210,22 @@ def _unit(pl: Pipeline, pc: ProgramCtx, irp: ir.IrProgram, para: str) -> TierRes
                            count=len(bad), severity=4, example_case=f"state #{i}", counterexample_id=cx.id)
     return TierResult(status=Status.FAIL, method=METHOD, scope=scope, cases_run=run, cases_failed=len(bad),
                       cases_excluded=excluded, duration_s=dur, counterexamples=[cx], failure_signatures=[sig])
+
+
+def _check_constructs(irp: ir.IrProgram, closure: list[str]) -> None:
+    """Constructs whose COBOL result on arbitrary random states is not meaningful evidence (same refusals as
+    the Java reference emitter, so every language treats them alike)."""
+    for name in closure:
+        p = irp.paragraph(name)
+        for s in p.walk() if p is not None else []:
+            if isinstance(s, ir.Move) and isinstance(s.src, ir.Ref):
+                src = s.src.item
+                if src.pic is not None and src.pic.category != "numeric" and not src.children:
+                    for d in s.dsts:
+                        if d.item.pic is not None and d.item.pic.category == "numeric":
+                            # random non-digit text in an X field is a state the program normally guards
+                            # against; GnuCOBOL's de-editing of it is not what the unit is about
+                            raise Unsupported(f"MOVE alphanumeric {src.name} to numeric {d.item.name} (de-editing)")
 
 
 # ---------------------------------------------------------------------------------------------
