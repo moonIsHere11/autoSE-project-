@@ -53,3 +53,13 @@ def test_missing_method_and_wall_clock() -> None:
     out = _load("Account")
     assert classify(out, "nope").status == Status.ERROR
     assert classify(parse_esc_output("", 124, timed_out=True), "deposit").status == Status.TIMEOUT
+
+
+def test_infeasible_is_error_unless_the_unit_calls_an_uncontracted_method() -> None:
+    out = parse_esc_output(
+        "Starting proof of Inv.validateRecord() with prover z3-5.1.0\n"
+        "src/Inv.java:9: verify: Invariants+Preconditions appear to be contradictory in method Inv.validateRecord()\n"
+        "Completed proof of Inv.validateRecord() with prover z3-5.1.0 - with warnings [1.20 secs]\n", 6)
+    assert classify(out, "validateRecord").status == Status.ERROR  # our contract is vacuous: verifier problem
+    v = classify(out, "validateRecord", calls_unspecified=True)
+    assert v.status == Status.NOT_APPLICABLE and "callee without a contract" in v.reason

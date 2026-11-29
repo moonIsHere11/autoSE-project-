@@ -91,6 +91,7 @@ class T2Config(_Strict):
     mutants: int = 5
     mutants_fast: int = 3
     min_kill_rate: float = 0.6
+    jbmc_memory_mb: int = 5120  # per JBMC container (the default sandbox cap is limits.memory_mb)
     t1u_fast: int = 200
     t1u_full: int = 1000
     fast_budget_s: float = 120.0  # total T2b time per program in fast mode; later units are SKIPPED
