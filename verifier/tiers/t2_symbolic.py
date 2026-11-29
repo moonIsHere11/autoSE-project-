@@ -17,7 +17,8 @@ NOT_APPLICABLE with the exact reason):
 6. vacuity: the `reach` run must FAIL, and mutation sanity must kill most COBOL-semantic mutants of
    the candidate unit; otherwise a PASS is downgraded to ERROR.
 
-Python T2b (CrossHair) is in `t2_crosshair.py`; Go is NOT_APPLICABLE (no mature model checker).
+Python and Go have no reference emitter or model checker: their unit-level evidence is T1u against the
+validated COBOL interpreter (`t1u_model.py`); T2b is NOT_APPLICABLE for them (Python's labelled STUB).
 """
 
 from __future__ import annotations
@@ -89,18 +90,12 @@ class ProgramT2b:
 # ---------------------------------------------------------------------------------------------
 def run_t2b(pl: Pipeline, pc: ProgramCtx) -> dict[str, TierResult]:
     paras = pc.selected_paragraphs
-    if pl.req.lang == "go":
-        return {p: TierResult.not_applicable("no mature model checker for Go (spec section 6, T2b.6)", METHOD)
-                for p in paras}
-    if pl.req.lang == "python":
-        from verifier.pipeline import optional
+    if pl.req.lang in ("python", "go"):
+        # no reference emitter / model checker for these targets: unit-level evidence is T1u against the
+        # validated COBOL interpreter (verifier/tiers/t1u_model.py); T2b stays NOT_APPLICABLE (Python: STUB)
+        from verifier.tiers.t1u_model import run_t1u_model
 
-        run_py = optional("verifier.tiers.t2_crosshair", "run_t2b_python")
-        if run_py is None:
-            return {p: TierResult(status=Status.NOT_APPLICABLE, stub=True, reason="Python T2b not implemented yet")
-                    for p in paras}
-        result: dict[str, TierResult] = run_py(pl, pc)
-        return result
+        return run_t1u_model(pl, pc)
     prog = pc.program
     start = time.monotonic()
     work = pl.req.out / "t2b" / prog.program_id
