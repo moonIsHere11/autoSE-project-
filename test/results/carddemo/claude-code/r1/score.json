@@ -1,0 +1,82 @@
+{
+  "arm": "carddemo/claude-code/r1",
+  "source": "/home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/claude-code/r1/source",
+  "target": "/home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/claude-code/r1/migrated",
+  "seconds": 2.2,
+  "programs_in_scope": 3,
+  "programs_passed": 0,
+  "pass_rate": 0.0,
+  "paragraphs": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 0,
+    "unchecked": 30
+  },
+  "out_of_scope": {
+    "CBACT01C": "uses indexed files",
+    "CBACT02C": "uses indexed files",
+    "CBACT03C": "uses indexed files",
+    "CBACT04C": "uses indexed files",
+    "CBCUS01C": "uses indexed files",
+    "CBEXPORT": "uses indexed files",
+    "CBIMPORT": "uses indexed files",
+    "CBSTM03B": "uses indexed files",
+    "CBTRN01C": "uses indexed files",
+    "CBTRN02C": "uses indexed files",
+    "CBTRN03C": "uses indexed files",
+    "COACTUPC": "uses EXEC CICS",
+    "COACTVWC": "uses EXEC CICS",
+    "COADM01C": "uses EXEC CICS",
+    "COBIL00C": "uses EXEC CICS",
+    "COCRDLIC": "uses EXEC CICS",
+    "COCRDSLC": "uses EXEC CICS",
+    "COCRDUPC": "uses EXEC CICS",
+    "COMEN01C": "uses EXEC CICS",
+    "CORPT00C": "uses EXEC CICS",
+    "COSGN00C": "uses EXEC CICS",
+    "COTRN00C": "uses EXEC CICS",
+    "COTRN01C": "uses EXEC CICS",
+    "COTRN02C": "uses EXEC CICS",
+    "COUSR00C": "uses EXEC CICS",
+    "COUSR01C": "uses EXEC CICS",
+    "COUSR02C": "uses EXEC CICS",
+    "COUSR03C": "uses EXEC CICS"
+  },
+  "programs": {
+    "CBSTM03A": {
+      "passed": false,
+      "blockers": [
+        "(MAIN): T1 NOT_APPLICABLE: CALL 'CBSTM03B' at cbl/CBSTM03A.CBL:351: program CBSTM03B is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)",
+        "0000-START: T1 NOT_APPLICABLE: CALL 'CBSTM03B' at cbl/CBSTM03A.CBL:351: program CBSTM03B is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)",
+        "1000-MAINLINE: T1 NOT_APPLICABLE: CALL 'CBSTM03B' at cbl/CBSTM03A.CBL:351: program CBSTM03B is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)",
+        "9999-GOBACK: T1 NOT_APPLICABLE: CALL 'CBSTM03B' at cbl/CBSTM03A.CBL:351: program CBSTM03B is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)",
+        "1000-XREFFILE-GET-NEXT: T1 NOT_APPLICABLE: CALL 'CBSTM03B' at cbl/CBSTM03A.CBL:351: program CBSTM03B is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)"
+      ],
+      "levels": {
+        "unchecked": 26
+      }
+    },
+    "COBSWAIT": {
+      "passed": false,
+      "blockers": [
+        "(MAIN): T1 NOT_APPLICABLE: CALL 'MVSWAIT' at cbl/COBSWAIT.cbl:38: program MVSWAIT is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)"
+      ],
+      "levels": {
+        "unchecked": 1
+      }
+    },
+    "CSUTLDTC": {
+      "passed": false,
+      "blockers": [
+        "(MAIN): T1 NOT_APPLICABLE: CALL 'CEEDAYS' at cbl/CSUTLDTC.cbl:116: program CEEDAYS is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)",
+        "A000-MAIN: T1 NOT_APPLICABLE: CALL 'CEEDAYS' at cbl/CSUTLDTC.cbl:116: program CEEDAYS is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)",
+        "A000-MAIN-EXIT: T1 NOT_APPLICABLE: CALL 'CEEDAYS' at cbl/CSUTLDTC.cbl:116: program CEEDAYS is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)"
+      ],
+      "levels": {
+        "unchecked": 3
+      }
+    }
+  },
+  "verifier_verdict": "red",
+  "verifier_summary": "30 paragraph(s) checked: 0 proven/bounded by T2, 30 blocked.\nBlocked units: CBSTM03A::(MAIN): T1 NOT_APPLICABLE: CALL 'CBSTM03B' at cbl/CBSTM03A.CBL:351: program CBSTM03B is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked); CBSTM03A::0000-START: T1 NOT_APPLICABLE: CALL 'CBSTM03B' at cbl/CBSTM03A.CBL:351: program CBSTM03B is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked); CBSTM03A::1000-MAINLINE: T1 NOT_APPLICABLE: CALL 'CBSTM03B' at cbl/CBSTM03"
+}

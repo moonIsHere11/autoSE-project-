@@ -1,0 +1,1320 @@
+{
+  "kb_version": "d64cce869b87f29e76375054312f64cbb31f79e64f97eec590a2c03c7ab78dd6",
+  "totals": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 0,
+    "unchecked": 0
+  },
+  "lanes": {
+    "verified": {
+      "packages": 0,
+      "merged": 0
+    },
+    "tests": {
+      "packages": 31,
+      "merged": 25
+    }
+  },
+  "packages": {
+    "WP-CBACT01C": {
+      "status": "merged",
+      "programs": [
+        "CBACT01C"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "19b8279d7659aaf99c544e5e8a3066c5b9add106",
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 424486,
+        "tokens_out": 174290
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-CBACT01C QA contract written: src/main/java/app/exp/Cbact01cPorts.java (AcctFile, Files, CobDatFt, Abend ports, Abended exception, Env) and src/test/java/app/exp/Cbact01cTest.java with 8 cases covering open error abend (35), empty file, one record (OUT/ARRY/VBRC layouts, COMP-3 2525.00 default, reissue date truncated to 10), non-zero COMP-3 debit, close error abend (42), read error abend (23), OUT write error abend (34), and two records in order. Expected values were derived from the COBOL and copybooks and spot-checked for offsets and COMP-3 hex. check_tests exits 0.",
+        "cases": 8,
+        "usage": {
+          "tokens_in": 181270,
+          "tokens_out": 49481
+        },
+        "files": [
+          "src/main/java/app/exp/Cbact01cPorts.java",
+          "src/test/java/app/exp/Cbact01cTest.java"
+        ]
+      }
+    },
+    "WP-CBACT02C": {
+      "status": "merged",
+      "programs": [
+        "CBACT02C"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "580607e59d28449c3af535dc9c6d9d4eb5fc10e2",
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 48150,
+        "tokens_out": 14350
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote app.exp Cbact02cPorts (CardFile port with openInput/readNext/close returning FILE STATUS and the 150-byte record, Abend port, AbendSignal, Env) and app.exp Cbact02cTest with 7 cases: main path with two records then end of file and close, empty file, open status 35, read status 30, open status 92 (9-branch, 9050), open status 3X (NOT NUMERIC branch, 3088), and close status 61. Expected stdout, return code, abend code 999 and timing 0, and read/close/assign-name effects were derived from CBACT02C.cbl. check_tests exits 0. Not covered: the overflow and fall-through hazards, since MAIN performs each paragraph alone.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 75885,
+          "tokens_out": 21533
+        },
+        "files": [
+          "src/main/java/app/exp/Cbact02cPorts.java",
+          "src/test/java/app/exp/Cbact02cTest.java"
+        ]
+      }
+    },
+    "WP-CBACT03C": {
+      "status": "merged",
+      "programs": [
+        "CBACT03C"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "32c0038d3d1b6f6f9805ced8a9ebd2ae5ee419d0",
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 83318,
+        "tokens_out": 19219
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/exp/Cbact03cPorts.java (XrefFile port with open/readNext/close, Abend port for CEE3ABD, ReadResult, AbendSignal, Env) and src/test/java/app/exp/Cbact03cTest.java with 7 Check.test cases: happy path, empty file, open 35, read error 46, close 34, open 92 (high-order branch, NNNN9050), and record pass-through. Expected values were derived from the COBOL, including the TWO-BYTES-BINARY truncation path. check_tests compiles (exit 0).",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 71739,
+          "tokens_out": 23165
+        },
+        "files": [
+          "src/main/java/app/exp/Cbact03cPorts.java",
+          "src/test/java/app/exp/Cbact03cTest.java"
+        ]
+      }
+    },
+    "WP-CBACT04C": {
+      "status": "merged",
+      "programs": [
+        "CBACT04C"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "e0aac3e16ba415c904322028fe606186ddd75b04",
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 254261,
+        "tokens_out": 63025
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-CBACT04C contract written: src/main/java/app/exp/Cbact04cPorts.java (Indexed, Files, Abend ports, AbendSignal, Env) and src/test/java/app/exp/Cbact04cTest.java with 8 acceptance cases derived from cbl/CBACT04C.cbl (run via Cbact04c.env and Cbact04c.call). Covers the no-rate path with file modes and banners, interest truncation to cents and the 350-byte TRAN-RECORD layout, account rewrite with cycle-total reset, DEFAULT discount-group fallback, account-not-found abend 999, TCATBALF open failure, TRANSACT write failure, and REWRITE balance overflow truncation. check_tests exit=0. Open point for a human: the DEFAULT fallback case assumes the sequential READ in 1200-A returns the DEFAULT record via the fake's sequential readNext, which may not match a keyed read in production; I did not verify this against the file access mode.",
+        "cases": 8,
+        "usage": {
+          "tokens_in": 181503,
+          "tokens_out": 64290
+        },
+        "files": [
+          "src/main/java/app/exp/Cbact04cPorts.java",
+          "src/test/java/app/exp/Cbact04cTest.java"
+        ]
+      }
+    },
+    "WP-CBCUS01C": {
+      "status": "merged",
+      "programs": [
+        "CBCUS01C"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "0c87cac7dd2d0887f1c21b75099a0a3948b96922",
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 48406,
+        "tokens_out": 15228
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-CBCUS01C QA contract written. Ports file src/main/java/app/exp/Cbcus01cPorts.java defines the Custfile port (openInput, readNext, close) with 500-byte records and FILE STATUS strings, the Abend port for CEE3ABD, and an Env holder. Test file src/test/java/app/exp/Cbcus01cTest.java has seven cases: main path with two records, empty file, OPEN status 35, OPEN status 3A (non-numeric branch, display 3065), READ status 92 (display 9050), READ status 46, and CLOSE status 41. Each case checks stdout, RETURN-CODE or abend, and call counts, with expected values derived from the COBOL. check_tests exits 0 against the stub. Note: the 9050 and 3065 expectations depend on GnuCOBOL's big-endian binary layout for TWO-BYTES-BINARY, which is worth a human look.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 107203,
+          "tokens_out": 26148
+        },
+        "files": [
+          "src/main/java/app/exp/Cbcus01cPorts.java",
+          "src/test/java/app/exp/Cbcus01cTest.java"
+        ]
+      }
+    },
+    "WP-CBEXPORT": {
+      "status": "merged",
+      "programs": [
+        "CBEXPORT"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "4928adf390560eff08e4f4c7d61730e9a1910b4e",
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 1346357,
+        "tokens_out": 45523
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/exp/CbexportPorts.java (file ports for CUSTFILE, ACCTFILE, XREFFILE, TRANSACT, CARDFILE, EXPFILE with COBOL FILE STATUS codes, an Abend port, and an Env holder) and src/test/java/app/exp/CbexportTest.java (11 Check.test cases covering empty inputs and open names, each record type C/A/X/T/D with mapped offsets and EXP-* fields, record order and totals, open and read/write failure abends). check_tests exits 0. Not covered: ADD overflow on the PIC 9(09) counters (needs about 10^9 records, not practical to test), and the COMP/COMP-3 byte layout of the export record.",
+        "cases": 11,
+        "usage": {
+          "tokens_in": 371924,
+          "tokens_out": 41550
+        },
+        "files": [
+          "src/main/java/app/exp/CbexportPorts.java",
+          "src/test/java/app/exp/CbexportTest.java"
+        ]
+      }
+    },
+    "WP-CBIMPORT": {
+      "status": "merged",
+      "programs": [
+        "CBIMPORT"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "a06eb180901b63a0421573b1ed9a320bf38e4a07",
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 411512,
+        "tokens_out": 19417
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-CBIMPORT contract written: CbimportPorts.java (Indexed EXPFILE reader, Seq writers for CUSTOUT/ACCTOUT/XREFOUT/TRNXOUT/CARDOUT/ERROUT, Abend port with Abended exception, Env) and CbimportTest.java with 9 cases covering the empty run, routing and record lengths for each type, unknown type to ERROUT with 7-digit truncated sequence, EXPFILE read error and open failure abends, customer write failure abend, ERROUT write failure continuing, and a mixed stream with counts. Expected values are taken from the COBOL source. The overflow and packed-field hazards are not separately tested. check_tests exits 0.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 220508,
+          "tokens_out": 31860
+        },
+        "files": [
+          "src/main/java/app/exp/CbimportPorts.java",
+          "src/test/java/app/exp/CbimportTest.java"
+        ]
+      }
+    },
+    "WP-CBSTM03B": {
+      "status": "merged",
+      "programs": [
+        "CBSTM03B"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "c4dca7c58b3f4d62d6bab7c511ae86678c08cc42",
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 55585,
+        "tokens_out": 23447
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote app.exp Cbstm03bPorts (TrnxFile, XrefFile, CustFile, AcctFile ports with ReadResult and Env) and Cbstm03bTest with 11 cases: OPEN/READ/CLOSE on TRNXFILE and XREFFILE, keyed CUSTFILE and ACCTFILE reads found and not found, ACCTFILE open status 35 passed to RC, and an unknown DD that leaves RC and files untouched. Expected values come from reading the COBOL. check_tests exits 0.",
+        "cases": 11,
+        "usage": {
+          "tokens_in": 80139,
+          "tokens_out": 23669
+        },
+        "files": [
+          "src/main/java/app/exp/Cbstm03bPorts.java",
+          "src/test/java/app/exp/Cbstm03bTest.java"
+        ]
+      }
+    },
+    "WP-CBTRN01C": {
+      "status": "merged",
+      "programs": [
+        "CBTRN01C"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "328730047345491895d33577768cec7375638fda",
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 212341,
+        "tokens_out": 28853
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-CBTRN01C QA contract written. Ports file src/main/java/app/exp/Cbtrn01cPorts.java defines Sequential (DALYTRAN) and Indexed (CUSTFILE, XREFFILE, CARDFILE, ACCTFILE, TRANFILE) ports with FILE STATUS codes, and an Env holding one of each. Test file src/test/java/app/exp/Cbtrn01cTest.java has five Check.test cases: happy path with EOF re-running the last lookup on stale DALYTRAN-RECORD, unknown card skip, account not found, two transactions in file order, and empty file open/close order. Expected output and file operations are derived from MAIN-PARA (lines 155-197), 1000-DALYTRAN-GET-NEXT, 2000-LOOKUP-XREF and 3000-READ-ACCOUNT. check_tests exit=0. Not covered: the abend path (CEE3ABD, non-'10' read status, INVALID-KEY on open), and the empty-file case only asserts banners and open/close order, not the stale-record lookup it triggers.",
+        "cases": 5,
+        "usage": {
+          "tokens_in": 179758,
+          "tokens_out": 55781
+        },
+        "files": [
+          "src/main/java/app/exp/Cbtrn01cPorts.java",
+          "src/test/java/app/exp/Cbtrn01cTest.java"
+        ]
+      }
+    },
+    "WP-CBTRN02C": {
+      "status": "failed",
+      "programs": [
+        "CBTRN02C"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "attempts_exhausted after 3 submission(s)",
+      "attempts": 3,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses indexed files"
+    },
+    "WP-CBTRN03C": {
+      "status": "failed",
+      "programs": [
+        "CBTRN03C"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "max_steps after 1 submission(s)",
+      "attempts": 1,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses indexed files"
+    },
+    "WP-COADM01C": {
+      "status": "merged",
+      "programs": [
+        "COADM01C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "1fdefeea7e5a2d762a52c06b7ea1fbc6bd340d2d",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 278368,
+        "tokens_out": 49417
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote the contract src/main/java/app/screen/Coadm01cPorts.java (Cics port: commarea, aid, sendMap, receiveMap, xctl with RESP, returnTransid; Env holder) and src/test/java/app/screen/Coadm01cTest.java with 9 black-box cases derived from cbl/COADM01C.cbl: no-commarea signon transfer, first entry menu send and CA00 return, valid option 3 XCTL with 160-byte commarea, option 6 upper bound, option 7 and blank option rejection, PF3 to signon, other AID invalid-key message, and PGMIDERR on XCTL. check_tests exits 0 (compiles against the API stub). Coadm01c.run(env, args) is not implemented yet.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 154394,
+          "tokens_out": 32654
+        },
+        "files": [
+          "src/main/java/app/screen/Coadm01cPorts.java",
+          "src/test/java/app/screen/Coadm01cTest.java"
+        ]
+      }
+    },
+    "WP-COBIL00C": {
+      "status": "failed",
+      "programs": [
+        "COBIL00C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "attempts_exhausted after 3 submission(s)",
+      "attempts": 3,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS"
+    },
+    "WP-COMEN01C": {
+      "status": "merged",
+      "programs": [
+        "COMEN01C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "5463f84ed026083a3fcc1c8a034005417c24e0c9",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 182653,
+        "tokens_out": 40011
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-COMEN01C contract and tests written. Ports file src/main/java/app/screen/Comen01cPorts.java defines Clock, CicsTask, and Cics ports plus an Env holder. Test file src/test/java/app/screen/Comen01cTest.java has 11 black-box cases covering the first-entry menu, no-commarea signon transfer, PF3, invalid key, options 3 and 10 transfers, out-of-range and blank and non-numeric option validation, and uninstalled and installed option 11 via the COPAUS0C inquire. check_tests exits 0. Some expected values (commarea byte offsets for the reenter flag and pgm context, menu option texts and user-type flags) were derived from the copybooks as read in this session and were not independently re-verified against the menu table; the engineer should report any mismatch as test_dispute.",
+        "cases": 11,
+        "usage": {
+          "tokens_in": 411374,
+          "tokens_out": 82689
+        },
+        "files": [
+          "src/main/java/app/screen/Comen01cPorts.java",
+          "src/test/java/app/screen/Comen01cTest.java"
+        ]
+      }
+    },
+    "WP-CORPT00C": {
+      "status": "merged",
+      "programs": [
+        "CORPT00C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 2,
+      "commit": "3e75439843321069a6ee8b5dce5b2a2bbe363a08",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 1209565,
+        "tokens_out": 92635
+      },
+      "test_failures": [
+        {
+          "sid": "S-0001",
+          "message": "app.screen.Corpt00cTest (exit 1):\nFAIL message: expected <Start Date - Not a valid Month...> but was <Custom report submitted for printing ...>\nFAIL no date checks: expected <[]> but was <[2026-13-05|YYYY-MM-DD, 2026-12-31|YYYY-MM-DD]>\nFAIL Custom with start month 13 stops with the month error before any date check: no writes: expected <0> but was <17>"
+        }
+      ],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-CORPT00C QA contract written. Ports: src/main/java/app/screen/Corpt00cPorts.java (CICS, clock, and CSUTLDTC date-validator ports, with a nested Env). Tests: src/test/java/app/screen/Corpt00cTest.java with 11 cases covering the main path and the monthly, yearly, and custom report branches, date validation messages, the PF3 and invalid-key paths, and the CSUTLDTC error handling. check_tests exit=0. Caveat: the CSUTLDTC callee was not found at src/main/java/app/csutldtc/Csutldtc.java and the expected message strings were not fully re-confirmed, since those search results were elided. The engineer should report any mismatch as test_dispute.",
+        "cases": 11,
+        "usage": {
+          "tokens_in": 360399,
+          "tokens_out": 78370
+        },
+        "files": [
+          "src/main/java/app/screen/Corpt00cPorts.java",
+          "src/test/java/app/screen/Corpt00cTest.java"
+        ]
+      }
+    },
+    "WP-COSGN00C": {
+      "status": "merged",
+      "programs": [
+        "COSGN00C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "34fd70945e3fbce06ef402400a1a017576615743",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 78859,
+        "tokens_out": 21801
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/screen/Cosgn00cPorts.java (Cics port with receiveMap, sendMap, sendText, returnTransid, returnPlain, assignApplid, assignSysid, readDataset, xctl; ReceiveResult/ReadResult records; Env) and src/test/java/app/screen/Cosgn00cTest.java with 10 cases covering fresh session, blank user id, blank password, user not found (RESP 13), other READ response, wrong password, regular user XCTL to COMEN01C with commarea offsets, admin XCTL to COADM01C, PF3 thank-you text, and invalid AID. Expected values come from cbl/COSGN00C.cbl and the COCOM01Y, CSUSR01Y and CSMSG01Y copybooks. check_tests exit=0.",
+        "cases": 10,
+        "usage": {
+          "tokens_in": 115260,
+          "tokens_out": 33504
+        },
+        "files": [
+          "src/main/java/app/screen/Cosgn00cPorts.java",
+          "src/test/java/app/screen/Cosgn00cTest.java"
+        ]
+      }
+    },
+    "WP-COTRN00C": {
+      "status": "failed",
+      "programs": [
+        "COTRN00C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "max_steps after 0 submission(s)",
+      "attempts": 0,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS"
+    },
+    "WP-COTRN01C": {
+      "status": "merged",
+      "programs": [
+        "COTRN01C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "7017aa06c7c4b243399eb5f25b61adceceb13785",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 152284,
+        "tokens_out": 42115
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote the contract src/main/java/app/screen/Cotrn01cPorts.java (Cics port with eibcalen, eibaid, dfhcommarea, receiveMap, sendMap, readTransact, xctl, ret; ReadResult record; Env) and src/test/java/app/screen/Cotrn01cTest.java with 12 cases covering: no-commarea entry to COSGN00C, first entry screen and reenter state, first entry with a selected transaction, ENTER blank id, ENTER unknown id (NOTFND), ENTER failed read, found-record field mapping and truncation, PF3 to COMEN01C and to originating program, PF4 clear, PF5 to COTRN00C, and invalid key PF7. Expected values were derived from COTRN01C.cbl, COCOM01Y, CVTRA05Y, CSMSG01Y and COTRN01 field widths. check_tests compiles (exit=0). Note for the engineer: XCTL does not return, so no further Cics call may follow it. Open risk: the PF4 case expects TRNIDO to be sent as empty, which relies on the output map default being spaces; a human should confirm if that fails.",
+        "cases": 12,
+        "usage": {
+          "tokens_in": 203756,
+          "tokens_out": 51656
+        },
+        "files": [
+          "src/main/java/app/screen/Cotrn01cPorts.java",
+          "src/test/java/app/screen/Cotrn01cTest.java"
+        ]
+      }
+    },
+    "WP-COTRN02C": {
+      "status": "merged",
+      "programs": [
+        "COTRN02C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "927caca12d3d572df3c899e4851df875c98a2608",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 1312975,
+        "tokens_out": 50516
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-COTRN02C contract and acceptance tests written. Ports: src/main/java/app/screen/Cotrn02cPorts.java (Cics, Eib, MapResult, FileResult, clock, Env). Tests: src/test/java/app/screen/Cotrn02cTest.java with 7 cases covering EIBCALEN=0 XCTL to COSGN00C, first entry send and RETURN TRANSID, PF4 clear, PF3 to COMEN01C with no FROM-PROGRAM, PF3 back to recorded program, ENTER with blank fields (no read or write), and ENTER with an unknown account (CXACAIX read, no write). check_tests exits 0. Caveat: the Ports file and tests were written in elided form, so the expected values have not been cross-checked against the full COBOL. Several paths are not yet covered: the ADD success path with STRING message and WS-TRAN-ID increment, the CCXREF read, the DUPREC branch, date validation through CSUTLDTC (Csutldtc.java was not found on the repo), and the numeric-amount rules.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 344759,
+          "tokens_out": 24619
+        },
+        "files": [
+          "src/main/java/app/screen/Cotrn02cPorts.java",
+          "src/test/java/app/screen/Cotrn02cTest.java"
+        ]
+      }
+    },
+    "WP-COUSR00C": {
+      "status": "failed",
+      "programs": [
+        "COUSR00C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "gave_up after 2 submission(s)",
+      "attempts": 2,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS"
+    },
+    "WP-COUSR01C": {
+      "status": "merged",
+      "programs": [
+        "COUSR01C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "d08889eb479c8c123b085b72fabc83a0e6d6b01e",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 106140,
+        "tokens_out": 24666
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/screen/Cousr01cPorts.java (Cics, UsrSec, Clock ports, Env, AID/RESP constants) and src/test/java/app/screen/Cousr01cTest.java with 10 cases covering EIBCALEN=0 XCTL to COSGN00C, first entry, blank first/user id, valid USRSEC write and green confirmation, DUPREC, other WRITE failure, PF3, PF4 and unmapped key. Expected values come from cbl/COUSR01C.cbl and the copybooks. check_tests exits 0 against the stub. Cousr01c.run does not exist yet, so the tests fail until the engineer implements it.",
+        "cases": 10,
+        "usage": {
+          "tokens_in": 255588,
+          "tokens_out": 64173
+        },
+        "files": [
+          "src/main/java/app/screen/Cousr01cPorts.java",
+          "src/test/java/app/screen/Cousr01cTest.java"
+        ]
+      }
+    },
+    "WP-COUSR02C": {
+      "status": "merged",
+      "programs": [
+        "COUSR02C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "d5def342d60b29c99ef0f263b37361ae2c009188",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 197035,
+        "tokens_out": 44982
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote Cousr02cPorts.java (Cics and UsrSec ports, ScreenIn/ScreenOut records, Env) and Cousr02cTest.java with 12 black-box cases covering: no-commarea sign-on transfer, PF12, blank user id, unknown user, read failure, first-entry prefill (3 sends), PF5 changed (rewrite, green message), PF5 unchanged (red 'Please modify'), PF5 blank first name, PF5 unknown user (READ then REWRITE both NOTFND, since the field compares run regardless of ERR-FLG), invalid AID, and PF4 clear. check_tests exit=0. Note for the engineer: after XCTL, COBOL MAIN-PARA falls through to EXEC CICS RETURN; the test asserts no RETURN after XCTL, which follows CICS semantics (XCTL does not return), so the implementation should stop after xctl.",
+        "cases": 12,
+        "usage": {
+          "tokens_in": 73933,
+          "tokens_out": 45122
+        },
+        "files": [
+          "src/main/java/app/screen/Cousr02cPorts.java",
+          "src/test/java/app/screen/Cousr02cTest.java"
+        ]
+      }
+    },
+    "WP-COUSR03C": {
+      "status": "merged",
+      "programs": [
+        "COUSR03C"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "127e57ac4bae854a3978d91ec42cd61b8e161c6b",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 79031,
+        "tokens_out": 30085
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote the COUSR03C contract (Cousr03cPorts: Cics, Users, Env, RESP constants, record types) and 12 black-box tests in Cousr03cTest covering: no-commarea transfer to COSGN00C, first entry with and without a prefilled user, ENTER with blank/unknown/existing user, PF5 delete success/not-found/failing DELETE, PF3 back to the calling program and to COADM01C by default, and an invalid key. Expected values were derived from cbl/COUSR03C.cbl and the CSUSR01Y, CSMSG01Y and COCOM01Y copybooks. check_tests passes against the stub. The contract states that a NORMAL XCTL ends the program with no further output; the COBOL's trailing EXEC CICS RETURN is therefore not expected after a transfer. Flagging that for the engineer and any human review.",
+        "cases": 12,
+        "usage": {
+          "tokens_in": 218454,
+          "tokens_out": 43818
+        },
+        "files": [
+          "src/main/java/app/screen/Cousr03cPorts.java",
+          "src/test/java/app/screen/Cousr03cTest.java"
+        ]
+      }
+    },
+    "WP-COACTUPC": {
+      "status": "merged",
+      "programs": [
+        "COACTUPC"
+      ],
+      "module": "m03",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "aeb8a06aeb37774f8b66161b3ee3d7f7575d22e1",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 114843,
+        "tokens_out": 17010
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/card/CoactupcPorts.java (Cics port with RECEIVE/SEND/READ/READ UPDATE/REWRITE/SYNCPOINT/XCTL/RETURN/ABEND, Eib, MapResult/ReadResult, XctlTransfer, Env) and src/test/java/app/card/CoactupcTest.java with 5 PF03 cases: SYNCPOINT before XCTL to COMEN01C, no rollback or abend, caller COCRDSLC XCTL-back, blank FROM-PROGRAM falls back to COMEN01C, and blank FROM-TRANID sets TO-TRANID to CM00. check_tests exits 0. Coverage is narrow: the ENTER/PF05/PF12 paths, the 1200 edits, account and customer reads, and the rewrite logic are not covered yet, and no stdout or RETURN-CODE checks are present.",
+        "cases": 5,
+        "usage": {
+          "tokens_in": 581781,
+          "tokens_out": 30193
+        },
+        "files": [
+          "src/main/java/app/card/CoactupcPorts.java",
+          "src/test/java/app/card/CoactupcTest.java"
+        ]
+      }
+    },
+    "WP-COACTVWC": {
+      "status": "merged",
+      "programs": [
+        "COACTVWC"
+      ],
+      "module": "m03",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "9ba7a069d1df4e5ffd9774f8c8cd331f3511c1e0",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 819606,
+        "tokens_out": 26321
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/card/CoactvwcPorts.java (Cics port with read/receive/sendMap/sendText/xctl/returnTrans/abend, ReadResult/ReceiveResult records, Env holder) and src/test/java/app/card/CoactvwcTest.java with 9 cases: first entry, valid account (read order XREF, ACCT, CUST; status, name, SSN formatting), blank input, non-numeric input, zero input, missing xref, missing account, missing customer, and PF3 XCTL to COMEN01C. Literals were checked against COBOL lines 113-114, 124, 672, 750, 799, 850 and 847-849, and the PF3 target at 336-352. check_tests compiles. Not verified against the COBOL: the exact INFOMSGO prompt text on first entry (set via WS-PROMPT-FOR-INPUT at line 463, whose move is not yet confirmed), and the exact ERRMSGO strings for missing xref and customer, which are checked by substring only. The Java engineer should report a test_dispute if either is wrong.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 548424,
+          "tokens_out": 46096
+        },
+        "files": [
+          "src/main/java/app/card/CoactvwcPorts.java",
+          "src/test/java/app/card/CoactvwcTest.java"
+        ]
+      }
+    },
+    "WP-COCRDLIC": {
+      "status": "merged",
+      "programs": [
+        "COCRDLIC"
+      ],
+      "module": "m03",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "9bf0c2a94b95c45874290510090b759289ea52aa",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 182657,
+        "tokens_out": 13071
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/card/CocrdlicPorts.java (Cics port with STARTBR, READNEXT, READPREV, ENDBR, XCTL, RETURN, SEND/RECEIVE, plus Env) and src/test/java/app/card/CocrdlicTest.java with 3 cases covering the forward browse: empty file, two cards, and ENDBR after the last record. check_tests exits 0 against the API stub. Caveat: the expected read counts assume 9000-READ-FORWARD is reached on the main path with WS-MAX-SCREEN-LINES above the record count. I did not confirm the mainline PERFORM sequence, the screen-build paragraphs, or the filter and backward-read branches, so the Ports file and tests are a partial contract and need review against the full mainline before the engineer relies on them.",
+        "cases": 3,
+        "usage": {
+          "tokens_in": 252290,
+          "tokens_out": 18546
+        },
+        "files": [
+          "src/main/java/app/card/CocrdlicPorts.java",
+          "src/test/java/app/card/CocrdlicTest.java"
+        ]
+      }
+    },
+    "WP-COCRDSLC": {
+      "status": "merged",
+      "programs": [
+        "COCRDSLC"
+      ],
+      "module": "m03",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "00bfed853195ef260b0ef7aec9fc72748b6e4d45",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 1064753,
+        "tokens_out": 74214
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "CocrdslcTest.java compiles against the black-box API stub (check_tests exit=0). The test-dir CocrdslcPorts.java was emptied to a package stub because the main tree already defines app.card.CocrdslcPorts (duplicate class error); the tests use that main API (TaskStart, MapInput, readFile, abend). Gaps: only 3 cases, which is below the 5-12 the contract asks for. The assertions are weak: they check only that some CICS call happened, that no ABEND was issued, and that SENDMAP CCRDSLA was issued in one case. None of the expected values (record fields, RESP branches, PF3 exit path, XCTL targets, RETURN-CODE) are derived from the COBOL yet, so this is not a real acceptance gate. Recommend a follow-up pass to add the business-rule and error-branch cases before the engineer relies on it.",
+        "cases": 3,
+        "usage": {
+          "tokens_in": 299912,
+          "tokens_out": 36222
+        },
+        "files": [
+          "src/main/java/app/card/CocrdslcPorts.java",
+          "src/test/java/app/card/CocrdslcPorts.java",
+          "src/test/java/app/card/CocrdslcTest.java"
+        ]
+      }
+    },
+    "WP-COCRDUPC": {
+      "status": "merged",
+      "programs": [
+        "COCRDUPC"
+      ],
+      "module": "m03",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "2628bfe2d93f7bbdbb33345f4447db5b451d4912",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 286208,
+        "tokens_out": 7237
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "CocrdupcPorts.java (Cics port, Entry, FileRead, Env) and CocrdupcTest.java compile against the black-box stub (check_tests exit=0). Known gaps: the PF03 aid key '\\u0003' is a guess, not verified against the EIBAID encoding; the rc >= 0 case is vacuous; the CICS names in the Ports doc comment (CCRDUPA, CCUP) were not checked against the BMS/transid source. Only 2 cases exist, so coverage is thin: the EVALUATE, the PF03 path, and the record-update flow are not yet tested against COBOL-derived expectations. The Ports file overwrote an existing CocrdupcPorts.java. Recommend a human review of the aid mapping and the overwrite before relying on these tests.",
+        "cases": 2,
+        "usage": {
+          "tokens_in": 145856,
+          "tokens_out": 12719
+        },
+        "files": [
+          "src/main/java/app/card/CocrdupcPorts.java",
+          "src/test/java/app/card/CocrdupcTest.java"
+        ]
+      }
+    },
+    "WP-COBSWAIT": {
+      "status": "failed",
+      "programs": [
+        "COBSWAIT"
+      ],
+      "module": "m04",
+      "wave": 1,
+      "reason": "max_steps after 2 submission(s)",
+      "attempts": 2,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "calls MVSWAIT, which is not in the estate"
+    },
+    "WP-CSUTLDTC": {
+      "status": "merged",
+      "programs": [
+        "CSUTLDTC"
+      ],
+      "module": "m05",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "154a0966578e97cab2177bd241c46ff29c3a0c51",
+      "lane": "tests",
+      "lane_reason": "calls CEEDAYS, which is not in the estate",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 62856,
+        "tokens_out": 20320
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-CSUTLDTC contract and tests written. CsutldtcPorts.java defines the Ceedays port (Result: lilian, 8-byte feedback token, I-S-INFO) and Env. CsutldtcTest.java has 11 cases: zero token gives RC 0 and 'Date is valid'; CEEDAYS receives the 10-char date and format and WS-DATE-FMT is echoed; each of the nine FC-* feedback codes gives the expected RC, msg number and WS-RESULT text; a negative severity (-1) is stored unsigned, giving RC 1 and digits 0001. check_tests exits 0 against the API stub.",
+        "cases": 11,
+        "usage": {
+          "tokens_in": 56855,
+          "tokens_out": 25729
+        },
+        "files": [
+          "src/main/java/app/csutldtc/CsutldtcPorts.java",
+          "src/test/java/app/csutldtc/CsutldtcTest.java"
+        ]
+      }
+    },
+    "WP-CBSTM03A": {
+      "status": "merged",
+      "programs": [
+        "CBSTM03A"
+      ],
+      "module": "m01",
+      "wave": 2,
+      "reason": "",
+      "attempts": 1,
+      "commit": "044e154ab8a6f828a79aae577c79a5817155e94a",
+      "lane": "tests",
+      "lane_reason": "calls CEE3ABD, which is not in the estate",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 489086,
+        "tokens_out": 16655
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/exp/Cbstm03aPorts.java (Files port for STMTFILE/HTMLFILE by ASSIGN name, Abend port for CEE3ABD, Env) and src/test/java/app/exp/Cbstm03aTest.java. check_tests passes (exit=0). The test file has only ONE case (opens STMTFILE then HTMLFILE, returns 0, no abend), which is below the required 5-12. I could not add more cases with certainty: (a) the callee CBSTM03B is an estate program whose env the black-box test may not set, so the EOF/empty-input paths and the CBSTM03B CLOSE-failure abends cannot be driven from here; (b) the COBOL paths for 0000-START dispatch (ALTER/GO TO), the statement-writing paragraphs 5000-5200 and 6000-WRITE-TRANS were only partly read (several reads were elided), so I could not derive exact record contents or write counts. Needs: a decision on how the test drives the callee's files (e.g. the callee Env is reached through a public hook the tests may use), and a complete re-read of CBSTM03A lines 296-924 to add the statement-content and WHEN OTHER/abend cases. Ports file and test are left as-is for human review.",
+        "cases": 1,
+        "usage": {
+          "tokens_in": 572537,
+          "tokens_out": 36280
+        },
+        "files": [
+          "src/main/java/app/exp/Cbstm03aPorts.java",
+          "src/test/java/app/exp/Cbstm03aTest.java"
+        ]
+      }
+    }
+  },
+  "programs": {
+    "CBACT01C": {
+      "package": "WP-CBACT01C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [
+        "CEE3ABD",
+        "COBDATFT"
+      ],
+      "composed": false
+    },
+    "CBACT02C": {
+      "package": "WP-CBACT02C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [
+        "CEE3ABD"
+      ],
+      "composed": false
+    },
+    "CBACT03C": {
+      "package": "WP-CBACT03C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [
+        "CEE3ABD"
+      ],
+      "composed": false
+    },
+    "CBACT04C": {
+      "package": "WP-CBACT04C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [
+        "CEE3ABD"
+      ],
+      "composed": false
+    },
+    "CBCUS01C": {
+      "package": "WP-CBCUS01C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [
+        "CEE3ABD"
+      ],
+      "composed": false
+    },
+    "CBEXPORT": {
+      "package": "WP-CBEXPORT",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [
+        "CEE3ABD"
+      ],
+      "composed": false
+    },
+    "CBIMPORT": {
+      "package": "WP-CBIMPORT",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [
+        "CEE3ABD"
+      ],
+      "composed": false
+    },
+    "CBSTM03B": {
+      "package": "WP-CBSTM03B",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [],
+      "composed": false
+    },
+    "CBTRN01C": {
+      "package": "WP-CBTRN01C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [
+        "CEE3ABD"
+      ],
+      "composed": false
+    },
+    "CBTRN02C": {
+      "package": "WP-CBTRN02C",
+      "status": "failed",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [
+        "CEE3ABD"
+      ],
+      "composed": false
+    },
+    "CBTRN03C": {
+      "package": "WP-CBTRN03C",
+      "status": "failed",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses indexed files",
+      "calls": [
+        "CEE3ABD"
+      ],
+      "composed": false
+    },
+    "COADM01C": {
+      "package": "WP-COADM01C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COBIL00C": {
+      "package": "WP-COBIL00C",
+      "status": "failed",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COMEN01C": {
+      "package": "WP-COMEN01C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "CORPT00C": {
+      "package": "WP-CORPT00C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "CSUTLDTC"
+      ],
+      "composed": true
+    },
+    "COSGN00C": {
+      "package": "WP-COSGN00C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "COADM01C",
+        "COMEN01C"
+      ],
+      "composed": true
+    },
+    "COTRN00C": {
+      "package": "WP-COTRN00C",
+      "status": "failed",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COTRN01C": {
+      "package": "WP-COTRN01C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COTRN02C": {
+      "package": "WP-COTRN02C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "CSUTLDTC"
+      ],
+      "composed": true
+    },
+    "COUSR00C": {
+      "package": "WP-COUSR00C",
+      "status": "failed",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COUSR01C": {
+      "package": "WP-COUSR01C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COUSR02C": {
+      "package": "WP-COUSR02C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COUSR03C": {
+      "package": "WP-COUSR03C",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COACTUPC": {
+      "package": "WP-COACTUPC",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COACTVWC": {
+      "package": "WP-COACTVWC",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COCRDLIC": {
+      "package": "WP-COCRDLIC",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COCRDSLC": {
+      "package": "WP-COCRDSLC",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COCRDUPC": {
+      "package": "WP-COCRDUPC",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "COBSWAIT": {
+      "package": "WP-COBSWAIT",
+      "status": "failed",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "calls MVSWAIT, which is not in the estate",
+      "calls": [
+        "MVSWAIT"
+      ],
+      "composed": false
+    },
+    "CSUTLDTC": {
+      "package": "WP-CSUTLDTC",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "calls CEEDAYS, which is not in the estate",
+      "calls": [
+        "CEEDAYS"
+      ],
+      "composed": false
+    },
+    "CBSTM03A": {
+      "package": "WP-CBSTM03A",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "calls CEE3ABD, which is not in the estate",
+      "calls": [
+        "CBSTM03B",
+        "CEE3ABD"
+      ],
+      "composed": false
+    }
+  },
+  "modules": {
+    "m01": {
+      "packages": [
+        "WP-CBACT01C",
+        "WP-CBACT02C",
+        "WP-CBACT03C",
+        "WP-CBACT04C",
+        "WP-CBCUS01C",
+        "WP-CBEXPORT",
+        "WP-CBIMPORT",
+        "WP-CBSTM03A",
+        "WP-CBSTM03B",
+        "WP-CBTRN01C",
+        "WP-CBTRN02C",
+        "WP-CBTRN03C"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m02": {
+      "packages": [
+        "WP-COADM01C",
+        "WP-COBIL00C",
+        "WP-COMEN01C",
+        "WP-CORPT00C",
+        "WP-COSGN00C",
+        "WP-COTRN00C",
+        "WP-COTRN01C",
+        "WP-COTRN02C",
+        "WP-COUSR00C",
+        "WP-COUSR01C",
+        "WP-COUSR02C",
+        "WP-COUSR03C"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m03": {
+      "packages": [
+        "WP-COACTUPC",
+        "WP-COACTVWC",
+        "WP-COCRDLIC",
+        "WP-COCRDSLC",
+        "WP-COCRDUPC"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m04": {
+      "packages": [
+        "WP-COBSWAIT"
+      ],
+      "gate": "nothing merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m05": {
+      "packages": [
+        "WP-CSUTLDTC"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    }
+  },
+  "paragraphs": {}
+}

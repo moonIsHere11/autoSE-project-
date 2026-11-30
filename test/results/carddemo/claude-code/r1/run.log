@@ -1,0 +1,4 @@
+done: /home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/claude-code/r1 (score it with bin/migrate score --source /home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/claude-code/r1/source --target /home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/claude-code/r1/migrated --out /home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/claude-code/r1/score --arm claude-code)
+[score] carddemo/claude-code/r1: verifying 3 program(s) (0 without a Java class) ...
+[score] 0/3 programs pass; paragraphs {'proven': 0, 'bounded': 0, 'tested': 0, 'unchecked': 30}
+25/31 programs have a Java class; builds: True

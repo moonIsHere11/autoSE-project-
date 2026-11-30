@@ -1,0 +1,13 @@
+{
+ "programs": 31,
+ "with_class": 25,
+ "missing": [
+  "CBTRN02C",
+  "CBTRN03C",
+  "COBIL00C",
+  "COBSWAIT",
+  "COTRN00C",
+  "COUSR00C"
+ ],
+ "builds": null
+}
