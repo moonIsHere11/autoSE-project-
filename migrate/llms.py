@@ -202,6 +202,10 @@ def parse_json_reply(text: str):
     return None
 
 
+TRANSIENT = ("overloaded", "rate", "529", "500", "502", "503", "timeout", "can't reach", "eai_again", "econn",
+             "network", "socket", "dns")
+
+
 class ClaudeCodeLLM:
     """The harness's model endpoint served by the local Claude Code CLI in headless mode (`claude -p`), on the
     user's claude.ai login. Claude Code runs no tools, MCP servers, settings or hooks here (all disabled); every
@@ -209,7 +213,7 @@ class ClaudeCodeLLM:
     validated against a schema (`--json-schema`). The harness keeps the loop, the tools and the context."""
 
     def __init__(self, model: str = "claude-haiku-5-5", cli: str = "claude", timeout: int = 600,
-                 retries: int = 3, max_tokens: int | None = None, structured: bool = False, effort: str = "low"):
+                 retries: int = 6, max_tokens: int | None = None, structured: bool = False, effort: str = "low"):
         # structured=True uses --json-schema, which Claude Code implements as an internal tool loop (~3 turns,
         # ~3x the tokens); the default asks for plain JSON and parses it here (1 turn), retrying when malformed.
         self.model, self.cli, self.timeout, self.retries = model, cli, timeout, retries
@@ -264,8 +268,8 @@ class ClaudeCodeLLM:
                     raise LLMError(f"claude -p failed (exit {r.returncode}): {(r.stderr or r.stdout)[-600:]}")
                 if out.get("is_error"):
                     detail = str(out.get("result") or out.get("api_error_status") or out)[:600]
-                    if i < self.retries and any(k in detail.lower() for k in ("overloaded", "rate", "529", "timeout")):
-                        time.sleep(30 * (i + 1))
+                    if i < self.retries and any(k in detail.lower() for k in TRANSIENT):
+                        time.sleep(min(60 * (i + 1), 300))  # network blips and overload: wait, do not fail the package
                         continue
                     raise LLMError(f"claude -p error: {detail}")
                 break
