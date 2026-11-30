@@ -1,0 +1,1 @@
+{"file": "cobol-calc.cbl", "program": "COBOL-CALC", "out_of_scope": [], "nondet": [], "accepts": ["argument"], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

@@ -1,0 +1,1 @@
+{"file": "Custmnt2.cbl", "error": "cobc -E: Custmnt2.cbl:49: error: CUSTMAS: No such file or directory\n   47 |                10  FILLER                    PIC X(112).\n   48 |       *\n   49 >        COPY CUSTMAS.\n   50 |       *\n   51 |        COPY MNTSET2.\nCustmnt2.cbl:51: error: MNTSET2: No such file or directory\n   49 |        COPY CUSTMAS"}

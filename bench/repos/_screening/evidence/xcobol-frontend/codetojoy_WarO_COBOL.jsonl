@@ -1,0 +1,9 @@
+{"file": "knuth-shuffle.cbl", "program": "KNUTH-SHUFFLE", "out_of_scope": [], "nondet": ["FUNCTION RANDOM (line 18)", "FUNCTION CURRENT-DATE (line 18)", "FUNCTION RANDOM (line 21)"], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "log-deck.cbl", "program": "LOG-DECK", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "log-kitty.cbl", "program": "LOG-KITTY", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "log-player.cbl", "program": "LOG-PLAYER", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "player-turn.cbl", "program": "PLAYER-TURN", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": ["STRATEGY-NEXT", "STRATEGY-MAX", "STRATEGY-NEAREST"], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "strategy-max.cbl", "program": "STRATEGY-MAX", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "strategy-nearest.cbl", "program": "STRATEGY-NEAREST", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "strategy-next.cbl", "program": "STRATEGY-NEXT", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "waro.cbl", "program": "WARO", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": ["KNUTH-SHUFFLE", "LOG-DECK", "LOG-KITTY", "LOG-PLAYER", "PLAYER-TURN", "STRATEGY-NEXT", "STRATEGY-MAX", "STRATEGY-NEAREST"], "call_problem": null, "subprogram": false, "ir": true}

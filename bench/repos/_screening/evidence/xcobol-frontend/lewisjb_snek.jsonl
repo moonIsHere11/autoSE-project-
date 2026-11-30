@@ -1,0 +1,1 @@
+{"file": "snake.cbl", "program": "SNAKE", "out_of_scope": [], "nondet": ["FUNCTION RANDOM (line 115)", "FUNCTION RANDOM (line 116)"], "accepts": [], "files": [], "callees": [], "call_problem": "CALL 'initscr' at snake.cbl:57: program INITSCR is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)", "subprogram": false, "ir": true}

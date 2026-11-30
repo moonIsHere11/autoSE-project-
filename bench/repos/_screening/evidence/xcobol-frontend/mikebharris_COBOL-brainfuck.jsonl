@@ -1,0 +1,1 @@
+{"file": "brainfuck.cbl", "error": "cobc -E: brainfuck.cbl:1: error: invalid indicator 'f' at column 7\n    1 > identification division.\n    2 | program-id. BrainfuckInterpreter.\n    3 | \nbrainfuck.cbl:2: error: invalid indicator 'm' at column 7\n    1 | identification division.\n    2 > program-id. BrainfuckInterpreter.\n    3 | \n    4 | environm"}

@@ -1,0 +1,1 @@
+{"file": "life.cob", "error": "cobc -E: life.cob:220: error: continuation character expected\n  218 | 000218      COMPUTE strlen = 1\n  219 | 000219      INSPECT str TALLYING strlen FOR CHARACTERS BEFORE INITIAL '.'..\n  220 > 000220  LOOP-6.\n  221 | 000221      MOVE str(i:1) to WriteLine(i)\n  222 | 000222      IF i < strlen THEN"}

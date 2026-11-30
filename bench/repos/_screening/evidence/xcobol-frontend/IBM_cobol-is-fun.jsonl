@@ -1,0 +1,2 @@
+{"file": "fxsort.cbl", "program": "FXSORT", "out_of_scope": ["uses SORT/MERGE"], "nondet": [], "accepts": [], "files": ["FXLIST-B::SEQUENTIAL", "FXLIST-M::SEQUENTIAL", "FXLIST-J::SEQUENTIAL", "FXLIST-WORK::SEQUENTIAL", "FXLIST-MERGE::SEQUENTIAL", "FXLIST-SORTED::SEQUENTIAL"], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "json-parse.cbl", "program": "JSON_PARSE", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

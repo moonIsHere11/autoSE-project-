@@ -1,0 +1,79 @@
+Apress_cobol-VB-on-.net                                 units=  1 progs=  1 ok=  1 okLOC=    13 edges=  0 fileIO= 0 | {}
+DGFIPTools_Calculer-Moyenne-Cobol                       units=  2 progs=  2 ok=  1 okLOC=    22 edges=  0 fileIO= 0 | {'uses indexed files': 1}
+DoHITB_CryptoCobol                                      units= 11 progs= 11 ok=  6 okLOC=  3576 edges=  0 fileIO= 4 | {'dynamic CALL WS-PUT-MESSAGE at AESMAIN.cbl:138: the CALL tar': 2, 'dynamic CALL PUT-MESSAGE at AESTGET.cbl:49: the CALL target ': 1, 'dynamic CALL PUT-MESSAGE at AESTPUT.cbl:51: the CALL target ': 1}
+GITSALAHE_COBOL                                         units=  1 progs=  1 ok=  1 okLOC=    40 edges=  0 fileIO= 0 | {}
+GaloisGirl_Coding                                       units= 39 progs= 39 ok= 37 okLOC=  2430 edges=  0 fileIO=30 | {'uses SORT/MERGE': 2}
+IBM_cobol-is-fun                                        units=  2 progs=  2 ok=  1 okLOC=   113 edges=  0 fileIO= 0 | {'uses SORT/MERGE': 1}
+IBM_example-health-apis                                 units= 29 progs= 18 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: HCERRSWS.cpy:41: warning: line ': 10, 'cobc -E: HCP1BU01.cbl:106: error: LGCMAR': 1, 'uses EXEC CICS': 18}
+IBM_idz-utilities                                       units=  5 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: GAM0BMD.cpy:149: warning: line ': 1, 'cobc -E: GAM0VII.cbl:36: error: DFHAID: ': 1, 'cobc -E: GAM0VMI.cbl:37: error: DFHAID: ': 1}
+IBM_zOS-Client-Web-Enablement-Toolkit                   units=  1 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: HWTHXCB1.cbl:215: error: HWTHIC': 1}
+IonicaBizau_node.cobol                                  units=  3 progs=  3 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {"CALL 'SYSTEM' at node-exec.cbl:19: program SYSTEM is not def": 2, "CALL 'SYSTEM' at node-exec-path.cbl:19: program SYSTEM is no": 1}
+MarcoDSilva_Learning_Cobol                              units= 10 progs= 10 ok=  9 okLOC=   675 edges=  0 fileIO= 3 | {'uses SCREEN SECTION': 1}
+Martinfx_Cobol                                          units= 29 progs= 28 ok= 25 okLOC=   888 edges=  0 fileIO= 3 | {'parse: no IDENTIFICATION DIVISION found': 1, 'uses SCREEN SECTION': 1, "CALL 'InitWindow' at core_basic_window.cbl:55: program INITW": 1}
+MayCXC_COWOL                                            units=  4 progs=  4 ok=  4 okLOC=   147 edges=  0 fileIO= 2 | {}
+OlegKunitsyn_ecblunit                                   units= 10 progs= 10 ok=  9 okLOC=  3380 edges=  5 fileIO= 0 | {'dynamic CALL test-pointer at ecblunit.cbl:126: the CALL targ': 1}
+OlegKunitsyn_gcblunit                                   units=  7 progs=  7 ok=  6 okLOC=  2096 edges=  2 fileIO= 0 | {"CALL 'CBL_EXIT_PROC' at gcblunit.cbl:205: program CBL_EXIT_P": 1}
+OlegKunitsyn_gnucobol-examples                          units=  3 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: banking-test.cbl:22: error: src': 1, 'cobc -E: microservice-test.cbl:28: error': 1, 'cobc -E: microservice.cbl:124: error: mo': 1}
+SebastianRzk_gradle-cobol-plugin-unittest-extension     units=  1 progs=  1 ok=  1 okLOC=  3320 edges=  0 fileIO= 1 | {}
+ShaunLawrie_TicTacTOBOL                                 units=  1 progs=  1 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'uses SCREEN SECTION': 1}
+abrignoli_COBSOFT                                       units= 45 progs=  1 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: CS00000F.cbl:21: error: CSC0090': 1, 'cobc -E: CS00000M.cbl:12: error: CSS0010': 1, 'cobc -E: CS00000S.cbl:23: error: CSC0090': 1}
+azac_cobol-on-wheelchair                                units=  4 progs=  3 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: config.cbl:2: error: invalid in': 1, "CALL 'template' at index.cbl:19: program TEMPLATE is not def": 1, "CALL 'template' at showname.cbl:31: program TEMPLATE is not ": 1}
+bhbandam_AZ-Legacy-Engineering                          units= 21 progs= 14 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: wgrvadda.cbl:146: error: WGRVMA': 1, 'cobc -E: wgrvaddc.cbl:110: error: WGRVMA': 1, 'cobc -E: wgrvcusl.cbl:96: error: WGRVMAP': 1}
+bmcsoftware_vscode-ispw                                 units= 35 progs= 32 ok= 31 okLOC=  3951 edges= 16 fileIO=25 | {'cobc -E: CWKTDB2X.cbl:36: error: syntax ': 1, 'cobc -E: DFSIVA34.cbl:1: error: invalid ': 1, 'cobc -E: DFSIVP34.cbl:1: error: invalid ': 1}
+brazilofmux_gnucobol                                    units=  6 progs=  2 ok=  1 okLOC=     7 edges=  0 fileIO= 0 | {'cobc -E: main.cbl:2: error: invalid indi': 1, 'cobc -E: main2.cbl:2: error: invalid ind': 1, 'cobc -E: testparser.cbl:2: error: invali': 1}
+cicsdev_cics-async-api-credit-card-application-example  units= 10 progs= 10 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'uses EXEC CICS': 10}
+cicsdev_cics-async-api-redbooks                         units=  5 progs=  5 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'uses EXEC CICS': 5}
+cicsdev_cics-java-liberty-app-deployment                units=  1 progs=  1 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'uses EXEC CICS': 1}
+cicsdev_cics-java-recgen                                units=  1 progs=  1 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'uses EXEC CICS': 1}
+cloudflare_cobol-worker                                 units=  1 progs=  1 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {"CALL 'get_http_form' at worker.cob:27: program GET_HTTP_FORM": 1}
+cloudflare_cobweb                                       units=  4 progs=  4 ok=  2 okLOC=   876 edges=  0 fileIO= 0 | {"CALL 'C$PARAMSIZE' at CBL_OC_DUMP.cob:161: program C$PARAMSI": 1, "CALL 'get_http_form' at hello.cob:26: program GET_HTTP_FORM ": 1}
+codetojoy_WarO_COBOL                                    units=  9 progs=  9 ok=  9 okLOC=   346 edges= 11 fileIO= 0 | {}
+dasta400_mainframeadventures                            units=  4 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: PMMSSCHD.cbl:1: error: invalid ': 1, 'cobc -E: PMMSSREP.cbl:1: error: invalid ': 1, 'cobc -E: REPCNTRY.cbl:1: error: invalid ': 1}
+dbaudisch_did-zorch-cancel-movienight                   units=  1 progs=  1 ok=  1 okLOC=    51 edges=  0 fileIO= 0 | {}
+debinix_openjensen                                      units= 29 progs= 13 ok= 11 okLOC=   685 edges=  6 fileIO= 3 | {'cobc -E: anslutdb.cbl:21: error: syntax ': 1, 'cobc -E: bktort.cbl:32: error: syntax er': 1, 'cobc -E: cgi-add-betyg.cbl:59: error: sy': 1}
+debinix_pbs                                             units= 10 progs=  3 ok=  2 okLOC=    96 edges=  0 fileIO= 1 | {'cobc -E: ReadBG.CBL:132: error: syntax e': 1, 'cobc -E: Readfile.CBL:126: error: syntax': 1, 'cobc -E: customermenu.cbl:25: error: syn': 1}
+dinodev76_COB-FAKER                                     units= 10 progs= 10 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'dynamic CALL W-FAKPERS-PROG at FAKADDR.cob:623: the CALL tar': 1, 'dynamic CALL W-FAKRAND-PROG at FAKBANK.cob:254: the CALL tar': 1, 'dynamic CALL W-FAKPERS-PROG at FAKCOMP.cob:272: the CALL tar': 1}
+edge05_MortgageApplication2                             units= 18 progs= 13 ok=  7 okLOC= 27202 edges=  2 fileIO= 0 | {'cobc -E: epscmort.cbl:48: error: syntax ': 1, 'cobc -E: epscsmrt.cbl:29: error: EPSPDAT': 1, 'cobc -E: epsmlist.cbl:50: error: EPSMTCO': 1}
+etalab_taxe-fonciere                                    units=  6 progs=  5 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: FMSTAU2.cob:60: error: XB30: No': 1, "CALL 'EFITA3B6' at CTXTA3B.cob:52: program EFITA3B6 is not d": 1, "CALL 'EFITA3N0' at CTXTA3N.cob:49: program EFITA3N0 is not d": 1}
+federico-priolo_GuiCOBOL                                units=  9 progs=  8 ok=  4 okLOC=   596 edges=  0 fileIO= 0 | {'cobc -E: demo.cbl:15: error: continuatio': 1, "CALL 'AG_InitGraphics' at agarcob.cbl:588: program AG_INITGR": 1, "CALL 'AG_Terminate' at agarcob.cbl:2323: program AG_TERMINAT": 1}
+fortesit_Game-of-Life                                   units=  1 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: life.cob:220: error: continuati': 1}
+gbeine_COBOLUnit                                        units= 42 progs= 42 ok= 14 okLOC=   347 edges=  0 fileIO= 0 | {'dynamic CALL CBU-reset-run at CBU00001.cob:37: the CALL targ': 1, 'dynamic CALL NomTest at CBU00002.cob:40: the CALL target is ': 1, 'dynamic CALL CBU-suites-run at CBU00003.cob:51: the CALL tar': 1}
+gnaresh2328_sonarqube                                   units=  1 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: Custmnt2.cbl:49: error: CUSTMAS': 1}
+harshiljethava_IBM-mainframe                            units=  4 progs=  3 ok=  3 okLOC=    81 edges=  0 fileIO= 0 | {'parse: CNINE.CBL:29: unterminated litera': 1}
+heddwch_WOPO                                            units= 10 progs= 10 ok=  7 okLOC=  1232 edges=  4 fileIO= 0 | {'uses indexed files,uses relative files': 3}
+ibmdbbdev_Samples                                       units= 29 progs= 24 ok= 18 okLOC= 27257 edges=  2 fileIO= 0 | {'cobc -E: epscmort.cbl:48: error: syntax ': 1, 'cobc -E: epscsmrt.cbl:29: error: EPSPDAT': 1, 'cobc -E: epsmlist.cbl:50: error: EPSMTCO': 1}
+jehna_cobol-testing                                     units=  1 progs=  1 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {"CALL 'get_http_form' at index.cob:26: program GET_HTTP_FORM ": 1}
+ktsmy_aws-lambda-cobol-sample                           units=  4 progs=  4 ok=  4 okLOC=   160 edges=  0 fileIO= 0 | {}
+laserviking_cob-qalq                                    units=  1 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'parse: cob-qalq.cob:127: unterminated li': 1}
+laserviking_cob-simpleinventory                         units=  1 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'parse: cob-simpleinventory.cob:471: unte': 1}
+laserviking_cob-todo                                    units=  1 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'parse: cob-todo.cob:360: unterminated li': 1}
+lauryndbrown_Cisp                                       units=  6 progs=  6 ok=  4 okLOC=   559 edges= 11 fileIO= 2 | {'dynamic file': 1, 'uses indexed files': 1}
+lewisjb_snek                                            units=  1 progs=  1 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {"CALL 'initscr' at snake.cbl:57: program INITSCR is not defin": 1}
+lucasrmagalhaes_learning-COBOL                          units= 40 progs= 40 ok= 25 okLOC=   751 edges=  0 fileIO= 0 | {'uses SCREEN SECTION,uses indexed files': 10, 'uses SCREEN SECTION': 5}
+martinluc_Cobol_spreadSheet                             units=  2 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: Cob_CallTables_1of2.cbl:1: erro': 1, 'cobc -E: Cob_CallTables_2of2.cbl:1: erro': 1}
+mikebharris_BAMS                                        units=  6 progs=  3 ok=  2 okLOC=    44 edges=  1 fileIO= 0 | {'cobc -E: ExportAttendees.cbl:1: error: i': 1, 'cobc -E: ImportAttendees.cbl:1: error: i': 1, 'cobc -E: bams.cbl:1: error: invalid indi': 1}
+mikebharris_COBOL-brainfuck                             units=  1 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: brainfuck.cbl:1: error: invalid': 1}
+neopragma_cobol-unit-test                               units= 24 progs= 15 ok= 12 okLOC=  3736 edges=  3 fileIO= 4 | {'cobc -E: CICSDEMO.CBL:21: error: DFHEIBL': 1, 'cobc -E: CICSDRIV.CBL:11: error: DFHEIBL': 1, 'cobc -E: CONVER2.CBL:30: error: OUTPUT: ': 1}
+opensourcecobol_opensource-cobol-devel                  units=  2 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: FETCHTBL.cbl:38: error: syntax ': 1, 'cobc -E: INSERTTBL.cbl:49: error: syntax': 1}
+owainkenwayucl_cobol-rand                               units=  2 progs=  2 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {"CALL 'genrand_' at fortrand.cbl:19: program GENRAND_ is not ": 2}
+phe-sto_CoBOL-GraalVM                                   units=  4 progs=  4 ok=  4 okLOC=   157 edges=  0 fileIO= 0 | {}
+psywave-games_pong-cobol                                units=  1 progs=  1 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {"CALL 'InitWindow' at game.cbl:83: program INITWINDOW is not ": 1}
+rflejeune_GeekCode                                      units=  1 progs=  1 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {"CALL 'system' at geekcode.cob:4095: program SYSTEM is not de": 1}
+rightfold_asdf                                          units=  8 progs=  8 ok=  2 okLOC=    64 edges=  0 fileIO= 0 | {"CALL 'CBL_AND' at asdf-generate-uuid.cbl:28: program CBL_AND": 3, "CALL 'CBL_CREATE_DIR' at asdf-create-group.cob:50: program C": 1, "CALL 'CBL_AND' at asdf-format-uuid.cbl:49: program CBL_AND i": 2}
+rightfold_cobmud                                        units=  2 progs=  2 ok=  1 okLOC=     9 edges=  0 fileIO= 0 | {"CALL 'zmq_ctx_new' at server.cob:46: program ZMQ_CTX_NEW is ": 1}
+romankh3_cobol-code-example                             units=  2 progs=  1 ok=  1 okLOC=    63 edges=  0 fileIO= 0 | {'cobc -E: SimpleCalculator.cbl:13: error:': 1}
+scottieinor_simple-calc-langs                           units=  1 progs=  1 ok=  1 okLOC=    34 edges=  0 fileIO= 0 | {}
+seanpm2001_SNU_2D_ProgrammingTools_IDE_COBOL            units=  3 progs=  1 ok=  1 okLOC=     4 edges=  0 fileIO= 0 | {'cobc -E: HelloWorldPunchcard_V1.cob:1: e': 1, 'cobc -E: PROJECT_LANG_1.cob:1: error: in': 1}
+shamrice_COBOL-Guest-Book-Webapp                        units=  2 progs=  2 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'uses EXEC SQL': 2}
+shamrice_COBOL-RSS-Reader                               units= 20 progs= 10 ok=  2 okLOC=   524 edges=  2 fileIO= 0 | {'cobc -E: browser_launcher.cbl:49: error:': 1, 'cobc -E: reset_files.cbl:49: error: ./co': 1, 'cobc -E: rss_reader_add_feed.cbl:56: err': 1}
+shamrice_COBOL-Roguelike                                units= 17 progs=  2 ok=  1 okLOC=    44 edges=  0 fileIO= 0 | {'cobc -E: add_action_history_item.cbl:68:': 1, 'cobc -E: add_edit_item.cbl:34: error: sh': 1, 'cobc -E: crl_editor.cbl:31: error: share': 1}
+thinkinglabs_cobol-fizzbuzz-kata                        units=  2 progs=  2 ok=  2 okLOC=  3349 edges=  0 fileIO= 1 | {}
+tylerbro93_COBOL-MERGE-AND-SORTED-WAREHOUSE-INVENTORY-SALES units=  1 progs=  1 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'uses SORT/MERGE': 1}
+tylerbro93_COBOL-SALES-INVENTORY-REPORT-DEMONSTRATION   units=  1 progs=  1 ok=  1 okLOC=   225 edges=  0 fileIO= 1 | {}
+vaelen_cobol                                            units=  4 progs=  3 ok=  1 okLOC=    65 edges=  0 fileIO= 0 | {'cobc -E: template.cob: error: invalid fi': 1, 'uses SCREEN SECTION,uses relative files': 1, 'uses indexed files': 1}
+ve3wwg_cobcurses                                        units= 88 progs= 72 ok=  4 okLOC=  3670 edges=  0 fileIO= 0 | {'cobc -E: 3270test.cob:29: error: 3270TES': 1, 'cobc -E: EDPR010.cob:19: error: EDPR010-': 1, 'parse: no IDENTIFICATION DIVISION found': 2}
+walmartlabs_zECS                                        units=  5 progs=  5 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'uses EXEC CICS': 5}
+wynro_sistemas-legados_practica-1                       units=  5 progs=  5 ok=  1 okLOC=    47 edges=  4 fileIO= 0 | {'uses SCREEN SECTION,uses indexed files': 1, 'uses indexed files': 3}
+z390development_z390                                    units= 73 progs= 65 ok= 51 okLOC= 16807 edges=  0 fileIO= 9 | {'cobc -E: DEMOSUB1.CBL:21: error: SOASTUB': 1, 'cobc -E: DEMOSUB2.CBL:21: error: SOASTUB': 1, 'cobc -E: TESTBEC4.CBL:135: error: DFHAID': 1}
+zosconnect_zosconnect-sample-cobol-apirequester         units=  2 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: claimci0.cbl:34: error: BAQRINF': 1, 'cobc -E: imsclaim.cbl:27: error: BAQRINF': 1}
+zosconnect_zosconnect-sample-wola-batch                 units=  1 progs=  0 ok=  0 okLOC=     0 edges=  0 fileIO= 0 | {'cobc -E: zconcbl.cbl:66: error: ZCONREQ:': 1}

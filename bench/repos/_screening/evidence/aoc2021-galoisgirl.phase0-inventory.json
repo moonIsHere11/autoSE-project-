@@ -1,0 +1,133 @@
+{
+ "files": [
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 43,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "d01a.cob",
+   "programs": [
+    "AOC-2021-01-1"
+   ],
+   "sha256": "6bec3638057def3ad6bd3bcdaaa792d7a50615b23fb7cf3dfddfed7c64086ba5",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 50,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "d01b.cob",
+   "programs": [
+    "AOC-2021-01-2"
+   ],
+   "sha256": "f93389c624ceea1019f31557de3a1eddb26d9cb576ec44a313f3233339945f85",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 50,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "d02a.cob",
+   "programs": [
+    "AOC-2021-02-1"
+   ],
+   "sha256": "d0dba6650e00f56937bc883bfc3d485b868c4cb5d00ca3cfa4c41352371363b7",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 51,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "d02b.cob",
+   "programs": [
+    "AOC-2021-02-2"
+   ],
+   "sha256": "b35663d4c905174133b07ffd4fb60283e3f1fb07585d4f6ec411533636fa1ef2",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 62,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "d03a.cob",
+   "programs": [
+    "AOC-2021-03-1"
+   ],
+   "sha256": "b1dbbb2a7d005380d860fa94c3c086f7960690dc2b5b9fa6aab21ac3351fb915",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 137,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "d03b.cob",
+   "programs": [
+    "AOC-2021-03-2"
+   ],
+   "sha256": "41d00b8b66b660bad619db9718fcf35d7c768f5e781c479a90a91c3cf74af1ad",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 136,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "d04a.cob",
+   "programs": [
+    "AOC-2021-04-1"
+   ],
+   "sha256": "105ddcc960359820b195e2e7dfa947304c9d8d19fc389375dd8411f12f57db7e",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 150,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "d04b.cob",
+   "programs": [
+    "AOC-2021-04-2"
+   ],
+   "sha256": "4837f99f7966c24695375aaf92a88ed18e50952dd41b123ad0bab809f28faad9",
+   "subkind": null
+  }
+ ],
+ "schema_version": "1.1"
+}

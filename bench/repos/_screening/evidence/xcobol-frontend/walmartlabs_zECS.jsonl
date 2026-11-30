@@ -1,0 +1,5 @@
+{"file": "ECS001.cbl", "program": "ECS001", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "ZECS000.cbl", "program": "ZECS000", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "ZECS001.cbl", "program": "ZECS001", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": "dynamic CALL ZUIDSTCK at ZECS001.cbl:1244: the CALL target is not known statically", "subprogram": true, "ir": true}
+{"file": "ZECS003.cbl", "program": "ZECS003", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "ZECSPLT.cbl", "program": "ZECSPLT", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}

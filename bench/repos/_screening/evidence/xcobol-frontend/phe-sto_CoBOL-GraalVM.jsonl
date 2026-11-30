@@ -1,0 +1,4 @@
+{"file": "factorial.cbl", "program": "FACTORIAL", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "fibonacci.cbl", "program": "FIB", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "mandelbrotset.cbl", "program": "MANDELBROTSET", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "sieveoferathostenes.cbl", "program": "SIEVEOFERATHOSTHENES", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

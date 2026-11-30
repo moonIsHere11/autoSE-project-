@@ -1,0 +1,1 @@
+{"file": "ZUTZCPC.CBL", "program": "ZUTZCPC", "out_of_scope": [], "nondet": [], "accepts": [], "files": ["ORIGINAL-SOURCE:INPUT:LINE SEQUENTIAL", "UNIT-TEST-CONFIG:INPUT:LINE SEQUENTIAL", "TEST-SOURCE:OUTPUT:LINE SEQUENTIAL", "TEST-CASES:INPUT:LINE SEQUENTIAL"], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

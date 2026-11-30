@@ -1,0 +1,1 @@
+{"file": "HWTHXCB1.cbl", "error": "cobc -E: HWTHXCB1.cbl:215: error: HWTHICOB: No such file or directory\n  213 | \n  214 |       *\n  215 >          COPY HWTHICOB.\n  216 |       *\n  217 |        LINKAGE SECTION.\nHWTHXCB1.cbl:1140: error: HWTJICOB: No such file or directory\n 1138 |        01 Wind-Key      Pic X(4) Value 'wind'.\n 1139 | \n 1140 > "}
