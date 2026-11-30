@@ -17,8 +17,14 @@ Same model, same effort, same input; only the harness differs.
 | `claude-code` | plain headless Claude Code with a task file (conventions + "migrate everything"), no harness, `bench/claude_code_arm.sh` | what the model does on its own |
 
 **Model:** every arm uses Haiku 5.5 (`claude-haiku-5-5`) at effort `low`, through the local Claude Code CLI
-(`claudecode:` adapter, your own claude.ai login, no API key). Do not change model, effort, `WORKERS` (default 2)
-or attempts (default 5) between arms or teammates, or the numbers are not comparable.
+(`claudecode:` adapter, your own claude.ai login, no API key). Do not change model, effort, `WORKERS` (default 4)
+or `ATTEMPTS` (default 3 submissions per work package) between arms or teammates, or the numbers are not comparable.
+
+**Lean configuration.** To keep runs short, every harness arm drops the parts that do not change what gets merged:
+the **reviewer** agent (advisory comments only, never a verdict) and the **planner** agent (the deterministic plan is
+used, which is also reproducible), and no notes. The KB, the plan and order, QA-first tests, the verifier gate,
+counterexample repair, module gates and the KB curator all stay. So "the harness" in this study is that lean
+configuration; say so in the write-up.
 
 ### Two kinds of evidence, and what each dataset can show
 
@@ -59,7 +65,7 @@ and each `SOURCE.md`.
 Replace "Member N" with names. `carddemo` is about 2-3x the others in lines and cost; give it to whoever has the
 most usage headroom. Each member runs **`harness`, `no-kb` and `claude-code`** on their dataset (3 runs each).
 
-**Cost warning:** about 30 work packages per dataset, up to 5 attempts each, one headless Claude Code call per
+**Cost warning:** about 30 work packages per dataset, up to 3 attempts each, one headless Claude Code call per
 agent step. Expect hours per arm and substantial usage on your plan. Do `harness` first and look at its report
 before spending on the other arms. Repeats (`REP=2`, `REP=3`) are worth it only if you have budget left, because
 runs are not deterministic.
@@ -132,7 +138,7 @@ What `run_arm.sh` runs:
 
 | arm | command |
 | --- | --- |
-| `harness` | `bin/migrate run bench/repos/REPO --out out/ablation/REPO/harness/r1 --llm claudecode:claude-haiku-5-5 --workers 2 --no-notes --yes` |
+| `harness` | `bin/migrate run bench/repos/REPO --out out/ablation/REPO/harness/r1 --llm claudecode:claude-haiku-5-5 --workers 4 --attempts 3 --no-reviewer --no-plan-agent --no-notes --yes` |
 | `no-kb` | same, plus `--no-kb` |
 | `no-verifier` | same, plus `--no-verifier` (verified-lane datasets only) |
 | `claude-code` | `bench/claude_code_arm.sh bench/repos/REPO out/ablation/REPO/claude-code/r1 claude-haiku-5-5 low` |
@@ -142,7 +148,7 @@ Then it scores (`bin/migrate score`), computes coverage (`test/stats.py`), and c
 
 | file | content |
 | --- | --- |
-| `meta.json` | who, when, model, workers, harness commit, exit codes, run seconds |
+| `meta.json` | who, when, model, workers, attempts, harness commit, exit codes, run seconds |
 | `ledger.json`, `REPORT.md` | harness arms: per-package status, lane, attempts, QA test failures, repair rounds, tokens |
 | `score.json` | the verifier's pass/fail per program (empty scope on Part A datasets) |
 | `stats.json` | programs with a Java class / total; `builds` for the claude-code arm |

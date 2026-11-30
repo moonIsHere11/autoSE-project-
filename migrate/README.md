@@ -7,7 +7,7 @@ Java in isolated git worktrees, and an independent verifier that decides what ma
 ```
 bin/migrate run INPUT [--out OUT]                      # OUT defaults to <INPUT>-migrated next to INPUT
                 [--llm groq:<model> | openai:<model> | anthropic:<model> | replay:<dir>]
-                [--workers 2] [--tier tested|bounded|proven] [--attempts 5]
+                [--workers 2] [--tier tested|bounded|proven] [--attempts 3]
                 [--notes-file notes.txt | --no-notes] [--plan my-architecture.json]
                 [--yes] [--no-plan-agent] [--no-reviewer]
 bin/migrate resume OUT [--llm ...] [--retry-failed]    # continue after a stop; merged packages are kept

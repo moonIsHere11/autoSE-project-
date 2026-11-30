@@ -28,7 +28,7 @@ DEFAULTS = {
     "target": {"language": "java", "version": "17"},   # the verifier image compiles with JDK 17
     "gate": {"required_tier": "bounded", "module_tier": "bounded",
              "mode": "verifier"},   # ablation: "build" = the in-run gate only compiles (score afterwards)
-    "budgets": {"attempts_per_package": 5, "steps_per_package": 60, "check_retries_on_error": 2},
+    "budgets": {"attempts_per_package": 3, "steps_per_package": 60, "check_retries_on_error": 2},
     "orchestrator": {"workers": 2, "reviewer": True},
     # engineer context: sized for large-context models; `--compact` shrinks it for small token-per-minute limits
     "engineer": {"context_budget": 60000, "keep_last": None, "inline_source_lines": 260, "packet_budget": 5000,

@@ -8,7 +8,10 @@
 #
 # Environment (all optional):
 #   MEMBER=name   recorded in meta.json (who ran it)
-#   WORKERS=2     parallel work packages for the harness arms (keep the same for every arm)
+#   WORKERS=4     parallel work packages for the harness arms (keep the same for every arm)
+#   ATTEMPTS=3    verifier/QA submissions per work package (same for every arm)
+# Every harness arm runs the lean configuration: no reviewer agent (advisory only, it never changes a verdict) and
+# no planner agent (deterministic plan, which is also reproducible); notes off. Neither affects what is merged.
 #   MODEL=claude-haiku-5-5   model for every arm (do not change between arms)
 #   OUTROOT=out/ablation     where the full run directories go (not committed)
 #   DRY=1         print what would run and stop
@@ -18,7 +21,7 @@
 set -u
 REPO=${1:?usage: test/run_arm.sh REPO ARM [REP]}; ARM=${2:?usage: test/run_arm.sh REPO ARM [REP]}; REP=${3:-1}
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-MODEL=${MODEL:-claude-haiku-5-5}; WORKERS=${WORKERS:-2}; MEMBER=${MEMBER:-unknown}
+MODEL=${MODEL:-claude-haiku-5-5}; WORKERS=${WORKERS:-4}; ATTEMPTS=${ATTEMPTS:-3}; MEMBER=${MEMBER:-unknown}
 OUTROOT=${OUTROOT:-$HERE/out/ablation}
 SRC=$HERE/bench/repos/$REPO
 RUN=$OUTROOT/$REPO/$ARM/r$REP
@@ -39,7 +42,7 @@ if [ "$ARM" = claude-code ]; then
   RUNCMD="$HERE/bench/claude_code_arm.sh $SRC $RUN $MODEL low"
   SCORECMD="$HERE/bin/migrate score --source $RUN/source --target $RUN/migrated --out $RUN/score --arm $LABEL"
 else
-  RUNCMD="$HERE/bin/migrate run $SRC --out $RUN --llm claudecode:$MODEL --workers $WORKERS --no-notes --yes $FLAGS"
+  RUNCMD="$HERE/bin/migrate run $SRC --out $RUN --llm claudecode:$MODEL --workers $WORKERS --attempts $ATTEMPTS --no-reviewer --no-plan-agent --no-notes --yes $FLAGS"
   SCORECMD="$HERE/bin/migrate score $RUN --arm $LABEL"
 fi
 if [ -n "${DRY:-}" ]; then echo "run:   $RUNCMD"; echo "score: $SCORECMD"; echo "save:  $SAVE"; exit 0; fi
@@ -68,7 +71,7 @@ for f in REPORT.md ledger.json claude_result.json claude_time.json; do [ -f "$RU
 SHA=$(git -C "$HERE" rev-parse --short HEAD 2>/dev/null || echo unknown)
 cat > "$SAVE/meta.json" <<EOF
 {"label": "$LABEL", "repo": "$REPO", "arm": "$ARM", "rep": $REP, "member": "$MEMBER", "model": "$MODEL",
- "workers": $WORKERS, "harness_commit": "$SHA", "run_exit": $RUNRC, "score_exit": $SCORERC,
+ "workers": $WORKERS, "attempts": $ATTEMPTS, "lean": true, "harness_commit": "$SHA", "run_exit": $RUNRC, "score_exit": $SCORERC,
  "run_seconds": $((MID - START)), "score_seconds": $((END - MID)), "finished": "$(date -Is)"}
 EOF
 [ -f "$SAVE/score.json" ] && echo "[$LABEL] saved to $SAVE" || echo "[$LABEL] NO score.json: see $LOG"
