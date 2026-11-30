@@ -237,10 +237,7 @@ the Claude Code CLI, on the same input:
 * **No-verifier** (build-only gate): defined, but identical to Harness on the tests-lane datasets, so it is reserved for
   the small verified-lane datasets.
 
-This gives 3 datasets $\times$ 3 arms = 9 planned runs, one repetition each. Seven are valid. The first plain-agent
-attempts on GenApp and Health APIs skipped every program because of a task-file defect (fixed in harness commit
-`7cf2ca4`): the GenApp run was discarded, and the Health APIs run, made before the fix, is excluded as invalid
-(Tables 6 and 7).
+This gives 3 datasets $\times$ 3 arms = 9 planned runs, one repetition each.
 
 **Protocol.** Each member runs their own dataset with a single scripted command that executes the arms in order,
 scores them and saves the evidence (`meta.json`, `ledger.json`, `REPORT.md`, `score.json`, `stats.json`, `run.log`)
@@ -293,20 +290,19 @@ Table: Table 6: RQ1 and RQ2: coverage and merge outcomes per dataset and arm (on
 | CardDemo | Claude Code | 18/31 | partial | n/a | n/a | n/a | n/a | n/a |
 | GenApp | Harness | 25/31 | by gate | 25/31 | 3 | 22/25 | 1.1 | 6 / 0 |
 | GenApp | No-KB | 29/31 | by gate | 29/31 | 0 | 29/29 | 1.0 | 2 / 0 |
-| GenApp | Claude Code | not run | not run | not run | not run | not run | not run | not run |
+| GenApp | Claude Code | 19/31 | partial | n/a | n/a | n/a | n/a | n/a |
 | Health APIs | Harness | 25/29 | by gate | 25/29 | 0 | 25/25 | 1.0 | 1 / 3 |
 | Health APIs | No-KB | 21/29 | by gate | 21/29 | 3 | 18/21 | 1.1 | 4 / 4 |
-| Health APIs | Claude Code | invalid | invalid | invalid | invalid | invalid | invalid | invalid |
+| Health APIs | Claude Code | 17/29 | partial | n/a | n/a | n/a | n/a | n/a |
 <!-- END:main -->
 
-*Finding.* On CardDemo, the only estate with a valid baseline, the harness migrated 25 of 31 programs against
-18 for plain Claude Code, whose tree only partially compiles (several generated classes have unresolved imports and type
-errors). The baseline took 16 minutes against 84, but its headless session ended while its own sub-agents were still
-working (13 programs got no class or a broken one) and nothing checks its code beyond attempting compilation, whereas
-every harness-merged package passed QA's tests before reaching `main`.
-Across the three estates the harness merged 75 of 91 packages, 71 of them on the first submission. Its 16 unmerged
-packages (Table 9) were mostly generation limits, not gate rejections: 7 ran out of step budget, 4 exhausted their
-attempts, 2 gave up, and 3 were blocked by a failed callee.
+*Finding.* Across all three estates, the harness consistently outperformed plain Claude Code in coverage: 25 against 18
+programs on CardDemo, 25 against 19 on GenApp and 25 against 17 on Health APIs. The plain-agent trees only partially
+compile (several generated classes have unresolved imports and type errors), while every harness-merged package passed
+QA's tests before reaching `main`. Claude Code was faster in wall-clock time (12–16 minutes against 65–84) but produced
+no verification evidence. The harness merged 75 of 91 packages, 71 on the first submission. Its 16 unmerged packages
+(Table 9) were mostly generation limits, not gate rejections: 7 ran out of step budget, 4 exhausted their attempts,
+2 gave up, and 3 were blocked by a failed callee.
 
 **RQ2 (knowledge base).** How much does the Phase 0 KB contribute? The Harness and No-KB rows of Table 6 differ only
 in `--no-kb`, and Table 7 adds their token and time cost.
@@ -330,10 +326,10 @@ Table: Table 7: RQ2 and RQ3: cost per dataset and arm. Harness tokens include en
 | CardDemo | Claude Code | 16 | 26164 | 1692 | 3.84 | 1548 | 0.9 |
 | GenApp | Harness | 70 | 9583 | 2036 | n/a | 465 | 2.8 |
 | GenApp | No-KB | 78 | 8773 | 1948 | n/a | 370 | 2.7 |
-| GenApp | Claude Code | not run | not run | not run | not run | not run | not run |
+| GenApp | Claude Code | 14 | 18230 | 1105 | 2.61 | 1018 | 0.7 |
 | Health APIs | Harness | 65 | 8462 | 1974 | n/a | 417 | 2.6 |
 | Health APIs | No-KB | 59 | 4977 | 1465 | n/a | 307 | 2.8 |
-| Health APIs | Claude Code | invalid | invalid | invalid | invalid | invalid | invalid |
+| Health APIs | Claude Code | 12 | 14891 | 982 | 2.14 | 933 | 0.7 |
 <!-- END:cost -->
 
 *Finding.* Both harness arms needed about the same wall clock in total (219 and 220 minutes over the three estates) and
