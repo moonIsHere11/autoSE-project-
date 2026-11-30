@@ -11,13 +11,23 @@ mkdir -p "$RUN"; RUN=$(cd "$RUN" && pwd)
 mkdir -p "$RUN/migrated"
 PYTHONPATH="$HERE" python3 -c "
 from migrate import conventions
-print('# Task\n\nMigrate every COBOL program in ../source to Java 21 in this directory (src/main/java/app/...).')
-print('Programs using EXEC SQL / EXEC CICS / indexed files may be skipped. Build with:')
-print('javac -cp $HERE/runtimes/build/java/cobolrt.jar -d build \$(find src -name \"*.java\")\n')
+print('# Task\n\nMigrate every COBOL program in ../source to Java 17 in this directory (src/main/java/app/...).')
+print('Programs using EXEC SQL / EXEC CICS / indexed files may be skipped. Build with ./build.sh (JDK 17 with the')
+print('cobolrt jar on the classpath, the same toolchain the checker uses; output goes to build/).\n')
 print(conventions.JAVA); print(); print(conventions.CALL)
 print('\nYour Java will be judged by an independent checker that runs each program against the real COBOL')
 print('(GnuCOBOL) on many inputs and compares stdout, output files and exit code byte for byte.')
 " > "$RUN/migrated/CLAUDE.md"
+# Same JDK as the harness arms and the verifier (the host javac may be older, e.g. Java 8).
+cat > "$RUN/migrated/build.sh" <<EOF
+#!/bin/sh
+# JDK 17 from the verifier's toolchain image, cobolrt jar on the classpath, no network.
+cd "\$(dirname "\$0")" && mkdir -p build && docker run --rm --network none --user "\$(id -u):\$(id -g)" \\
+  -v "\$PWD:/w" -v "$HERE/runtimes/build/java:/opt/cobolrt-jar:ro" -w /w \\
+  ${IMAGE:-cobol-verifier-toolchain:0.1.0} sh -c 'javac -nowarn -encoding ISO-8859-1 -cp /opt/cobolrt-jar/cobolrt.jar -d build \$(find src -name "*.java")'
+EOF
+chmod +x "$RUN/migrated/build.sh"
+[ -z "$PREPARE_ONLY" ] || { echo "prepared: $RUN/migrated (PREPARE_ONLY set, not running Claude Code)"; exit 0; }
 cd "$RUN/migrated"
 START=$(date +%s)
 claude -p "Read CLAUDE.md and do the task it describes, completely, for every program. Work autonomously." \
