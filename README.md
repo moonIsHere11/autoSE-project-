@@ -45,6 +45,15 @@ make runtimes    # runtimes/build/java/cobolrt.jar
 export PATH=$HOME/.venvs/cobol-verifier/bin:$PATH                         # bin/migrate runs `python3`
 ```
 
+## Tests
+
+```
+make test          # fast unit tests (no Docker, no model)
+make test-docker   # tests that run GnuCOBOL / JDK 17 in the toolchain image (slow)
+make lint typecheck
+python3 -m unittest discover -s tests/migrate -t .   # harness end-to-end (git + Docker, no LLM)
+```
+
 ## Reproducible demo (no model, no key)
 
 ```
