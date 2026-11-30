@@ -53,6 +53,9 @@ command -v docker >/dev/null || { echo "docker not found"; exit 2; }
 docker image inspect cobol-verifier-toolchain:0.1.0 >/dev/null 2>&1 || { echo "missing image: run 'make image'"; exit 2; }
 [ -x "$HOME/.venvs/cobol-verifier/bin/python" ] || { echo "missing venv: run 'make venv'"; exit 2; }
 [ -f "$HERE/runtimes/build/java/cobolrt.jar" ] || { echo "missing runtime jar: run 'make runtimes'"; exit 2; }
+# The verifier bind-mounts runtimes/build into its container; a symlink there dangles inside the container, every
+# subprogram driver then fails to compile ("cannot find symbol Display") and looks like a model failure.
+[ ! -L "$HERE/runtimes/build/java" ] && [ ! -L "$HERE/runtimes/build" ] || { echo "runtimes/build/java must be a real directory, not a symlink: run 'make runtimes' in this checkout"; exit 2; }
 
 mkdir -p "$OUTROOT/$REPO/$ARM" "$SAVE"
 LOG=$SAVE/run.log
