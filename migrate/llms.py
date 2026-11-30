@@ -180,10 +180,26 @@ CC_PROTOCOL = """
 ## How to act
 You act only through the tools below. Reply with JSON: {"content": "<one short sentence>", "tool_calls":
 [{"name": "<tool>", "arguments": {...}}]} -- one or more calls, arguments exactly as the tool's JSON schema says.
+Output only that JSON object: no prose before or after it.
 The conversation so far (your earlier tool calls and their results) is in the user message.
 
 ## Tools
 """
+
+
+def parse_json_reply(text: str):
+    """The first JSON object in a reply (code fences and surrounding prose tolerated); None when there is none."""
+    dec = json.JSONDecoder()
+    i = text.find("{")
+    while i != -1:
+        try:
+            obj, _ = dec.raw_decode(text[i:])
+            if isinstance(obj, dict):
+                return obj
+        except ValueError:
+            pass
+        i = text.find("{", i + 1)
+    return None
 
 
 class ClaudeCodeLLM:
@@ -193,8 +209,11 @@ class ClaudeCodeLLM:
     validated against a schema (`--json-schema`). The harness keeps the loop, the tools and the context."""
 
     def __init__(self, model: str = "claude-haiku-4-5", cli: str = "claude", timeout: int = 600,
-                 retries: int = 3, max_tokens: int | None = None):
+                 retries: int = 3, max_tokens: int | None = None, structured: bool = False):
+        # structured=True uses --json-schema, which Claude Code implements as an internal tool loop (~3 turns,
+        # ~3x the tokens); the default asks for plain JSON and parses it here (1 turn), retrying when malformed.
         self.model, self.cli, self.timeout, self.retries = model, cli, timeout, retries
+        self.structured = structured
 
     @staticmethod
     def render(messages: list[dict], tools: list[dict] | None) -> tuple[str, str]:
@@ -226,7 +245,7 @@ class ClaudeCodeLLM:
         cmd = [self.cli, "-p", "--model", self.model, "--tools", "", "--strict-mcp-config",
                "--mcp-config", '{"mcpServers":{}}', "--setting-sources", "", "--settings",
                '{"alwaysThinkingEnabled":false}', "--no-session-persistence", "--output-format", "json",
-               "--system-prompt-file", sys_file, "--json-schema", json.dumps(CC_SCHEMA)]
+               "--system-prompt-file", sys_file] + (["--json-schema", json.dumps(CC_SCHEMA)] if self.structured else [])
         try:
             for i in range(self.retries + 1):
                 try:
@@ -251,12 +270,9 @@ class ClaudeCodeLLM:
                 break
         finally:
             os.unlink(sys_file)
-        data = out.get("structured_output")
-        if data is None:
-            try:
-                data = json.loads(out.get("result") or "")
-            except ValueError:
-                raise LLMError("claude -p returned no structured output", recoverable=True)
+        data = out.get("structured_output") or parse_json_reply(out.get("result") or "")
+        if not isinstance(data, dict):
+            raise LLMError("the reply was not one JSON object with tool_calls", recoverable=True)
         calls = [{"id": f"cc-{time.time_ns()}-{i}", "type": "function",
                   "function": {"name": c.get("name", ""), "arguments": json.dumps(c.get("arguments") or {})}}
                  for i, c in enumerate(data.get("tool_calls") or []) if isinstance(c, dict)]

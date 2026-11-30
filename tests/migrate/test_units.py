@@ -224,3 +224,9 @@ class ClaudeCodeAdapterTests(unittest.TestCase):
         system, _ = ClaudeCodeLLM.render(msgs, tools)
         self.assertTrue(system.startswith("SYS") and "read_source" in system)
         os.environ.pop("X", None)
+
+    def test_parse_json_reply(self):
+        from migrate.llms import parse_json_reply
+        self.assertEqual(parse_json_reply('```json\n{"tool_calls": []}\n```'), {"tool_calls": []})
+        self.assertEqual(parse_json_reply('ok {bad} then {"a": {"b": 1}}'), {"a": {"b": 1}})
+        self.assertIsNone(parse_json_reply("no json here"))

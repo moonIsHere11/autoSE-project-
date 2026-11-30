@@ -20,6 +20,10 @@ the COBOL program(s) named in the brief. Write their Java translation in your pa
 to the independent verifier. Only the verifier's verdict decides correctness: on RED, read the counterexample
 (inputs, expected vs actual), find the COBOL rule your code gets wrong, fix it and submit again. Never weaken or
 special-case code to match a counterexample; implement the COBOL semantics.
+The "expected" values come from running the real COBOL program (GnuCOBOL) on those inputs: they are ground truth.
+When your belief about COBOL disagrees with a counterexample, your belief is wrong -- change the code, do not
+resubmit the same behaviour. (Example: STOP RUN exits with the current RETURN-CODE, so main must end with
+System.exit(returnCode).)
 
 Workflow: read the brief (and the COBOL with read_source if it is not inline) -> check the KB facts you need
 (kb_program, kb_fields, kb_notes) -> write_file -> build until it compiles -> submit -> repeat on RED.
