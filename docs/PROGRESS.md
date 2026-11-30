@@ -1,8 +1,56 @@
 # Progress
 
-> **Interface notice:** no change to `INTERFACE.md` (v1.0) or to the conventions in `RUNTIME_API.md`
-> in this round. Scope was narrowed to **COBOL → Java** on 6 Nov 2026; the Python/Go code is kept but
-> not re-validated (DECISIONS D16).
+> **Interface notice (29 Nov 2026):** `INTERFACE.md` gains section 8, *Inter-program CALL*: the Java
+> CALL convention for subprograms (`public static int call(byte[]... args)`, LINKAGE items as fields,
+> per-program persistent RETURN-CODE returned to the caller) and what the verifier checks for callers
+> and subprograms (DECISIONS D28). Nothing else in v1.0 changed.
+
+> **Interface notice (29 Nov):** no change to `INTERFACE.md` (v1.0) or `RUNTIME_API.md` conventions. The changes
+> other modules see:
+> - `config.yaml: source.dialect` other than `default` is now refused, by both Phase 0 and the adapter (D22);
+> - Phase 0 accepts `target.language: python | go`;
+> - Python/Go reports now carry `T1u` unit evidence (existing report field).
+
+## 29 Nov 2026: integration with Phase 0, Java hardening, Python and Go
+
+Branch `nan-v2` (from `phase2`). Details: `docs/PHASE0_INTEGRATION.md`, DECISIONS D21–D27.
+
+**What works (measured, see RESULTS.md):**
+* **Integration:** Phase 0 → submission → adapter → verifier runs end to end for Java, Python and Go
+  (`tools.chain_demo`, e2e test). On each language, the correct DIVREM is green and a seeded bug is red, with
+  `kb_refs`.
+* **Phase 0 requests:**
+  * 3 front-end fixes (SECTION paragraph ends, qualified OCCURS DEPENDING ON, free-format detection);
+  * one dialect rule shared by Phase 0 and the adapter;
+  * encoding fixtures cross-checked;
+  * Phase 0 Python/Go targets with driver templates;
+  * the API Phase 0 imports pinned by a test;
+  * Phase 0's stale catalogue test repaired.
+
+  All suites in the repo are green (337 fast tests).
+* **Java:**
+  * T0 flags binary floating point inside expressions. It now catches all 9 of the 6 Nov `double` mutants
+    (previously 1/9 overall) and 4/4 in tonight's new sample;
+  * the self-test samples every bug type;
+  * JBMC runs with its own 5 GB cap, verdict-only vacuity runs;
+  * T3 no longer errors on INVENTORY (uncontracted callee → NOT_APPLICABLE);
+  * the runtime library's OpenJML run works (37/57 methods verified);
+  * full-mode self-test: **0 false positives, 75% of planted bugs caught (80% of the ones that change behaviour)**.
+* **Python and Go:** T0/T1/T2a validated on 6 programs each, plus a new **T1u** against the validated COBOL
+  interpreter (D26). Self-test numbers are in RESULTS.md.
+* Two corpus translations corrected after unit-level checks exposed real COBOL-semantics gaps: PAYROLL
+  `SPLIT-HOURS` (D20) and INVENTORY totals in all three languages (D27).
+
+**What doesn't work / isn't done:** see LIMITATIONS.md.
+* No Python T2b/T3 (CrossHair).
+* Java T2b still applies to few paragraphs, and the 4 MERGE2 exit paragraphs exceed JBMC's memory.
+* Agent profiles for Python/Go are harness-side work.
+
+**Next steps:**
+1. Python T2b/T3 via CrossHair (a Python reference emitter from the IR).
+2. Review the surviving mutants for equivalence.
+3. `extras/cobol_python` and `extras/cobol_go` profiles with the harness team.
+4. Bigger corpus.
 
 ## 6 Nov 2026: Java pipeline end to end (M4/M5 for Java)
 

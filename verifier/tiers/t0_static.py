@@ -42,6 +42,9 @@ class StaticInput:
     previous: Report | None
     heldout_dirs: list[Path]
     dependency_files: dict[str, str] = field(default_factory=dict)  # name -> content (pom.xml, go.mod, ...)
+    # every program of the COBOL directory with its target class (not only the selected ones): a file
+    # owned by another program's class is checked against that program, never against the selection
+    owners: list[tuple[Program, ResolvedProgram]] = field(default_factory=list)
 
 
 @dataclass
@@ -312,7 +315,7 @@ def check_anti_overfitting(si: StaticInput, files: set[str]) -> list[Finding]:
 def run_t0b(si: StaticInput) -> StaticResult:
     start = time.monotonic()
     owned: dict[str, str] = {}  # file -> program id
-    for prog, rp in si.programs:
+    for prog, rp in [*si.programs, *si.owners]:
         if rp.type_sym is not None:
             owned.setdefault(rp.type_sym.file, prog.program_id)
     all_files = set(si.index.files)
@@ -334,13 +337,22 @@ def run_t0b(si: StaticInput) -> StaticResult:
             findings["integrity"].append(f)
         for f in check_anti_overfitting(si, files):
             findings["anti_overfitting"].append(f)
-        uses_float = any(t[1] in files for t in si.index.float_uses)
-        if uses_float and not any(i.usage in ("COMP-1", "COMP-2") for i in prog.all_items()):
-            first = next(t for t in si.index.float_uses if t[1] in files)
-            findings["forbidden_representation"].append(Finding(
-                check="forbidden_representation", severity="WARNING",
-                message=f"binary floating point type `{first[0]}` used; COBOL decimal arithmetic is exact",
-                file=first[1], line=first[2]))
+        # Binary floating point anywhere in the program's code (a double/float type or cast, a float literal,
+        # float()/float64() conversions, BigDecimal.doubleValue()) is an ERROR unless the COBOL itself has
+        # COMP-1/COMP-2 items: the COBOL arithmetic is exact decimal, and a double intermediate changes results
+        # (and planted "decimal done in double" bugs often survive sampled tests, RESULTS.md).
+        sites = [t for t in si.index.float_uses if t[1] in files]
+        if sites and not any(i.usage in ("COMP-1", "COMP-2") for i in prog.all_items()):
+            for kind, file, line in sites[:5]:
+                findings["forbidden_representation"].append(Finding(
+                    check="forbidden_representation", severity="ERROR",
+                    message=f"binary floating point (`{kind}`) used in program code; COBOL decimal arithmetic is "
+                            "exact: use scaled integers, an exact decimal type or the cobolrt runtime",
+                    file=file, line=line, excerpt=si.index.line_text(file, line).strip()))
+            if len(sites) > 5:
+                findings["forbidden_representation"].append(Finding(
+                    check="forbidden_representation", severity="ERROR",
+                    message=f"... and {len(sites) - 5} more binary floating point uses"))
         checks = []
         for name in CHECKS:
             fs = findings[name]

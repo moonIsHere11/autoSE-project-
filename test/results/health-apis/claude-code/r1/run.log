@@ -1,0 +1,4 @@
+done: /mnt/d/IIITH/sem5/autose/course_project/out/ablation/health-apis/claude-code/r1 (score it with bin/migrate score --source /mnt/d/IIITH/sem5/autose/course_project/out/ablation/health-apis/claude-code/r1/source --target /mnt/d/IIITH/sem5/autose/course_project/out/ablation/health-apis/claude-code/r1/migrated --out /mnt/d/IIITH/sem5/autose/course_project/out/ablation/health-apis/claude-code/r1/score --arm claude-code)
+[score] health-apis/claude-code/r1: verifying 0 program(s) (0 without a Java class) ...
+[score] 0/0 programs pass; paragraphs {'proven': 0, 'bounded': 0, 'tested': 0, 'unchecked': 0}
+0/29 programs have a Java class; builds: False

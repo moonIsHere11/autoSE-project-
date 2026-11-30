@@ -1,0 +1,3 @@
+{"label": "cwxt-payroll/harness/r1", "repo": "cwxt-payroll", "arm": "harness", "rep": 1, "member": "moonishere", "model": "claude-haiku-5-5",
+ "workers": 4, "attempts": 3, "lean": true, "harness_commit": "a6ead23", "run_exit": 1, "score_exit": 0,
+ "run_seconds": 360, "score_seconds": 15, "finished": "2026-11-30T23:06:16+05:30"}

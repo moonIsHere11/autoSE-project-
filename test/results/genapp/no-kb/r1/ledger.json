@@ -1,0 +1,1430 @@
+{
+  "kb_version": "c5ebf4e395cc2848f78420ec49c61cf2c2197c49a8a63b1d0329a68f99ea2f1c",
+  "totals": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 0,
+    "unchecked": 0
+  },
+  "lanes": {
+    "verified": {
+      "packages": 0,
+      "merged": 0
+    },
+    "tests": {
+      "packages": 31,
+      "merged": 29
+    }
+  },
+  "packages": {
+    "WP-LGACVS01": {
+      "status": "merged",
+      "programs": [
+        "LGACVS01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "c2255bdf5da08f32fa20951c4183a9c5a38788b5",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 50126,
+        "tokens_out": 13146
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/menu/Lgacvs01Ports.java (Cics port with write/askTime/formatTime/link/abend/returnTransaction, Resp and Formatted records, Env) and src/test/java/app/menu/Lgacvs01Test.java with 6 cases: successful add (no link, RC 0), duplicate key (CA-RETURN-CODE 80, 85-byte ERROR-MSG to LGSTSQ, LGV0 abend), EIBCALEN 5 and 91 commarea branches, FILE NOT FOUND with date truncation to 8 and resp zero-padding, and negative RESP with the +9(5) sign. check_tests exits 0. LGSTSQ is not on main, so it is reached only through the Cics.link port.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 106672,
+          "tokens_out": 47695
+        },
+        "files": [
+          "src/main/java/app/menu/Lgacvs01Ports.java",
+          "src/test/java/app/menu/Lgacvs01Test.java"
+        ]
+      }
+    },
+    "WP-LGAPOL01": {
+      "status": "merged",
+      "programs": [
+        "LGAPOL01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "de443a6a0e8f997261785eca2c6d2eecfa6ceba9",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 106050,
+        "tokens_out": 33113
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-LGAPOL01 QA contract written. Ports: src/main/java/app/menu/Lgapol01Ports.java (Cics port with abend, returnTask, link, askTime, formatTime; Abend exception; Time record; Env with eibCalen, EIB fields, commarea). Tests: src/test/java/app/menu/Lgapol01Test.java with six cases: zero commarea abends LGCA after logging to LGSTSQ (45-byte message, truncated EM-DATE/EM-TIME); 27-byte commarea sets CA-RETURN-CODE 98 and returns without LGAPDB01 link; 1-byte commarea gives 98; exactly 28 bytes is accepted and links LGAPDB01 with length 32500; valid 100-byte commarea resets return code to 00 and links then returns; valid path never links LGSTSQ. Expected values derived from the COBOL and LGCMAREA layout. check_tests exit=0.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 54525,
+          "tokens_out": 20461
+        },
+        "files": [
+          "src/main/java/app/menu/Lgapol01Ports.java",
+          "src/test/java/app/menu/Lgapol01Test.java"
+        ]
+      }
+    },
+    "WP-LGAPVS01": {
+      "status": "merged",
+      "programs": [
+        "LGAPVS01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "cc32ba43412e7930ca625c328baa21bca46fce5c",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 128121,
+        "tokens_out": 27142
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/menu/Lgapvs01Ports.java (Kspoly.write with WriteResult, Cics with dfhcommarea/asktime/formatTime/link/returnTask, nested Env) and src/test/java/app/menu/Lgapvs01Test.java with 8 cases: ADD C, ADD E, ADD H, ADD M, unknown request id, DUPREC write failure with the full error message and two LGSTSQ LINKs, short commarea (28 bytes) truncation, and 91-byte commarea boundary. Expected values were derived from the COBOL (ERROR-MSG is 101 bytes, CA-ERROR-MSG is 99 bytes, RC 80 on failure). check_tests exit=0. Note: LGSTSQ has no Java class on main, so its LINK is modelled only as a Cics.link call with the commarea bytes.",
+        "cases": 8,
+        "usage": {
+          "tokens_in": 109817,
+          "tokens_out": 40603
+        },
+        "files": [
+          "src/main/java/app/menu/Lgapvs01Ports.java",
+          "src/test/java/app/menu/Lgapvs01Test.java"
+        ]
+      }
+    },
+    "WP-LGASTAT1": {
+      "status": "merged",
+      "programs": [
+        "LGASTAT1"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "be987fcdbb4b40d1634be156ee445e711337648a",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 36049,
+        "tokens_out": 8291
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-LGASTAT1 contract written: src/main/java/app/menu/Lgastat1Ports.java (Cics port with one method per EXEC CICS statement used, Eib/record types, DFHRESP constants, Env holder) and src/test/java/app/menu/Lgastat1Test.java (9 black-box cases via Lgastat1.run(env, args)). check_tests reports exit=0. Expectations derive from the COBOL and LGCMAREA layout (CA-REQUEST-ID X(6) at offset 0, CA-RETURN-CODE 9(2) at offset 6). Not covered: the 'EIBCALEN not zero, no container' path with RETURN from the else branch, and the 05ICOM mapping.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 70768,
+          "tokens_out": 24220
+        },
+        "files": [
+          "src/main/java/app/menu/Lgastat1Ports.java",
+          "src/test/java/app/menu/Lgastat1Test.java"
+        ]
+      }
+    },
+    "WP-LGDPOL01": {
+      "status": "merged",
+      "programs": [
+        "LGDPOL01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "072db2ccf1c995a82b0d17eda70cbd6b85804c26",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 38553,
+        "tokens_out": 10119
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-LGDPOL01 QA contract written. src/main/java/app/menu/Lgdpol01Ports.java defines Cics (abend, returnTask, link, askTime, formatTime), Abend, Time, and Env. src/test/java/app/menu/Lgdpol01Test.java has six cases: zero commarea logs to LGSTSQ and abends LGCA; a 27-byte commarea gets RC 98 and RETURN with the request id left un-uppercased; a 28-byte commarea with 01DMOT links LGDPDB01 with length 32500; a lower-case 01dend is upper-cased before the link; an unrecognised id gets RC 99 with no link; and a callee-set RC 12 ends the task with a single RETURN. check_tests exits 0. Caveat: LGSTSQ.java is not in the repo, so its interface was not read; the LGSTSQ link is modelled from the COBOL alone (LENGTH 45 = ERROR-MSG size).",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 76116,
+          "tokens_out": 15443
+        },
+        "files": [
+          "src/main/java/app/menu/Lgdpol01Ports.java",
+          "src/test/java/app/menu/Lgdpol01Test.java"
+        ]
+      }
+    },
+    "WP-LGDPVS01": {
+      "status": "merged",
+      "programs": [
+        "LGDPVS01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "642ac2ebf36dc93f1c24681fb0652bda959b3c6b",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 88450,
+        "tokens_out": 18814
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/menu/Lgdpvs01Ports.java (Kspoly.delete with DeleteResult, Cics with dfhcommarea/asktime/formatTime/link/returnTask, TimeText, Env) and src/test/java/app/menu/Lgdpvs01Test.java with seven Check.test cases derived from the COBOL: delete found, NOTFND 81 path with two LINKs and RETURN, ERROR-MSG field offsets and RESP/RESP2 formatting, short commarea (28 bytes) space-padded message, 91-byte commarea truncation to 90 bytes, full commarea message, and key construction from CA-REQUEST-ID(4:1). check_tests exit=0. Note: LGSTSQ source is absent from the repo, so the link target is verified only by name.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 77162,
+          "tokens_out": 19040
+        },
+        "files": [
+          "src/main/java/app/menu/Lgdpvs01Ports.java",
+          "src/test/java/app/menu/Lgdpvs01Test.java"
+        ]
+      }
+    },
+    "WP-LGTESTC1": {
+      "status": "failed",
+      "programs": [
+        "LGTESTC1"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "max_steps after 0 submission(s)",
+      "attempts": 0,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS"
+    },
+    "WP-LGTESTP1": {
+      "status": "merged",
+      "programs": [
+        "LGTESTP1"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "1e4327499a92181e7fa4008518fd60a0ce10bba8",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 274754,
+        "tokens_out": 67086
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/menu/Lgtestp1Ports.java (Cics port with one method per EXEC CICS command used, plus Env) and src/test/java/app/menu/Lgtestp1Test.java with 12 Check.test cases covering first entry, PF3, CLEAR, invalid option, options 1-4 (main path and error branches for LGIPOL01, LGAPOL01, LGDPOL01, LGUPOL01), rollbacks, and commarea offsets derived from LGCMAREA. check_tests exits 0 against the API stub. Caveat: the SSMAP map copybook was not readable, so map field names come from the COBOL data-names used in the program (ENP1*, ERP1FLDO), not from the copybook layout.",
+        "cases": 12,
+        "usage": {
+          "tokens_in": 245872,
+          "tokens_out": 88679
+        },
+        "files": [
+          "src/main/java/app/menu/Lgtestp1Ports.java",
+          "src/test/java/app/menu/Lgtestp1Test.java"
+        ]
+      }
+    },
+    "WP-LGTESTP2": {
+      "status": "merged",
+      "programs": [
+        "LGTESTP2"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "2c66ef7a209cec6d54512d8641a928001bc969a3",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 290100,
+        "tokens_out": 40280
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-LGTESTP2 contract and acceptance tests written. Ports file: src/main/java/app/menu/Lgtestp2Ports.java (Cics port with one method per CICS command used: sendMap, receiveMap, sendText, returnPlain, returnTransid, link, syncpointRollback; MapInput record; Env holder). Test file: src/test/java/app/menu/Lgtestp2Test.java with 12 cases covering option 1 inquiry, option 2 add (success and RC 70 rollback), option 3 delete (success and RC 99 rollback), option 4 update (success and no-data), invalid option with cursor, PF3, CLEAR, MAPFAIL, and re-entry with COMMAREA. check_tests exit=0. Open points for the engineer: the ports model BMS fields by base name, and expected COMMAREA offsets come from LGCMAREA. SSMAP.cpy was not readable, so map field lengths are inferred from usage, not verified.",
+        "cases": 12,
+        "usage": {
+          "tokens_in": 153228,
+          "tokens_out": 51864
+        },
+        "files": [
+          "src/main/java/app/menu/Lgtestp2Ports.java",
+          "src/test/java/app/menu/Lgtestp2Test.java"
+        ]
+      }
+    },
+    "WP-LGTESTP3": {
+      "status": "merged",
+      "programs": [
+        "LGTESTP3"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "e100dfea2a65d5fe1176d975cd95c2c1c9c90832",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 242135,
+        "tokens_out": 76237
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/menu/Lgtestp3Ports.java (Cics port with one method per EXEC CICS shape, Received record for RECEIVE MAP, Env holder) and src/test/java/app/menu/Lgtestp3Test.java (12 cases covering first entry, MAPFAIL, options 1-4 with success and failure branches, rollback paths, unknown option cursor redisplay, and CLEAR). Expected values are derived from LGTESTP3 and the LGCMAREA offsets. check_tests compiles against the stub. The SSMAP copybook was not readable, so SSMAPP3 field names are taken from the COBOL references only.",
+        "cases": 12,
+        "usage": {
+          "tokens_in": 159498,
+          "tokens_out": 54367
+        },
+        "files": [
+          "src/main/java/app/menu/Lgtestp3Ports.java",
+          "src/test/java/app/menu/Lgtestp3Test.java"
+        ]
+      }
+    },
+    "WP-LGTESTP4": {
+      "status": "merged",
+      "programs": [
+        "LGTESTP4"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "f52bbe750c6ae6b1b160c114462ceec2fd50d455",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 142517,
+        "tokens_out": 40210
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/menu/Lgtestp4Ports.java (Cics port with one method per CICS command, plus Env) and src/test/java/app/menu/Lgtestp4Test.java (in-memory FakeCics, main with Check.test cases covering first entry menu send, invalid option cursor, options 1/2/3 happy paths, LGAPOL01/LGDPOL01 error return codes with syncpoint rollback, and LGIPOL01 inquiry). Expected values were derived from the COBOL and the LGCMAREA layout (CA-POLICY-SPECIFIC at offset 18+10+10+10+26+10+10+6=100, CA-B-Postcode at 355). check_tests exits 0. The SSMAP map copybook was not located, so map field offsets are not verified; tests address map fields by data-name only.",
+        "cases": null,
+        "usage": {
+          "tokens_in": 344990,
+          "tokens_out": 46211
+        },
+        "files": [
+          "src/main/java/app/menu/Lgtestp4Ports.java",
+          "src/test/java/app/menu/Lgtestp4Test.java"
+        ]
+      }
+    },
+    "WP-LGUCUS01": {
+      "status": "merged",
+      "programs": [
+        "LGUCUS01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "2077011895fbbf1411e6725037dc670391ba2b42",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 102731,
+        "tokens_out": 12183
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-LGUCUS01 contract written. Ports: src/main/java/app/menu/Lgucus01Ports.java (Cics interface: eibcalen, eibtrnid, eibtrmid, eibtaskn, commarea, askTime, formatTime, link(program, commarea, length), abend, returnTransaction; Formatted record; Env). Tests: src/test/java/app/menu/Lgucus01Test.java with 5 cases: main path links LGUCDB01 with length 32500 and returns 0; LGUCDB01 return code left in commarea; wrong request id gives 99 with no link; no commarea sends the 45-byte ERROR-MSG to LGSTSQ (EM-DATE 11/30/20, EM-TIME 13:45:, ' LGUCUS01', ' NO COMMAREA RECEIVED') then ABEND LGCA NODUMP; header-only update leaves request-specific bytes untouched. check_tests exit=0. The LGSTSQ callee class is absent from main, so it is modelled only as a Cics.link target, as the Ports file describes.",
+        "cases": 5,
+        "usage": {
+          "tokens_in": 78437,
+          "tokens_out": 20051
+        },
+        "files": [
+          "src/main/java/app/menu/Lgucus01Ports.java",
+          "src/test/java/app/menu/Lgucus01Test.java"
+        ]
+      }
+    },
+    "WP-LGUCVS01": {
+      "status": "merged",
+      "programs": [
+        "LGUCVS01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "c1f0d83f955f81f9b7dae04153edce4a400b0141",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 37551,
+        "tokens_out": 15542
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/menu/Lgucvs01Ports.java (Cics port with readForUpdate, rewrite, link, abend, returnTransaction, askTime, formatTime; FileResult and Formatted records; Env) and src/test/java/app/menu/Lgucvs01Test.java with 7 cases: success path (READ UPDATE key 10 bytes, REWRITE 225 bytes from offset 8, no link, RC 0); READ NOTFND with EIBCALEN 0 (RC 81, one LGSTSQ link of 85-byte ERROR-MSG, LGV1 abend, RETURN, no REWRITE); NOTFND with EIBCALEN 50 (second link padded to 90 bytes after COMMAREA=); NOTFND with EIBCALEN 90, 91 and 200 (CA-DATA is the first 90 bytes); REWRITE failure with EIBCALEN 0 (RC 82, LGV2 abend, one link). Expected values were derived from the COBOL and copybook layouts. check_tests exit=0. Note: LGSTSQ is not present on main, so it is modelled as a Cics.link port call, and the program is expected to stop after the RETURN port call.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 55196,
+          "tokens_out": 31156
+        },
+        "files": [
+          "src/main/java/app/menu/Lgucvs01Ports.java",
+          "src/test/java/app/menu/Lgucvs01Test.java"
+        ]
+      }
+    },
+    "WP-LGUPOL01": {
+      "status": "merged",
+      "programs": [
+        "LGUPOL01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "abcc4f7949d4ea83cd6844ee09fcd318fa37e2b1",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 68784,
+        "tokens_out": 11093
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/menu/Lgupol01Ports.java (Abend, Time record, Cics port with abend/returnTask/link/askTime/formatTime, Env with eibCalen, EIB fields, commarea) and src/test/java/app/menu/Lgupol01Test.java with 8 Check.test cases: zero commarea LGSTSQ log then LGCA abend with 45-byte ERROR-MSG layout; one-byte-short and exact minimum commarea for 01UEND (151/152), 01UHOU (157/158), 01UMOT (164/165) checking RC 98 with RETURN only versus RC reset to 00 with LINK LGUPDB01 32500; and unknown request id 01UXXX giving RC 99 with LINK then RETURN. check_tests exit=0 against the stub. Note for the engineer: the fake's returnTask does not stop execution, so the implementation must stop after RETURN in the length-check branches.",
+        "cases": 8,
+        "usage": {
+          "tokens_in": 79903,
+          "tokens_out": 16396
+        },
+        "files": [
+          "src/main/java/app/menu/Lgupol01Ports.java",
+          "src/test/java/app/menu/Lgupol01Test.java"
+        ]
+      }
+    },
+    "WP-LGUPVS01": {
+      "status": "merged",
+      "programs": [
+        "LGUPVS01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "3ee1b84e67177c0444497502883da612ae3d5bd5",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 176106,
+        "tokens_out": 38666
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote Lgupvs01Ports.java (Cics port with readForUpdate, rewrite, askTime, formatTime, link, abend, returnTransaction; Env holder) and Lgupvs01Test.java with 8 black-box cases covering house, commercial, endowment and motor updates, unknown request type, read failure (LGV3), rewrite failure (LGV4), short commarea, and no commarea. Offsets were checked against LGCMAREA; check_tests exits 0.",
+        "cases": 8,
+        "usage": {
+          "tokens_in": 170366,
+          "tokens_out": 50560
+        },
+        "files": [
+          "src/main/java/app/menu/Lgupvs01Ports.java",
+          "src/test/java/app/menu/Lgupvs01Test.java"
+        ]
+      }
+    },
+    "WP-LGACDB01": {
+      "status": "merged",
+      "programs": [
+        "LGACDB01"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "2ca7a2b5d5907f1ed0028206c343c8e7bb7db5c6",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 115752,
+        "tokens_out": 25199
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Lgacdb01Ports.java (Db, Cics, Env, TaskAbend, record types for CustomerRow, IdentityResult, Eib, CounterResult, FormattedTime) and src/test/java/app/db2/Lgacdb01Test.java with six Check.test cases: numbered-counter insert with both LINKs, LGACDB02 security request layout, counter failure falling back to IDENTITY_VAL_LOCAL, numbered insert SQLCODE -803 returning 90 with two error messages, default-number insert failure, commarea shorter than 90 returning 98, and no commarea writing an error message then ABEND LGCA NODUMP. check_tests exits 0.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 135850,
+          "tokens_out": 43437
+        },
+        "files": [
+          "src/main/java/app/db2/Lgacdb01Ports.java",
+          "src/test/java/app/db2/Lgacdb01Test.java"
+        ]
+      }
+    },
+    "WP-LGACDB02": {
+      "status": "failed",
+      "programs": [
+        "LGACDB02"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "max_steps after 1 submission(s)",
+      "attempts": 1,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS"
+    },
+    "WP-LGACUS01": {
+      "status": "merged",
+      "programs": [
+        "LGACUS01"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "c8b56278e9f12a12de1852cd3dd5998426bb9c26",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 81566,
+        "tokens_out": 16891
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Lgacus01Ports.java (Cics port: eibcalen, eibtrnid, eibtrmid, eibtaskn, commarea storage, abend, returnTask, link with EIBRESP, asktime, formatMmddyyyy, formatTime; AbendException; Env) and src/test/java/app/db2/Lgacus01Test.java with 5 cases: no commarea logs LGSTSQ message and abends LGCA; EIBCALEN 89 returns 98 without LINK; header-only returns 98 without LINK; exact minimum 90 resets RC/NUM-POLICIES and LINKs LGACDB01 with length 32500; longer commarea passes customer fields through. Expected values derived from LGACUS01.cbl, LGCMAREA and LGPOLICY (WS-CUSTOMER-LEN 72, header 18, minimum 90, 45-byte error message). check_tests exit=0. Note: LGSTSQ source is not in the repo, so its callee behaviour is only stubbed through the link port.",
+        "cases": 5,
+        "usage": {
+          "tokens_in": 76744,
+          "tokens_out": 24517
+        },
+        "files": [
+          "src/main/java/app/db2/Lgacus01Ports.java",
+          "src/test/java/app/db2/Lgacus01Test.java"
+        ]
+      }
+    },
+    "WP-LGAPDB01": {
+      "status": "merged",
+      "programs": [
+        "LGAPDB01"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "16534788dbc21b28c706a75e8837aa3c87c85401",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 545533,
+        "tokens_out": 41302
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Lgapdb01Ports.java (Db, Cics, Lgstsq-facing link port, Env) and src/test/java/app/db2/Lgapdb01Test.java with 11 cases covering house, endowment (with and without padding), motor, and commercial paths; policy-insert SQLCODE -530 (RC 70) and -803 (RC 90); endowment insert failure with ABEND LGSQ; commarea too short (RC 98); unknown request id (RC 99); and missing commarea (ABEND LGCA). Expected values were checked against the COBOL: required lengths 158/152/165/1202 from lgpolicy.cpy, error message lengths 87 and 99, and the 90-byte commarea copy. check_tests exits 0.",
+        "cases": 11,
+        "usage": {
+          "tokens_in": 341263,
+          "tokens_out": 65569
+        },
+        "files": [
+          "src/main/java/app/db2/Lgapdb01Ports.java",
+          "src/test/java/app/db2/Lgapdb01Test.java"
+        ]
+      }
+    },
+    "WP-LGDPDB01": {
+      "status": "merged",
+      "programs": [
+        "LGDPDB01"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "e3d4967259dff5213f3dbab422a9722153b91b2c",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 45256,
+        "tokens_out": 22374
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Lgdpdb01Ports.java (Db.deletePolicy returning SQLCODE, Cics with eib/commarea/abend/askTime/formatTime/link/returnTask, TaskAbend, Env) and src/test/java/app/db2/Lgdpdb01Test.java with 9 black-box cases: main path with LGDPVS01 link (LENGTH 32500), each supported request id, unrecognised id returns 99 with no DB2 or queue activity, commarea under 28 bytes returns 98, exactly 28 bytes accepted, SQLCODE -904 writes two LGSTSQ messages and returns 90 without linking LGDPVS01, SQLCODE +100 treated as error, no commarea abends LGCA NODUMP after one queue message, and customer number truncation to S9(9). check_tests exit=0. Lgstsq.java is not present in the repository (only package-info), so the LGSTSQ callee was not read; the tests only use its program name and LENGTH.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 72721,
+          "tokens_out": 28829
+        },
+        "files": [
+          "src/main/java/app/db2/Lgdpdb01Ports.java",
+          "src/test/java/app/db2/Lgdpdb01Test.java"
+        ]
+      }
+    },
+    "WP-LGICDB01": {
+      "status": "merged",
+      "programs": [
+        "LGICDB01"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "6faefbdf8bbadea32f876205859d2f65f568d6ed",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 88208,
+        "tokens_out": 21676
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Lgicdb01Ports.java (Db, Cics, Eib, SelectResult, Formatted, TaskEnd, Env) and src/test/java/app/db2/Lgicdb01Test.java with eight cases: no commarea (ABEND LGCA plus error LINK), short commarea (RC 98, no SQL), customer found (full 32500-byte reply layout), 90-byte commarea accepted, SQLCODE 100 and -913 (RC 01), SQL error (RC 90, two LINKs to LGSTSQ), and customer number truncation to S9(9). check_tests exits 0 against the stub. Expected values come from reading LGICDB01, LGCMAREA and LGPOLICY; nothing was derived from a Java run.",
+        "cases": 8,
+        "usage": {
+          "tokens_in": 168475,
+          "tokens_out": 61983
+        },
+        "files": [
+          "src/main/java/app/db2/Lgicdb01Ports.java",
+          "src/test/java/app/db2/Lgicdb01Test.java"
+        ]
+      }
+    },
+    "WP-LGICUS01": {
+      "status": "merged",
+      "programs": [
+        "LGICUS01"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "800d07ad3713dce8cd0c2ed4a1f384704555639d",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 108826,
+        "tokens_out": 18671
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Lgicus01Ports.java (Cics port with eibcalen/eibtrnid/eibtrmid/eibtaskn, commarea storage, abend, returnTask, link, asktime, formatMmddyyyy, formatTime; AbendException; Env) and src/test/java/app/db2/Lgicus01Test.java with 7 acceptance cases derived from src/lgicus01.cbl: no commarea (LGSTSQ 45-byte error record, then ABEND LGCA), 1-byte and 89-byte commarea (CA-RETURN-CODE 98, RETURN, no LGICDB01 LINK), 90-byte minimum (RETURN-CODE 0, LINK LGICDB01 with length 32500 on the same storage, CA-RETURN-CODE 00 seen by callee, callee writes CA-FIRST-NAME at offset 18), 200-byte commarea (same LINK, customer number kept), non-zero EIBRESP from LGICDB01 ignored, and stale storage with no commarea still abending LGCA. check_tests exit=0.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 115709,
+          "tokens_out": 23167
+        },
+        "files": [
+          "src/main/java/app/db2/Lgicus01Ports.java",
+          "src/test/java/app/db2/Lgicus01Test.java"
+        ]
+      }
+    },
+    "WP-LGIPDB01": {
+      "status": "merged",
+      "programs": [
+        "LGIPDB01"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "64b298e5d6b2f15656105db5ab178675c4fb4d88",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 233052,
+        "tokens_out": 18072
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Lgipdb01Ports.java (Db with selectByPolicyNum/openZipCursor/fetchZipCursor/closeZipCursor; Cics with commarea/linkLgstsq/askTime/formatTime/abend/returnToCaller; CommercialRow; Env) and src/test/java/app/db2/Lgipdb01Test.java with 9 Check.test cases covering no commarea (ABEND LGCA), unknown request id (99), upper-casing of request id, singleton SELECT success (00) and SQL error (90), zip cursor no rows and one row then end (00), OPEN failure (89), CLOSE failure (88). check_tests compiles against the stub. Known gaps: the singleton not-found (SQLCODE 100 -> '01') case was dropped and is not covered; no stdout checks; the 'no commarea' case relies on abend throwing; expected values for the singleton path and the 89/88 paths were read from the COBOL but not cross-checked against the full SELECT mapping, so a human should review them against the source before the engineer's results are trusted.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 588756,
+          "tokens_out": 27648
+        },
+        "files": [
+          "src/main/java/app/db2/Lgipdb01Ports.java",
+          "src/test/java/app/db2/Lgipdb01Test.java"
+        ]
+      }
+    },
+    "WP-LGIPOL01": {
+      "status": "merged",
+      "programs": [
+        "LGIPOL01"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "2e09a9b3db11f8550999d8ad5c99856a95c6f993",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 50031,
+        "tokens_out": 8526
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Lgipol01Ports.java (Cics port with eib, commarea, abend, asktime, formattime, link, returnTask; Env with Cics only, since LGIPOL01 has no Db2 access) and src/test/java/app/db2/Lgipol01Test.java with 9 cases: main path LINK to LGIPDB01 with LENGTH 32500 and updated commarea returned; CA-RETURN-CODE reset to 00 before the LINK; no stdout or TDQ write on the main path; no-commarea ABEND LGCA NODUMP with the call order; 45-byte ERROR-MSG to LGSTSQ; EM-DATE and EM-TIME truncation; ASKTIME value passed to FORMATTIME; commarea bytes intact for LGIPDB01. check_tests exit=0.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 103638,
+          "tokens_out": 20666
+        },
+        "files": [
+          "src/main/java/app/db2/Lgipol01Ports.java",
+          "src/test/java/app/db2/Lgipol01Test.java"
+        ]
+      }
+    },
+    "WP-LGUCDB01": {
+      "status": "merged",
+      "programs": [
+        "LGUCDB01"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "dfd3c3a0fba64b22421d4639b566922d4688934f",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 172572,
+        "tokens_out": 55626
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Lgucdb01Ports.java (Db.updateCustomer, Cics with eib/abend/askTime/formatTime/link(program, commarea, length)/returnTask, TaskEnd, Env) and src/test/java/app/db2/Lgucdb01Test.java with 7 cases: no-commarea LGCA abend with one LGSTSQ message (71 bytes); successful update with host variables, RC 00, LGUCVS01 LINK length 225; SQLCODE 100 gives RC 01 with no error LINK; SQLCODE -913 and -904 give RC 90 with two LGSTSQ LINKs (71, 99 bytes) then LGUCVS01; short commarea copies only EIBCALEN bytes; customer number truncated to S9(9). Expected offsets were checked against LGCMAREA and the ERROR-MSG layout. check_tests exit=0.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 134314,
+          "tokens_out": 42326
+        },
+        "files": [
+          "src/main/java/app/db2/Lgucdb01Ports.java",
+          "src/test/java/app/db2/Lgucdb01Test.java"
+        ]
+      }
+    },
+    "WP-LGUPDB01": {
+      "status": "merged",
+      "programs": [
+        "LGUPDB01"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "144dd635b5ce8563a4a39b84abfb6b2b11981830",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 409119,
+        "tokens_out": 35929
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-LGUPDB01 contract and acceptance tests written. Ports: src/main/java/app/db2/Lgupdb01Ports.java (Db, Cics, Files-free; Env, PolicyRow, LastChangedResult, AbendException, ReturnException). Tests: src/test/java/app/db2/Lgupdb01Test.java with 10 cases derived from the COBOL: no commarea abend, endowment/house happy paths, motor not found (SQLCODE 100), timestamp mismatch, fetch -904, open -913, close -501, unknown request id, endowment update -530. Known COBOL quirk asserted as written: CLOSE-PCURSOR overwrites CA-RETURN-CODE to '00' on success, so '01'/'02'/'90' only survive when RETURN happens first. check_tests exit=0.",
+        "cases": 10,
+        "usage": {
+          "tokens_in": 242872,
+          "tokens_out": 55444
+        },
+        "files": [
+          "src/main/java/app/db2/Lgupdb01Ports.java",
+          "src/test/java/app/db2/Lgupdb01Test.java"
+        ]
+      }
+    },
+    "WP-LGICVS01": {
+      "status": "merged",
+      "programs": [
+        "LGICVS01"
+      ],
+      "module": "m03",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "a22288ddc73d08bde2b75746dbf4dc9361160fc2",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 45334,
+        "tokens_out": 27775
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/cust/Lgicvs01Ports.java (Cics port with one method per EXEC CICS statement, Env holding cics, eibtaskn, eibcalen, dfhcommarea) and src/test/java/app/cust/Lgicvs01Test.java with 6 black-box cases: RECEIVE path with queue missing and record found; queue with LOW and HIGH items; control-only HIGH write; control-only LOW and HIGH writes; LINK path writing DFHCOMMAREA with no RECEIVE or SEND; delayed-start path; and NOTFND keeping the random key. check_tests exits 0.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 21660,
+          "tokens_out": 27719
+        },
+        "files": [
+          "src/main/java/app/cust/Lgicvs01Ports.java",
+          "src/test/java/app/cust/Lgicvs01Test.java"
+        ]
+      }
+    },
+    "WP-LGSETUP": {
+      "status": "merged",
+      "programs": [
+        "LGSETUP"
+      ],
+      "module": "m03",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "0b238de29b7e8ef656264f7d905dc00375b91e79",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 105471,
+        "tokens_out": 15997
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-LGSETUP QA contract and tests written. LgsetupPorts.java defines a Cics port (receive, deleteQueue, writeQueue, deleteCounter, defineCounter, sendText, returnTask), a Received record, and an Env holding the Cics instance. LgsetupTest.java has six cases: the main path (queue deletes, three TS writes, 38 counter delete/define pairs, SEND TEXT, RETURN), input of 5 bytes or fewer leaving LastCustNum at 11, empty input, a 6-byte input giving 1, an 8-digit value filling LastCustNum, and ignored RESP on DELETEQ and DEFINE COUNTER. Expected values were derived from the COBOL, and check_tests exits 0.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 68295,
+          "tokens_out": 25255
+        },
+        "files": [
+          "src/main/java/app/cust/LgsetupPorts.java",
+          "src/test/java/app/cust/LgsetupTest.java"
+        ]
+      }
+    },
+    "WP-LGIPVS01": {
+      "status": "merged",
+      "programs": [
+        "LGIPVS01"
+      ],
+      "module": "m04",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "52935e7355fafc5bc5fa48b78841f89035653977",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 37558,
+        "tokens_out": 23149
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/lgipvs01/Lgipvs01Ports.java (Cics port with assign/receive/generic GTEQ read/sendText/returnTask, records as byte arrays, RESP codes as COBOL values, nested Env) and src/test/java/app/lgipvs01/Lgipvs01Test.java with 7 cases covering the terminal path (exact match, GTEQ next key, type mismatch, NOTFND) and the COMMAREA path (startcode D or invoking program set: found, next key, not found). Expected values were derived from the COBOL (80-byte WRITE-MSG, 90-byte COMMAREA, 'Policy Bad=' with 0000000013 keys, RESP 13 for NOTFND). check_tests exit=0.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 39181,
+          "tokens_out": 38987
+        },
+        "files": [
+          "src/main/java/app/lgipvs01/Lgipvs01Ports.java",
+          "src/test/java/app/lgipvs01/Lgipvs01Test.java"
+        ]
+      }
+    },
+    "WP-LGSTSQ": {
+      "status": "merged",
+      "programs": [
+        "LGSTSQ"
+      ],
+      "module": "m05",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "e3519ebb1ecbf5e89305d4dcc319429ea78e043e",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 64022,
+        "tokens_out": 14917
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-LGSTSQ contract written: src/main/java/app/lgstsq/LgstsqPorts.java (Cics port with ASSIGN SYSID, ASSIGN INVOKINGPROG, commarea/EIBCALEN, RECEIVE, WRITEQ TD, WRITEQ TS NOSUSPEND, SEND TEXT, RETURN; Env holder) and src/test/java/app/lgstsq/LgstsqTest.java with 9 cases covering: commarea without Q= (TD CSMT and TS GENAERRS, no SEND), terminal input without Q= (SEND TEXT of one space), terminal Q=AB12 routing to GENAAB12 with 7-char strip, commarea Q=ZZ99, lowercase q= not treated as a route, empty commarea (5-byte header), tranid-only terminal input, and commarea Q=AB12 short message. Expected lengths follow WS-RECV-LEN arithmetic (EIBCALEN or received bytes, minus 5 and minus 7 when Q=, plus 5). check_tests exit=0. Note: Lgstsq.run(env, args) returns RETURN-CODE and the program's SEND/RETURN/WRITEQ are asserted through the Cics fake; no error (RESP non-zero) branch is covered because the COBOL has no visible handling for it.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 38646,
+          "tokens_out": 28843
+        },
+        "files": [
+          "src/main/java/app/lgstsq/LgstsqPorts.java",
+          "src/test/java/app/lgstsq/LgstsqTest.java"
+        ]
+      }
+    },
+    "WP-LGWEBST5": {
+      "status": "merged",
+      "programs": [
+        "LGWEBST5"
+      ],
+      "module": "m06",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "ca88e42af184c3eef05193601d5cb098537c519d",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 670042,
+        "tokens_out": 91772
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/lgwebst5/Lgwebst5Ports.java (Cics port with ASKTIME, FORMATTIME, QUERY COUNTER, READQ/DELETEQ/WRITEQ TS, START, ASSIGN APPLID, RETURN; DFHRESP codes; Env) and src/test/java/app/lgwebst5/Lgwebst5Test.java with seven cases covering the interval path (including missing queue default and midnight wrap with unsigned absolute value), the rate path (counter 1234 over 100, negative difference 50 vs 80, and carried previous value on a second run) and the X00V/X01V/X02V aggregates. Expected values were derived from the COBOL paragraphs Tran-Rate-Interval, Tran-Rate-Counts and MAINLINE. check_tests exits 0 against the API stub.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 287982,
+          "tokens_out": 57257
+        },
+        "files": [
+          "src/main/java/app/lgwebst5/Lgwebst5Ports.java",
+          "src/test/java/app/lgwebst5/Lgwebst5Test.java"
+        ]
+      }
+    }
+  },
+  "programs": {
+    "LGACVS01": {
+      "package": "WP-LGACVS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGAPOL01": {
+      "package": "WP-LGAPOL01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGAPVS01": {
+      "package": "WP-LGAPVS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGASTAT1": {
+      "package": "WP-LGASTAT1",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "LGDPOL01": {
+      "package": "WP-LGDPOL01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGDPVS01": {
+      "package": "WP-LGDPVS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGTESTC1": {
+      "package": "WP-LGTESTC1",
+      "status": "failed",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGACUS01",
+        "LGICUS01",
+        "LGUCUS01"
+      ],
+      "composed": false
+    },
+    "LGTESTP1": {
+      "package": "WP-LGTESTP1",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGAPOL01",
+        "LGDPOL01",
+        "LGIPOL01",
+        "LGUPOL01"
+      ],
+      "composed": true
+    },
+    "LGTESTP2": {
+      "package": "WP-LGTESTP2",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGAPOL01",
+        "LGDPOL01",
+        "LGIPOL01",
+        "LGUPOL01"
+      ],
+      "composed": true
+    },
+    "LGTESTP3": {
+      "package": "WP-LGTESTP3",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGAPOL01",
+        "LGDPOL01",
+        "LGIPOL01",
+        "LGUPOL01"
+      ],
+      "composed": true
+    },
+    "LGTESTP4": {
+      "package": "WP-LGTESTP4",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGAPOL01",
+        "LGDPOL01",
+        "LGIPOL01"
+      ],
+      "composed": true
+    },
+    "LGUCUS01": {
+      "package": "WP-LGUCUS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGUCVS01": {
+      "package": "WP-LGUCVS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGUPOL01": {
+      "package": "WP-LGUPOL01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGUPVS01": {
+      "package": "WP-LGUPVS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGACDB01": {
+      "package": "WP-LGACDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGACDB02": {
+      "package": "WP-LGACDB02",
+      "status": "failed",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": false
+    },
+    "LGACUS01": {
+      "package": "WP-LGACUS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGAPDB01": {
+      "package": "WP-LGAPDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGDPDB01": {
+      "package": "WP-LGDPDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGICDB01": {
+      "package": "WP-LGICDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGICUS01": {
+      "package": "WP-LGICUS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGIPDB01": {
+      "package": "WP-LGIPDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGIPOL01": {
+      "package": "WP-LGIPOL01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGUCDB01": {
+      "package": "WP-LGUCDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGUPDB01": {
+      "package": "WP-LGUPDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": true
+    },
+    "LGICVS01": {
+      "package": "WP-LGICVS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "LGSETUP": {
+      "package": "WP-LGSETUP",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "LGIPVS01": {
+      "package": "WP-LGIPVS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "LGSTSQ": {
+      "package": "WP-LGSTSQ",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "LGWEBST5": {
+      "package": "WP-LGWEBST5",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    }
+  },
+  "modules": {
+    "m01": {
+      "packages": [
+        "WP-LGACVS01",
+        "WP-LGAPOL01",
+        "WP-LGAPVS01",
+        "WP-LGASTAT1",
+        "WP-LGDPOL01",
+        "WP-LGDPVS01",
+        "WP-LGTESTC1",
+        "WP-LGTESTP1",
+        "WP-LGTESTP2",
+        "WP-LGTESTP3",
+        "WP-LGTESTP4",
+        "WP-LGUCUS01",
+        "WP-LGUCVS01",
+        "WP-LGUPOL01",
+        "WP-LGUPVS01"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m02": {
+      "packages": [
+        "WP-LGACDB01",
+        "WP-LGACDB02",
+        "WP-LGACUS01",
+        "WP-LGAPDB01",
+        "WP-LGDPDB01",
+        "WP-LGICDB01",
+        "WP-LGICUS01",
+        "WP-LGIPDB01",
+        "WP-LGIPOL01",
+        "WP-LGUCDB01",
+        "WP-LGUPDB01"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m03": {
+      "packages": [
+        "WP-LGICVS01",
+        "WP-LGSETUP"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m04": {
+      "packages": [
+        "WP-LGIPVS01"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m05": {
+      "packages": [
+        "WP-LGSTSQ"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m06": {
+      "packages": [
+        "WP-LGWEBST5"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    }
+  },
+  "paragraphs": {}
+}

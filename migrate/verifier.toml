@@ -1,0 +1,4 @@
+# Verifier settings used by the migration gate (verifier/config.py). The T2b loop bound adapts to the widest PIC
+# (verifier fix), so only the per-program T2b time budget is raised here for estates with many eligible paragraphs.
+[t2]
+fast_budget_s = 300.0

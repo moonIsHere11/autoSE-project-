@@ -1,0 +1,1 @@
+{"file": "EDUPGM.cbl", "program": "EDUPGM", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}

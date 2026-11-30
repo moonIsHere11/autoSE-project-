@@ -1,0 +1,25 @@
+[init] /home/mohit/Acads/sem_5/autose/autoSE-project-/.claude/worktrees/bench-medium-haiku/bench/repos/aoc2021-galoisgirl -> /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/harness/r1/source
+[notes] 0 note(s) recorded in the KB overlay
+[kb] build --workspace (Phase 0) ...
+[kb] 8 programs, 0 copybooks, KB 7392f54f3f0d (2s)
+[plan] draft: 6 modules over 8 programs, 6 open question(s)
+
+Architecture plan:
+  prev                     domain    AOC-2021-01-1, AOC-2021-01-2
+  boards                   domain    AOC-2021-04-1, AOC-2021-04-2
+  aoc-2021-02-1            isolated  AOC-2021-02-1
+  aoc-2021-02-2            isolated  AOC-2021-02-2
+  aoc-2021-03-1            isolated  AOC-2021-03-1
+  aoc-2021-03-2            isolated  AOC-2021-03-2
+Migration order (callees first):
+  wave 1: WP-AOC-2021-01-1, WP-AOC-2021-01-2, WP-AOC-2021-04-1, WP-AOC-2021-04-2, WP-AOC-2021-02-1, WP-AOC-2021-02-2, WP-AOC-2021-03-1, WP-AOC-2021-03-2
+Lanes: 8 verified (against GnuCOBOL), 0 tests (QA-written tests; the verifier cannot run them)
+Open questions for the reviewer: 6 (see plan/architecture.md)
+[plan] written to /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/harness/r1/plan/ (architecture.md, order.md)
+[migrate] engineers: claude-haiku-5-5; gate tier: bounded; workers: 4
+[wave 0] scaffold committed on main (817e1ce3): AGENTS.md, conventions, 6 module packages
+[wave 1] 8 package(s) in parallel (workers=4): WP-AOC-2021-01-1, WP-AOC-2021-01-2, WP-AOC-2021-04-1, WP-AOC-2021-04-2, WP-AOC-2021-02-1, WP-AOC-2021-02-2, WP-AOC-2021-03-1, WP-AOC-2021-03-2
+[WP-AOC-2021-01-1] engineer started on AOC-2021-01-1 -> app.prev
+[WP-AOC-2021-01-2] engineer started on AOC-2021-01-2 -> app.prev
+[WP-AOC-2021-04-1] engineer started on AOC-2021-04-1 -> app.boards
+[WP-AOC-2021-04-2] engineer started on AOC-2021-04-2 -> app.boards

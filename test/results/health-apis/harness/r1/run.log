@@ -1,0 +1,242 @@
+[init] /mnt/d/IIITH/sem5/autose/course_project/bench/repos/health-apis -> /mnt/d/IIITH/sem5/autose/course_project/out/ablation/health-apis/harness/r1/source
+[notes] 0 note(s) recorded in the KB overlay
+[kb] build --workspace (Phase 0) ...
+[kb] 29 programs, 9 copybooks, KB f33e308c508c (19s); out of scope: HCAPDB01 (uses EXEC SQL, uses EXEC CICS), HCAPDB02 (uses EXEC SQL, uses EXEC CICS), HCATDB01 (uses EXEC SQL, uses EXEC CICS), HCAVDB01 (uses EXEC SQL, uses EXEC CICS), HCAZERRS (uses EXEC CICS), HCAZMENU (uses EXEC CICS), HCIMDB01 (uses EXEC SQL, uses EXEC CICS), HCIPDB01 (uses EXEC SQL, uses EXEC CICS), HCITDB01 (uses EXEC SQL, uses EXEC CICS), HCIVDB01 (uses EXEC SQL, uses EXEC CICS), HCM1BI01 (uses EXEC CICS), HCM1PL01 (uses EXEC CICS), HCMABA01 (uses EXEC CICS), HCMADB01 (uses EXEC SQL, uses EXEC CICS), HCMADB02 (uses EXEC SQL, uses EXEC CICS), HCMAPL01 (uses EXEC CICS), HCMRESTW (uses EXEC CICS), HCP1BA01 (uses EXEC CICS), HCP1BI01 (uses EXEC CICS), LGUCUS01 (uses EXEC CICS), HCP1PL01 (uses EXEC CICS), HCPRESTW (uses EXEC CICS), HCT1BA01 (uses EXEC CICS), HCT1BI01 (uses EXEC CICS), HCT1PL01 (uses EXEC CICS), HCTRESTW (uses EXEC CICS), HCV1BA01 (uses EXEC CICS), HCV1BI01 (uses EXEC CICS), HCV1PL01 (uses EXEC CICS)
+[plan] draft: 5 modules over 29 programs, 6 open question(s)
+
+Architecture plan:
+  db2                      domain    HCAPDB01, HCAPDB02, HCATDB01, HCAVDB01, HCIPDB01, HCITDB01, HCIVDB01, HCMABA01, HCMADB01, HCMADB02, HCP1BA01, HCPRESTW, HCT1BA01, HCT1BI01, HCTRESTW, HCV1BA01, HCV1BI01
+  endit                    domain    HCAZMENU, HCM1PL01, HCMAPL01, HCP1PL01, HCT1PL01, HCV1PL01
+  method                   domain    HCIMDB01, HCM1BI01, HCMRESTW
+  util                     utility   HCAZERRS, HCP1BI01
+  lgucus01                 isolated  LGUCUS01
+Migration order (callees first):
+  wave 1: WP-HCAPDB01, WP-HCAPDB02, WP-HCATDB01, WP-HCAVDB01, WP-HCIPDB01, WP-HCITDB01, WP-HCIVDB01, WP-HCMADB01, WP-HCMADB02, WP-HCAZMENU, WP-HCIMDB01, WP-HCAZERRS, WP-LGUCUS01
+  wave 2: WP-HCMABA01, WP-HCP1BA01, WP-HCT1BA01, WP-HCT1BI01, WP-HCV1BA01, WP-HCV1BI01, WP-HCM1BI01, WP-HCP1BI01
+  wave 3: WP-HCPRESTW, WP-HCTRESTW, WP-HCM1PL01, WP-HCMAPL01, WP-HCP1PL01, WP-HCT1PL01, WP-HCV1PL01, WP-HCMRESTW
+Lanes: 0 verified (against GnuCOBOL), 29 tests (QA-written tests; the verifier cannot run them)
+  tests lane: WP-HCAPDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-HCAPDB02 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-HCATDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-HCAVDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-HCIPDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-HCITDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-HCIVDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-HCMADB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-HCMADB02 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-HCAZMENU (uses EXEC CICS)
+  tests lane: WP-HCIMDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-HCAZERRS (uses EXEC CICS)
+  tests lane: WP-LGUCUS01 (uses EXEC CICS)
+  tests lane: WP-HCMABA01 (uses EXEC CICS)
+  tests lane: WP-HCP1BA01 (uses EXEC CICS)
+  tests lane: WP-HCT1BA01 (uses EXEC CICS)
+  tests lane: WP-HCT1BI01 (uses EXEC CICS)
+  tests lane: WP-HCV1BA01 (uses EXEC CICS)
+  tests lane: WP-HCV1BI01 (uses EXEC CICS)
+  tests lane: WP-HCM1BI01 (uses EXEC CICS)
+  tests lane: WP-HCP1BI01 (uses EXEC CICS)
+  tests lane: WP-HCPRESTW (uses EXEC CICS)
+  tests lane: WP-HCTRESTW (uses EXEC CICS)
+  tests lane: WP-HCM1PL01 (uses EXEC CICS)
+  tests lane: WP-HCMAPL01 (uses EXEC CICS)
+  tests lane: WP-HCP1PL01 (uses EXEC CICS)
+  tests lane: WP-HCT1PL01 (uses EXEC CICS)
+  tests lane: WP-HCV1PL01 (uses EXEC CICS)
+  tests lane: WP-HCMRESTW (uses EXEC CICS)
+Open questions for the reviewer: 6 (see plan/architecture.md)
+[plan] written to /mnt/d/IIITH/sem5/autose/course_project/out/ablation/health-apis/harness/r1/plan/ (architecture.md, order.md)
+[migrate] engineers: claude-haiku-5-5; gate tier: bounded; workers: 4
+[wave 0] scaffold committed on main (0cd2c237): AGENTS.md, conventions, 5 module packages
+[wave 1] 13 package(s) in parallel (workers=4): WP-HCAPDB01, WP-HCAPDB02, WP-HCATDB01, WP-HCAVDB01, WP-HCIPDB01, WP-HCITDB01, WP-HCIVDB01, WP-HCMADB01, WP-HCMADB02, WP-HCAZMENU, WP-HCIMDB01, WP-HCAZERRS, WP-LGUCUS01
+[WP-HCAPDB01] engineer started on HCAPDB01 -> app.db2
+[WP-HCAPDB02] engineer started on HCAPDB02 -> app.db2
+[WP-HCATDB01] engineer started on HCATDB01 -> app.db2
+[WP-HCAVDB01] engineer started on HCAVDB01 -> app.db2
+[WP-HCAPDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-HCAPDB02] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-HCATDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-HCAVDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-HCAPDB02] QA committed 2 file(s): Wrote Hcapdb02Ports.java (Db.insertUser returning SQLCODE; Cics for EIB fields, ABEND, RETURN, ASKTIME/FORMATTIME, LINK;
+[WP-HCAPDB01] QA committed 2 file(s): Wrote src/main/java/app/db2/Hcapdb01Ports.java (Db with insertPatient/identityValLocal, Cics with commarea/eib fields/ab
+[WP-HCAVDB01] QA committed 2 file(s): Wrote src/main/java/app/db2/Hcavdb01Ports.java (Db with insertBloodPressure/insertHeartRate returning SQLCODE; Cics with
+[WP-HCATDB01] QA committed 2 file(s): WP-HCATDB01 contract and tests written. Ports file src/main/java/app/db2/Hcatdb01Ports.java defines Db.insertThreshold (
+[WP-HCAPDB01] submit #1 -> GREEN (S-0001)
+[WP-HCAPDB02] submit #1 -> GREEN (S-0001)
+[WP-HCAPDB01] merged into main (0182647f) after 1 submission(s)
+[WP-HCAPDB02] merged into main (a0ce93ae) after 1 submission(s)
+[WP-HCIPDB01] engineer started on HCIPDB01 -> app.db2
+[WP-HCITDB01] engineer started on HCITDB01 -> app.db2
+[WP-HCIPDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-HCITDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-HCITDB01] QA committed 2 file(s): Wrote src/main/java/app/db2/Hcitdb01Ports.java (Db.selectThreshold for the EXEC SQL SELECT, Cics with eib/commarea/askTi
+[WP-HCATDB01] submit #1 -> GREEN (S-0001)
+[WP-HCATDB01] merged into main (8c8a937a) after 1 submission(s)
+[WP-HCIPDB01] QA committed 2 file(s): Wrote Hcipdb01Ports.java (Db, Cics, PatientRow, FormattedTime, AbendException, Env) and Hcipdb01Test.java with 9 cases d
+[WP-HCIVDB01] engineer started on HCIVDB01 -> app.db2
+[WP-HCIVDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-HCITDB01] submit #1 -> GREEN (S-0001)
+[WP-HCITDB01] merged into main (5f993936) after 1 submission(s)
+[WP-HCMADB01] engineer started on HCMADB01 -> app.db2
+[WP-HCMADB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-HCIPDB01] submit #1 -> GREEN (S-0001)
+[WP-HCIPDB01] merged into main (786582bb) after 1 submission(s)
+[WP-HCMADB02] engineer started on HCMADB02 -> app.db2
+[WP-HCMADB02] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-HCIVDB01] QA committed 2 file(s): Wrote src/main/java/app/db2/Hcivdb01Ports.java (Db with selectBloodPressure/selectHeartRate returning SelectResult(sqlco
+[WP-HCMADB01] QA committed 2 file(s): WP-HCMADB01 contract written: src/main/java/app/db2/Hcmadb01Ports.java (Db, Cics, Abend, FormattedTime, Env) and src/tes
+[WP-HCMADB01] submit #1 -> GREEN (S-0001)
+[WP-HCMADB01] merged into main (e55c3790) after 1 submission(s)
+[WP-HCMADB02] QA committed 2 file(s): Wrote src/main/java/app/db2/Hcmadb02Ports.java (Cics and Db ports, CicsAbend, Env) and src/test/java/app/db2/Hcmadb02Tes
+[WP-HCAZMENU] engineer started on HCAZMENU -> app.endit
+[WP-HCAZMENU] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCIVDB01] submit #1 -> GREEN (S-0001)
+[WP-HCIVDB01] merged into main (e6ffc873) after 1 submission(s)
+[WP-HCIMDB01] engineer started on HCIMDB01 -> app.method
+[WP-HCIMDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-HCAVDB01] submit #1 -> GREEN (S-0001)
+[WP-HCAVDB01] merged into main (09776caa) after 1 submission(s)
+[WP-HCAZERRS] engineer started on HCAZERRS -> app.util
+[WP-HCAZERRS] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCMADB02] submit #1 -> GREEN (S-0001)
+[WP-HCAZMENU] QA committed 2 file(s): Wrote the HcazmenuPorts contract (Cics port with one method per EXEC CICS command used, plus Env) and HcazmenuTest with 
+[WP-HCMADB02] merged into main (8ebdf248) after 1 submission(s)
+[WP-LGUCUS01] engineer started on LGUCUS01 -> app.lgucus01
+[WP-LGUCUS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCAZERRS] QA committed 2 file(s): Wrote HcazerrsPorts.java (Cics port with one method per EXEC CICS command, plus DFHCOMMAREA/EIBCALEN accessors, and an E
+[WP-HCIMDB01] QA committed 2 file(s): WP-HCIMDB01 QA contract written. Ports file src/main/java/app/method/Hcimdb01Ports.java defines the Db cursor port (open
+[WP-HCAZMENU] submit #1 -> GREEN (S-0001)
+[WP-HCAZERRS] submit #1 -> GREEN (S-0001)
+[WP-HCAZMENU] merged into main (c0c0ec91) after 1 submission(s)
+[WP-HCAZERRS] merged into main (14997a73) after 1 submission(s)
+[WP-LGUCUS01] QA committed 2 file(s): WP-LGUCUS01 QA contract written: Lgucus01Ports.java (Cics port with EIB, ASKTIME, FORMATTIME, LINK, ABEND, RETURN; TaskA
+[WP-HCIMDB01] submit #1 -> RED (S-0001): app.method.Hcimdb01Test (exit 1):
+FAIL no rows (SQLCODE 100 on first fetch): RC 01, count 0, cursor closed, no error link: count: expected <0> but was <2>
+FAIL 
+[WP-LGUCUS01] submit #1 -> GREEN (S-0001)
+[WP-LGUCUS01] merged into main (6c73aae7) after 1 submission(s)
+[WP-HCIMDB01] FAILED: max_steps after 1 submission(s); branch wp/WP-HCIMDB01 kept for a human
+[wave 1] curator: 0 finding(s) accepted into the KB overlay (version f33e308c508c+0), 1 rejected, 0 for a human
+[wave 2] WP-HCM1BI01 blocked: WP-HCIMDB01 not merged
+[wave 2] 7 package(s) in parallel (workers=4): WP-HCMABA01, WP-HCP1BA01, WP-HCT1BA01, WP-HCT1BI01, WP-HCV1BA01, WP-HCV1BI01, WP-HCP1BI01
+[WP-HCMABA01] engineer started on HCMABA01 -> app.db2
+[WP-HCP1BA01] engineer started on HCP1BA01 -> app.db2
+[WP-HCT1BA01] engineer started on HCT1BA01 -> app.db2
+[WP-HCT1BI01] engineer started on HCT1BI01 -> app.db2
+[WP-HCMABA01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCP1BA01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCT1BA01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCT1BI01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCMABA01] QA committed 2 file(s): Wrote src/main/java/app/db2/Hcmaba01Ports.java (Cics port with abend/returnTask/askTime/formatTime/link, FormattedTime, 
+[WP-HCP1BA01] QA committed 2 file(s): WP-HCP1BA01 contract and tests written. Ports file src/main/java/app/db2/Hcp1ba01Ports.java defines the Cics port (EIBCA
+[WP-HCT1BI01] QA committed 2 file(s): WP-HCT1BI01 QA done. Wrote src/main/java/app/db2/Hct1bi01Ports.java (Cics port with eib, commarea, askTime, formatTime, 
+[WP-HCT1BA01] QA committed 2 file(s): Wrote src/main/java/app/db2/Hct1ba01Ports.java (Cics port with eibcalen, commarea, eibtrnid, eibtrmid, eibtaskn, abend, 
+[WP-HCMABA01] submit #1 -> GREEN (S-0001)
+[WP-HCT1BI01] submit #1 -> GREEN (S-0001)
+[WP-HCMABA01] merged into main (7c34d816) after 1 submission(s)
+[WP-HCT1BI01] merged into main (95b4c801) after 1 submission(s)
+[WP-HCV1BA01] engineer started on HCV1BA01 -> app.db2
+[WP-HCV1BI01] engineer started on HCV1BI01 -> app.db2
+[WP-HCV1BA01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCV1BI01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCT1BA01] submit #1 -> GREEN (S-0001)
+[WP-HCT1BA01] merged into main (b5239c6f) after 1 submission(s)
+[WP-HCP1BI01] engineer started on HCP1BI01 -> app.util
+[WP-HCP1BI01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCV1BI01] QA committed 2 file(s): Wrote src/main/java/app/db2/Hcv1bi01Ports.java (Cics port with EIBCALEN, commarea, EIB fields, ABSTIME/FORMATTIME, LINK,
+[WP-HCV1BA01] QA committed 2 file(s): Wrote src/main/java/app/db2/Hcv1ba01Ports.java (AbendSignal, Formatted record, Cics port with EIB accessors, ASKTIME, FO
+[WP-HCP1BA01] submit #1 -> GREEN (S-0001)
+[WP-HCP1BA01] merged into main (550e99a6) after 1 submission(s)
+[WP-HCP1BI01] QA committed 2 file(s): WP-HCP1BI01 contract and acceptance tests written. Ports: src/main/java/app/util/Hcp1bi01Ports.java (Cics port with dfhc
+[WP-HCV1BA01] submit #1 -> GREEN (S-0001)
+[WP-HCV1BA01] merged into main (8869cbef) after 1 submission(s)
+[WP-HCP1BI01] submit #1 -> GREEN (S-0001)
+[WP-HCP1BI01] merged into main (f684eaa0) after 1 submission(s)
+[WP-HCV1BI01] submit #1 -> GREEN (S-0001)
+[WP-HCV1BI01] merged into main (aba490b2) after 1 submission(s)
+[wave 3] WP-HCM1PL01 blocked: WP-HCM1BI01 not merged
+[wave 3] WP-HCMRESTW blocked: WP-HCM1BI01 not merged
+[wave 3] 6 package(s) in parallel (workers=4): WP-HCPRESTW, WP-HCTRESTW, WP-HCMAPL01, WP-HCP1PL01, WP-HCT1PL01, WP-HCV1PL01
+[WP-HCPRESTW] engineer started on HCPRESTW -> app.db2
+[WP-HCTRESTW] engineer started on HCTRESTW -> app.db2
+[WP-HCMAPL01] engineer started on HCMAPL01 -> app.endit
+[WP-HCP1PL01] engineer started on HCP1PL01 -> app.endit
+[WP-HCPRESTW] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCTRESTW] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCMAPL01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCP1PL01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCTRESTW] QA committed 2 file(s): WP-HCTRESTW QA contract written: src/main/java/app/db2/HctrestwPorts.java (Cics port with assignChannel, getContainer, p
+[WP-HCMAPL01] QA committed 2 file(s): Wrote app/endit/Hcmapl01Ports.java (Cics port with one method per CICS command, Received record, Env with public fields,
+[WP-HCPRESTW] QA committed 2 file(s): WP-HCPRESTW QA contract delivered. Ports: src/main/java/app/db2/HcprestwPorts.java (Cics port with assignChannel, getCon
+[WP-HCP1PL01] QA committed 2 file(s): WP-HCP1PL01 QA contract is in place. src/main/java/app/endit/Hcp1pl01Ports.java defines the Cics port (one method per EX
+[WP-HCPRESTW] submit #1 -> GREEN (S-0001)
+[WP-HCP1PL01] submit #1 -> GREEN (S-0001)
+[WP-HCPRESTW] merged into main (4289692e) after 1 submission(s)
+[WP-HCP1PL01] merged into main (d3dbc329) after 1 submission(s)
+[WP-HCT1PL01] engineer started on HCT1PL01 -> app.endit
+[WP-HCV1PL01] engineer started on HCV1PL01 -> app.endit
+[WP-HCT1PL01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCV1PL01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-HCTRESTW] submit #1 -> GREEN (S-0001)
+[WP-HCTRESTW] merged into main (9ec0ebaa) after 1 submission(s)
+[WP-HCMAPL01] submit #1 -> GREEN (S-0001)
+[WP-HCMAPL01] merged into main (41f219da) after 1 submission(s)
+[WP-HCT1PL01] QA committed 2 file(s): Wrote src/main/java/app/endit/Hct1pl01Ports.java (Cics port with one method per EXEC CICS statement of HCT1PL01, plus En
+[WP-HCV1PL01] QA committed 2 file(s): Wrote the contract for WP-HCV1PL01: src/main/java/app/endit/Hcv1pl01Ports.java (Cics port with HANDLE AID/CONDITION, SEN
+[WP-HCT1PL01] submit #1 -> GREEN (S-0001)
+[WP-HCT1PL01] merged into main (d6299799) after 1 submission(s)
+[WP-HCV1PL01] submit #1 -> GREEN (S-0001)
+[WP-HCV1PL01] merged into main (558372e0) after 1 submission(s)
+
+{
+ "packages": {
+  "blocked": [
+   "WP-HCM1BI01",
+   "WP-HCM1PL01",
+   "WP-HCMRESTW"
+  ],
+  "failed": [
+   "WP-HCIMDB01"
+  ],
+  "merged": [
+   "WP-HCAPDB01",
+   "WP-HCAPDB02",
+   "WP-HCATDB01",
+   "WP-HCAVDB01",
+   "WP-HCAZERRS",
+   "WP-HCAZMENU",
+   "WP-HCIPDB01",
+   "WP-HCITDB01",
+   "WP-HCIVDB01",
+   "WP-HCMABA01",
+   "WP-HCMADB01",
+   "WP-HCMADB02",
+   "WP-HCMAPL01",
+   "WP-HCP1BA01",
+   "WP-HCP1BI01",
+   "WP-HCP1PL01",
+   "WP-HCPRESTW",
+   "WP-HCT1BA01",
+   "WP-HCT1BI01",
+   "WP-HCT1PL01",
+   "WP-HCTRESTW",
+   "WP-HCV1BA01",
+   "WP-HCV1BI01",
+   "WP-HCV1PL01",
+   "WP-LGUCUS01"
+  ]
+ },
+ "modules": {
+  "m01": "no verified-lane package merged",
+  "m02": "no verified-lane package merged",
+  "m03": "nothing merged",
+  "m04": "no verified-lane package merged",
+  "m05": "no verified-lane package merged"
+ }
+}
+
+Report: /mnt/d/IIITH/sem5/autose/course_project/out/ablation/health-apis/harness/r1/REPORT.md
+Migrated repo (main = verified code only): /mnt/d/IIITH/sem5/autose/course_project/out/ablation/health-apis/harness/r1/migrated
+[score] health-apis/harness/r1: verifying 0 program(s) (0 without a Java class) ...
+[score] 0/0 programs pass; paragraphs {'proven': 0, 'bounded': 0, 'tested': 0, 'unchecked': 0}
+25/29 programs have a Java class

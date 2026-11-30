@@ -1,0 +1,290 @@
+[init] /home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/bench/repos/carddemo -> /home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/harness/r1/source
+[notes] 0 note(s) recorded in the KB overlay
+[kb] build --workspace (Phase 0) ...
+[kb] 31 programs, 45 copybooks, KB d64cce869b87 (2s); out of scope: CBACT01C (uses indexed files), CBACT02C (uses indexed files), CBACT03C (uses indexed files), CBACT04C (uses indexed files), CBCUS01C (uses indexed files), CBEXPORT (uses indexed files), CBIMPORT (uses indexed files), CBSTM03B (uses indexed files), CBTRN01C (uses indexed files), CBTRN02C (uses indexed files), CBTRN03C (uses indexed files), COACTUPC (uses EXEC CICS), COACTVWC (uses EXEC CICS), COADM01C (uses EXEC CICS), COBIL00C (uses EXEC CICS), COCRDLIC (uses EXEC CICS), COCRDSLC (uses EXEC CICS), COCRDUPC (uses EXEC CICS), COMEN01C (uses EXEC CICS), CORPT00C (uses EXEC CICS), COSGN00C (uses EXEC CICS), COTRN00C (uses EXEC CICS), COTRN01C (uses EXEC CICS), COTRN02C (uses EXEC CICS), COUSR00C (uses EXEC CICS), COUSR01C (uses EXEC CICS), COUSR02C (uses EXEC CICS), COUSR03C (uses EXEC CICS)
+[plan] draft: 5 modules over 31 programs, 15 open question(s)
+
+Architecture plan:
+  exp                      domain    CBACT01C, CBACT02C, CBACT03C, CBACT04C, CBCUS01C, CBEXPORT, CBIMPORT, CBSTM03A, CBSTM03B, CBTRN01C, CBTRN02C, CBTRN03C
+  screen                   domain    COADM01C, COBIL00C, COMEN01C, CORPT00C, COSGN00C, COTRN00C, COTRN01C, COTRN02C, COUSR00C, COUSR01C, COUSR02C, COUSR03C
+  card                     domain    COACTUPC, COACTVWC, COCRDLIC, COCRDSLC, COCRDUPC
+  cobswait                 isolated  COBSWAIT
+  csutldtc                 isolated  CSUTLDTC
+Migration order (callees first):
+  wave 1: WP-CBACT01C, WP-CBACT02C, WP-CBACT03C, WP-CBACT04C, WP-CBCUS01C, WP-CBEXPORT, WP-CBIMPORT, WP-CBSTM03B, WP-CBTRN01C, WP-CBTRN02C, WP-CBTRN03C, WP-COADM01C, WP-COBIL00C, WP-COMEN01C, WP-CORPT00C, WP-COSGN00C, WP-COTRN00C, WP-COTRN01C, WP-COTRN02C, WP-COUSR00C, WP-COUSR01C, WP-COUSR02C, WP-COUSR03C, WP-COACTUPC, WP-COACTVWC, WP-COCRDLIC, WP-COCRDSLC, WP-COCRDUPC, WP-COBSWAIT, WP-CSUTLDTC
+  wave 2: WP-CBSTM03A
+Lanes: 0 verified (against GnuCOBOL), 31 tests (QA-written tests; the verifier cannot run them)
+  tests lane: WP-CBACT01C (uses indexed files)
+  tests lane: WP-CBACT02C (uses indexed files)
+  tests lane: WP-CBACT03C (uses indexed files)
+  tests lane: WP-CBACT04C (uses indexed files)
+  tests lane: WP-CBCUS01C (uses indexed files)
+  tests lane: WP-CBEXPORT (uses indexed files)
+  tests lane: WP-CBIMPORT (uses indexed files)
+  tests lane: WP-CBSTM03B (uses indexed files)
+  tests lane: WP-CBTRN01C (uses indexed files)
+  tests lane: WP-CBTRN02C (uses indexed files)
+  tests lane: WP-CBTRN03C (uses indexed files)
+  tests lane: WP-COADM01C (uses EXEC CICS)
+  tests lane: WP-COBIL00C (uses EXEC CICS)
+  tests lane: WP-COMEN01C (uses EXEC CICS)
+  tests lane: WP-CORPT00C (uses EXEC CICS)
+  tests lane: WP-COSGN00C (uses EXEC CICS)
+  tests lane: WP-COTRN00C (uses EXEC CICS)
+  tests lane: WP-COTRN01C (uses EXEC CICS)
+  tests lane: WP-COTRN02C (uses EXEC CICS)
+  tests lane: WP-COUSR00C (uses EXEC CICS)
+  tests lane: WP-COUSR01C (uses EXEC CICS)
+  tests lane: WP-COUSR02C (uses EXEC CICS)
+  tests lane: WP-COUSR03C (uses EXEC CICS)
+  tests lane: WP-COACTUPC (uses EXEC CICS)
+  tests lane: WP-COACTVWC (uses EXEC CICS)
+  tests lane: WP-COCRDLIC (uses EXEC CICS)
+  tests lane: WP-COCRDSLC (uses EXEC CICS)
+  tests lane: WP-COCRDUPC (uses EXEC CICS)
+  tests lane: WP-COBSWAIT (calls MVSWAIT, which is not in the estate)
+  tests lane: WP-CSUTLDTC (calls CEEDAYS, which is not in the estate)
+  tests lane: WP-CBSTM03A (calls CEE3ABD, which is not in the estate)
+Open questions for the reviewer: 15 (see plan/architecture.md)
+[plan] written to /home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/harness/r1/plan/ (architecture.md, order.md)
+[migrate] engineers: claude-haiku-5-5; gate tier: bounded; workers: 4
+[wave 0] scaffold committed on main (cece49b8): AGENTS.md, conventions, 5 module packages
+[wave 1] 30 package(s) in parallel (workers=4): WP-CBACT01C, WP-CBACT02C, WP-CBACT03C, WP-CBACT04C, WP-CBCUS01C, WP-CBEXPORT, WP-CBIMPORT, WP-CBSTM03B, WP-CBTRN01C, WP-CBTRN02C, WP-CBTRN03C, WP-COADM01C, WP-COBIL00C, WP-COMEN01C, WP-CORPT00C, WP-COSGN00C, WP-COTRN00C, WP-COTRN01C, WP-COTRN02C, WP-COUSR00C, WP-COUSR01C, WP-COUSR02C, WP-COUSR03C, WP-COACTUPC, WP-COACTVWC, WP-COCRDLIC, WP-COCRDSLC, WP-COCRDUPC, WP-COBSWAIT, WP-CSUTLDTC
+[WP-CBACT01C] engineer started on CBACT01C -> app.exp
+[WP-CBACT02C] engineer started on CBACT02C -> app.exp
+[WP-CBACT03C] engineer started on CBACT03C -> app.exp
+[WP-CBACT04C] engineer started on CBACT04C -> app.exp
+[WP-CBACT01C] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBACT02C] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBACT03C] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBACT04C] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBACT02C] QA committed 2 file(s): Wrote app.exp Cbact02cPorts (CardFile port with openInput/readNext/close returning FILE STATUS and the 150-byte record, 
+[WP-CBACT03C] QA committed 2 file(s): Wrote src/main/java/app/exp/Cbact03cPorts.java (XrefFile port with open/readNext/close, Abend port for CEE3ABD, ReadResu
+[WP-CBACT02C] submit #1 -> GREEN (S-0001)
+[WP-CBACT02C] merged into main (580607e5) after 1 submission(s)
+[WP-CBCUS01C] engineer started on CBCUS01C -> app.exp
+[WP-CBCUS01C] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBACT01C] QA committed 2 file(s): WP-CBACT01C QA contract written: src/main/java/app/exp/Cbact01cPorts.java (AcctFile, Files, CobDatFt, Abend ports, Abend
+[WP-CBACT03C] submit #1 -> GREEN (S-0001)
+[WP-CBACT03C] merged into main (32c0038d) after 1 submission(s)
+[WP-CBEXPORT] engineer started on CBEXPORT -> app.exp
+[WP-CBEXPORT] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBACT04C] QA committed 2 file(s): WP-CBACT04C contract written: src/main/java/app/exp/Cbact04cPorts.java (Indexed, Files, Abend ports, AbendSignal, Env) a
+[WP-CBCUS01C] QA committed 2 file(s): WP-CBCUS01C QA contract written. Ports file src/main/java/app/exp/Cbcus01cPorts.java defines the Custfile port (openInpu
+[WP-CBCUS01C] submit #1 -> GREEN (S-0001)
+[WP-CBCUS01C] merged into main (0c87cac7) after 1 submission(s)
+[WP-CBIMPORT] engineer started on CBIMPORT -> app.exp
+[WP-CBIMPORT] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBEXPORT] QA committed 2 file(s): Wrote src/main/java/app/exp/CbexportPorts.java (file ports for CUSTFILE, ACCTFILE, XREFFILE, TRANSACT, CARDFILE, EXPFILE
+[WP-CBIMPORT] QA committed 2 file(s): WP-CBIMPORT contract written: CbimportPorts.java (Indexed EXPFILE reader, Seq writers for CUSTOUT/ACCTOUT/XREFOUT/TRNXOU
+[WP-CBACT04C] submit #1 -> GREEN (S-0001)
+[WP-CBACT04C] merged into main (e0aac3e1) after 1 submission(s)
+[WP-CBSTM03B] engineer started on CBSTM03B -> app.exp
+[WP-CBSTM03B] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBIMPORT] submit #1 -> GREEN (S-0001)
+[WP-CBIMPORT] merged into main (a06eb180) after 1 submission(s)
+[WP-CBTRN01C] engineer started on CBTRN01C -> app.exp
+[WP-CBTRN01C] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBSTM03B] QA committed 2 file(s): Wrote app.exp Cbstm03bPorts (TrnxFile, XrefFile, CustFile, AcctFile ports with ReadResult and Env) and Cbstm03bTest with
+[WP-CBSTM03B] submit #1 -> GREEN (S-0001)
+[WP-CBSTM03B] merged into main (c4dca7c5) after 1 submission(s)
+[WP-CBTRN02C] engineer started on CBTRN02C -> app.exp
+[WP-CBTRN02C] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBEXPORT] submit #1 -> GREEN (S-0001)
+[WP-CBEXPORT] merged into main (4928adf3) after 1 submission(s)
+[WP-CBTRN03C] engineer started on CBTRN03C -> app.exp
+[WP-CBTRN03C] tests lane (uses indexed files): QA writing the contract and tests
+[WP-CBTRN01C] QA committed 2 file(s): WP-CBTRN01C QA contract written. Ports file src/main/java/app/exp/Cbtrn01cPorts.java defines Sequential (DALYTRAN) and I
+[WP-CBTRN02C] QA committed 2 file(s): Wrote src/main/java/app/exp/Cbtrn02cPorts.java (ports for the DALYTRAN, TRANFILE, XREFFILE, DALYREJS, ACCTFILE and TCATB
+[WP-CBACT01C] submit #1 -> GREEN (S-0001)
+[WP-CBACT01C] merged into main (19b8279d) after 1 submission(s)
+[WP-COADM01C] engineer started on COADM01C -> app.screen
+[WP-COADM01C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-CBTRN03C] QA committed 2 file(s): WP-CBTRN03C QA contract written: src/main/java/app/exp/Cbtrn03cPorts.java (SeqFile, IndexedFile, Abend ports plus Env, R
+[WP-CBTRN01C] submit #1 -> GREEN (S-0001)
+[WP-CBTRN01C] merged into main (32873004) after 1 submission(s)
+[WP-COBIL00C] engineer started on COBIL00C -> app.screen
+[WP-COBIL00C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-CBTRN02C] submit #1 -> RED (S-0001): app.exp.Cbtrn02cTest (exit 1):
+FAIL posted to TRANFILE: expected true
+FAIL posts a valid transaction to an existing balance: threw java.lang.NullPointerExceptio
+[WP-COADM01C] QA committed 2 file(s): Wrote the contract src/main/java/app/screen/Coadm01cPorts.java (Cics port: commarea, aid, sendMap, receiveMap, xctl with
+[WP-CBTRN02C] submit #2 -> RED (S-0002): app.exp.Cbtrn02cTest (exit 1):
+FAIL posted to TRANFILE: expected true
+FAIL posts a valid transaction to an existing balance: threw java.lang.NullPointerExceptio
+[WP-CBTRN02C] submit #3 -> RED (S-0003): app.exp.Cbtrn02cTest (exit 1):
+FAIL posted to TRANFILE: expected true
+FAIL posts a valid transaction to an existing balance: threw java.lang.NullPointerExceptio
+[WP-CBTRN02C] FAILED: attempts_exhausted after 3 submission(s); branch wp/WP-CBTRN02C kept for a human
+[WP-COMEN01C] engineer started on COMEN01C -> app.screen
+[WP-COMEN01C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COADM01C] submit #1 -> GREEN (S-0001)
+[WP-COADM01C] merged into main (1fdefeea) after 1 submission(s)
+[WP-CORPT00C] engineer started on CORPT00C -> app.screen
+[WP-CORPT00C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COBIL00C] QA committed 2 file(s): WP-COBIL00C tests written: src/main/java/app/screen/Cobil00cPorts.java (Terminal, AcctDat, CxAcAix, Transact, Cics ports
+[WP-CBTRN03C] submit #1 -> RED (S-0001): app.exp.Cbtrn03cTest (exit 1):
+FAIL empty DATEPARM: no report, RETURN-CODE 0, all files opened and closed: threw app.exp.Cbtrn03cPorts$AbendSignal: CEE3ABD 999 
+[WP-COMEN01C] QA committed 2 file(s): WP-COMEN01C contract and tests written. Ports file src/main/java/app/screen/Comen01cPorts.java defines Clock, CicsTask, 
+[WP-CORPT00C] QA committed 2 file(s): WP-CORPT00C QA contract written. Ports: src/main/java/app/screen/Corpt00cPorts.java (CICS, clock, and CSUTLDTC date-vali
+[WP-CBTRN03C] FAILED: max_steps after 1 submission(s); branch wp/WP-CBTRN03C kept for a human
+[WP-COSGN00C] engineer started on COSGN00C -> app.screen
+[WP-COSGN00C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COMEN01C] submit #1 -> GREEN (S-0001)
+[WP-COMEN01C] merged into main (5463f84e) after 1 submission(s)
+[WP-COTRN00C] engineer started on COTRN00C -> app.screen
+[WP-COTRN00C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COSGN00C] QA committed 2 file(s): Wrote src/main/java/app/screen/Cosgn00cPorts.java (Cics port with receiveMap, sendMap, sendText, returnTransid, returnPl
+[WP-COBIL00C] submit #1 -> RED (S-0001): app.screen.Cobil00cTest (exit 1):
+FAIL first entry sends blank bill-pay screen and re-enters the program: returned commarea length: expected <218> but was <160>
+[WP-COBIL00C] submit #2 -> RED (S-0002): app.screen.Cobil00cTest (exit 1):
+FAIL first entry sends blank bill-pay screen and re-enters the program: returned commarea length: expected <218> but was <160>
+[WP-COBIL00C] submit #3 -> RED (S-0003): app.screen.Cobil00cTest (exit 1):
+FAIL first entry sends blank bill-pay screen and re-enters the program: returned commarea length: expected <218> but was <160>
+[WP-COBIL00C] FAILED: attempts_exhausted after 3 submission(s); branch wp/WP-COBIL00C kept for a human
+[WP-COTRN01C] engineer started on COTRN01C -> app.screen
+[WP-COTRN01C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-CORPT00C] submit #1 -> RED (S-0001): app.screen.Corpt00cTest (exit 1):
+FAIL message: expected <Start Date - Not a valid Month...> but was <Custom report submitted for printing ...>
+FAIL no date che
+[WP-CORPT00C] submit #2 -> GREEN (S-0002)
+[WP-CORPT00C] merged into main (3e754398) after 2 submission(s)
+[WP-COTRN02C] engineer started on COTRN02C -> app.screen
+[WP-COTRN02C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COTRN00C] QA committed 2 file(s): 
+[WP-COTRN01C] QA committed 2 file(s): Wrote the contract src/main/java/app/screen/Cotrn01cPorts.java (Cics port with eibcalen, eibaid, dfhcommarea, receiveMap
+[WP-COTRN02C] QA committed 2 file(s): WP-COTRN02C contract and acceptance tests written. Ports: src/main/java/app/screen/Cotrn02cPorts.java (Cics, Eib, MapRes
+[WP-COTRN01C] submit #1 -> GREEN (S-0001)
+[WP-COTRN01C] merged into main (7017aa06) after 1 submission(s)
+[WP-COUSR00C] engineer started on COUSR00C -> app.screen
+[WP-COUSR00C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COTRN00C] FAILED: max_steps after 0 submission(s); branch wp/WP-COTRN00C kept for a human
+[WP-COUSR01C] engineer started on COUSR01C -> app.screen
+[WP-COUSR01C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COSGN00C] submit #1 -> GREEN (S-0001)
+[WP-COSGN00C] merged into main (34fd7094) after 1 submission(s)
+[WP-COUSR02C] engineer started on COUSR02C -> app.screen
+[WP-COUSR02C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COTRN02C] submit #1 -> GREEN (S-0001)
+[WP-COTRN02C] merged into main (927caca1) after 1 submission(s)
+[WP-COUSR03C] engineer started on COUSR03C -> app.screen
+[WP-COUSR03C] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COUSR00C] QA committed 2 file(s): Wrote src/main/java/app/screen/Cousr00cPorts.java (Store browse port for USRSEC with STARTBR/READNEXT/READPREV/ENDBR, Ci
+[WP-COUSR02C] QA committed 2 file(s): Wrote Cousr02cPorts.java (Cics and UsrSec ports, ScreenIn/ScreenOut records, Env) and Cousr02cTest.java with 12 black-bo
+[WP-COUSR01C] QA committed 2 file(s): Wrote src/main/java/app/screen/Cousr01cPorts.java (Cics, UsrSec, Clock ports, Env, AID/RESP constants) and src/test/java
+[WP-COUSR03C] QA committed 2 file(s): Wrote the COUSR03C contract (Cousr03cPorts: Cics, Users, Env, RESP constants, record types) and 12 black-box tests in Co
+[WP-COUSR01C] submit #1 -> GREEN (S-0001)
+[WP-COUSR01C] merged into main (d08889eb) after 1 submission(s)
+[WP-COACTUPC] engineer started on COACTUPC -> app.card
+[WP-COACTUPC] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COUSR02C] submit #1 -> GREEN (S-0001)
+[WP-COUSR02C] merged into main (d5def342) after 1 submission(s)
+[WP-COACTVWC] engineer started on COACTVWC -> app.card
+[WP-COACTVWC] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COUSR03C] submit #1 -> GREEN (S-0001)
+[WP-COUSR03C] merged into main (127e57ac) after 1 submission(s)
+[WP-COCRDLIC] engineer started on COCRDLIC -> app.card
+[WP-COCRDLIC] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COACTUPC] QA committed 2 file(s): Wrote src/main/java/app/card/CoactupcPorts.java (Cics port with RECEIVE/SEND/READ/READ UPDATE/REWRITE/SYNCPOINT/XCTL/RET
+[WP-COUSR00C] submit #1 -> RED (S-0001): app.screen.Cousr00cTest (exit 1):
+FAIL first entry sends the user list map with ERASE and CURSOR and returns to CU00: send count: expected <1> but was <2>
+[WP-COACTVWC] QA committed 2 file(s): Wrote src/main/java/app/card/CoactvwcPorts.java (Cics port with read/receive/sendMap/sendText/xctl/returnTrans/abend, Re
+[WP-COACTUPC] submit #1 -> GREEN (S-0001)
+[WP-COACTUPC] merged into main (aeb8a06a) after 1 submission(s)
+[WP-COCRDSLC] engineer started on COCRDSLC -> app.card
+[WP-COCRDSLC] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COUSR00C] submit #2 -> RED (S-0002): app.screen.Cousr00cTest (exit 1):
+FAIL first entry sends the user list map with ERASE and CURSOR and returns to CU00: send count: expected <1> but was <2>
+[WP-COCRDLIC] QA committed 2 file(s): Wrote src/main/java/app/card/CocrdlicPorts.java (Cics port with STARTBR, READNEXT, READPREV, ENDBR, XCTL, RETURN, SEND/R
+[WP-COUSR00C] FAILED: gave_up after 2 submission(s); branch wp/WP-COUSR00C kept for a human
+[WP-COCRDUPC] engineer started on COCRDUPC -> app.card
+[WP-COCRDUPC] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-COCRDLIC] submit #1 -> GREEN (S-0001)
+[WP-COCRDLIC] merged into main (9bf0c2a9) after 1 submission(s)
+[WP-COBSWAIT] engineer started on COBSWAIT -> app.cobswait
+[WP-COBSWAIT] tests lane (calls MVSWAIT, which is not in the estate): QA writing the contract and tests
+[WP-COBSWAIT] QA committed 2 file(s): Wrote CobswaitPorts.java (Sysin.acceptPic8 returning PIC X(8); Mvswait.call with 4-byte big-endian PIC 9(8) COMP; Env wi
+[WP-COBSWAIT] submit #1 -> RED (S-0001): app.cobswait.CobswaitTest (exit 1):
+FAIL byte0: expected <0> but was <0>
+FAIL byte1: expected <0> but was <0>
+FAIL byte2: expected <0> but was <0>
+FAIL 00000001
+[WP-COCRDUPC] QA committed 2 file(s): CocrdupcPorts.java (Cics port, Entry, FileRead, Env) and CocrdupcTest.java compile against the black-box stub (check_tes
+[WP-COBSWAIT] submit #2 -> RED (S-0002): app.cobswait.CobswaitTest (exit 1):
+FAIL byte0: expected <0> but was <0>
+FAIL byte1: expected <0> but was <0>
+FAIL byte2: expected <0> but was <0>
+FAIL 00000001
+[WP-COACTVWC] submit #1 -> GREEN (S-0001)
+[WP-COACTVWC] merged into main (9ba7a069) after 1 submission(s)
+[WP-CSUTLDTC] engineer started on CSUTLDTC -> app.csutldtc
+[WP-CSUTLDTC] tests lane (calls CEEDAYS, which is not in the estate): QA writing the contract and tests
+[WP-COCRDUPC] submit #1 -> GREEN (S-0001)
+[WP-COCRDUPC] merged into main (2628bfe2) after 1 submission(s)
+[WP-COCRDSLC] QA committed 3 file(s): CocrdslcTest.java compiles against the black-box API stub (check_tests exit=0). The test-dir CocrdslcPorts.java was empt
+[WP-COBSWAIT] FAILED: max_steps after 2 submission(s); branch wp/WP-COBSWAIT kept for a human
+[WP-CSUTLDTC] QA committed 2 file(s): WP-CSUTLDTC contract and tests written. CsutldtcPorts.java defines the Ceedays port (Result: lilian, 8-byte feedback tok
+[WP-CSUTLDTC] submit #1 -> GREEN (S-0001)
+[WP-CSUTLDTC] merged into main (154a0966) after 1 submission(s)
+[WP-COCRDSLC] submit #1 -> GREEN (S-0001)
+[WP-COCRDSLC] merged into main (00bfed85) after 1 submission(s)
+[wave 1] curator: 1 finding(s) accepted into the KB overlay (version d64cce869b87+1.b1b08d34), 2 rejected, 3 for a human
+[wave 2] 1 package(s) in parallel (workers=4): WP-CBSTM03A
+[WP-CBSTM03A] engineer started on CBSTM03A -> app.exp
+[WP-CBSTM03A] tests lane (calls CEE3ABD, which is not in the estate): QA writing the contract and tests
+[WP-CBSTM03A] QA committed 2 file(s): Wrote src/main/java/app/exp/Cbstm03aPorts.java (Files port for STMTFILE/HTMLFILE by ASSIGN name, Abend port for CEE3ABD,
+[WP-CBSTM03A] submit #1 -> GREEN (S-0001)
+[WP-CBSTM03A] merged into main (044e154a) after 1 submission(s)
+
+{
+ "packages": {
+  "failed": [
+   "WP-CBTRN02C",
+   "WP-CBTRN03C",
+   "WP-COBIL00C",
+   "WP-COBSWAIT",
+   "WP-COTRN00C",
+   "WP-COUSR00C"
+  ],
+  "merged": [
+   "WP-CBACT01C",
+   "WP-CBACT02C",
+   "WP-CBACT03C",
+   "WP-CBACT04C",
+   "WP-CBCUS01C",
+   "WP-CBEXPORT",
+   "WP-CBIMPORT",
+   "WP-CBSTM03A",
+   "WP-CBSTM03B",
+   "WP-CBTRN01C",
+   "WP-COACTUPC",
+   "WP-COACTVWC",
+   "WP-COADM01C",
+   "WP-COCRDLIC",
+   "WP-COCRDSLC",
+   "WP-COCRDUPC",
+   "WP-COMEN01C",
+   "WP-CORPT00C",
+   "WP-COSGN00C",
+   "WP-COTRN01C",
+   "WP-COTRN02C",
+   "WP-COUSR01C",
+   "WP-COUSR02C",
+   "WP-COUSR03C",
+   "WP-CSUTLDTC"
+  ]
+ },
+ "modules": {
+  "m01": "no verified-lane package merged",
+  "m02": "no verified-lane package merged",
+  "m03": "no verified-lane package merged",
+  "m04": "nothing merged",
+  "m05": "no verified-lane package merged"
+ }
+}
+
+Report: /home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/harness/r1/REPORT.md
+Migrated repo (main = verified code only): /home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/harness/r1/migrated
+[score] carddemo/harness/r1: verifying 2 program(s) (1 without a Java class) ...
+[score] 0/3 programs pass; paragraphs {'proven': 0, 'bounded': 0, 'tested': 0, 'unchecked': 29}
+25/31 programs have a Java class

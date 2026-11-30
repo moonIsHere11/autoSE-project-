@@ -322,6 +322,8 @@ def _index_java(root: Node, file: str, idx: SymbolIndex, is_test: bool) -> None:
                 if parent is not None and parent.type == "unary_expression" and ts.text(parent).startswith("-"):
                     val = "0" if val == "0" else ("-" + val if not val.startswith("-") else val)
                 idx.literals.append(Literal_("float" if "floating" in t else "int", raw, val, file, ts.line(n)))
+            if "floating" in t:  # a double literal makes the whole expression binary floating point
+                idx.float_uses.append((raw, file, ts.line(n)))
         elif t == "string_literal":
             raw = ts.text(n)
             inner = raw[1:-1] if raw.startswith('"') and not raw.startswith('"""') else raw.strip('"')
@@ -332,6 +334,8 @@ def _index_java(root: Node, file: str, idx: SymbolIndex, is_test: bool) -> None:
             callee = f"{ts.text(obj)}.{name}" if obj is not None else name
             args = n.child_by_field_name("arguments")
             idx.calls.append(CallSite(callee, file, ts.line(n), *_args(args)))
+            if name in ("doubleValue", "floatValue"):  # BigDecimal/Long -> binary floating point
+                idx.float_uses.append((f"{name}()", file, ts.line(n)))
         elif t == "object_creation_expression":
             typ = ts.text(n.child_by_field_name("type"))
             args = n.child_by_field_name("arguments")

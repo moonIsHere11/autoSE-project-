@@ -1,0 +1,1 @@
+{"file": "WLPCTRLW.cbl", "program": "WLPCTRLW", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

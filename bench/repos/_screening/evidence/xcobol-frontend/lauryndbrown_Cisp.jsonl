@@ -1,0 +1,6 @@
+{"file": "cisp-error.cbl", "program": "CISP-ERROR", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": ["LOGGER", "RECURSION"], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "cisp.cbl", "program": "CISP", "out_of_scope": [], "nondet": [], "accepts": ["argument"], "files": ["TESTS-FILE::LINE SEQUENTIAL"], "callees": ["LOGGER", "TOKENIZER", "LISP", "RECURSION", "CISP-ERROR"], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "lisp.cbl", "program": "LISP", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": ["RECURSION", "LOGGER", "CISP-ERROR"], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "logger.cbl", "program": "LOGGER", "out_of_scope": [], "nondet": [], "accepts": [], "files": ["LOG-FILE:OUTPUT:LINE SEQUENTIAL:DYNAMIC"], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "recursion.cbl", "program": "RECURSION", "out_of_scope": ["uses indexed files"], "nondet": [], "accepts": [], "files": ["CALL-STACK:I-O/OUTPUT:INDEXED"], "callees": ["LOGGER"], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "tokenizer.cbl", "program": "TOKENIZER", "out_of_scope": [], "nondet": [], "accepts": [], "files": ["LISP-FILE:INPUT:LINE SEQUENTIAL"], "callees": ["LOGGER"], "call_problem": null, "subprogram": true, "ir": true}

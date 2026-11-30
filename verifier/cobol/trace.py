@@ -12,7 +12,7 @@ class TraceEvent:
     file: str
     program: str
     line: int
-    kind: str  # entry | paragraph | section | statement
+    kind: str  # entry | exit | paragraph | section | statement
     name: str
 
 
@@ -35,6 +35,8 @@ def parse_trace(text: str) -> list[TraceEvent]:
             events.append(TraceEvent(file, prog, line, "section", rest.split(":", 1)[1].strip()))
         elif rest.startswith("Entry:"):
             events.append(TraceEvent(file, prog, line, "entry", rest.split(":", 1)[1].strip()))
+        elif rest.startswith("Exit:"):  # a CALLed program returns (linked builds)
+            events.append(TraceEvent(file, prog, line, "exit", rest.split(":", 1)[1].strip()))
         else:
             events.append(TraceEvent(file, prog, line, "statement", rest))
     return events

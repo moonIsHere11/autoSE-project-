@@ -1,0 +1,72 @@
+{
+ "files": [
+  {
+   "calls": [
+    "CWXTDATE",
+    "CWXTSUBC"
+   ],
+   "copybooks": [
+    "EMPWORK"
+   ],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 658,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "CWXTCOB.cbl",
+   "programs": [
+    "CWXTCOB"
+   ],
+   "sha256": "340a79653e0274d3fdf15129f01e79b38646190aeab8ac44a28b1a02017b37bf",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 108,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "CWXTDATE.cbl",
+   "programs": [
+    "CWXTDATE"
+   ],
+   "sha256": "723a53fb9b1b89e5f77968399b19485e152772d9000309b412ae811e553305d4",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 111,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "CWXTSUBC.cbl",
+   "programs": [
+    "CWXTSUBC"
+   ],
+   "sha256": "4c80b1be60604e8afdc9cfb14c692d0f23367db6dc7a94bf39fb3bd0dd376cf0",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "copybook",
+   "lines": 40,
+   "parse_reason": null,
+   "parse_status": "not-parsed",
+   "path": "EMPWORK.cpy",
+   "programs": [],
+   "sha256": "f3bf68f46ee2b11c894ac5b3cfa5909f4be41bde9348d878866ae1e9d90a8036",
+   "subkind": "data"
+  }
+ ],
+ "schema_version": "1.1"
+}

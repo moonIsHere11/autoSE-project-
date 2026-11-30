@@ -1,0 +1,13 @@
+{
+ "programs": 31,
+ "with_class": 25,
+ "missing": [
+  "LGDPDB01",
+  "LGICDB01",
+  "LGICVS01",
+  "LGSTSQ",
+  "LGUCDB01",
+  "LGWEBST5"
+ ],
+ "builds": null
+}

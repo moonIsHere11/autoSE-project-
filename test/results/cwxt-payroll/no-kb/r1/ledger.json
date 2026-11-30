@@ -1,0 +1,178 @@
+{
+  "kb_version": "158c894a7481737201d855743e2fdc821a05240457b9171bf703b3f6d39559ef",
+  "totals": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 7,
+    "unchecked": 0
+  },
+  "lanes": {
+    "verified": {
+      "packages": 3,
+      "merged": 2
+    },
+    "tests": {
+      "packages": 0,
+      "merged": 0
+    }
+  },
+  "packages": {
+    "WP-CWXTDATE": {
+      "status": "merged",
+      "programs": [
+        "CWXTDATE"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "eb133f89308e7f917b3b8dc828baf0f248871fac",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 14258,
+        "tokens_out": 7783
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-CWXTSUBC": {
+      "status": "merged",
+      "programs": [
+        "CWXTSUBC"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "a1f5ae6003ad57844b05de7b75e1a5857663c2db",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 38957,
+        "tokens_out": 12012
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-CWXTCOB": {
+      "status": "failed",
+      "programs": [
+        "CWXTCOB"
+      ],
+      "module": "m01",
+      "wave": 2,
+      "reason": "max_steps after 0 submission(s)",
+      "attempts": 0,
+      "commit": null,
+      "lane": "verified",
+      "lane_reason": ""
+    }
+  },
+  "programs": {
+    "CWXTDATE": {
+      "package": "WP-CWXTDATE",
+      "status": "merged",
+      "levels": {
+        "tested": 4
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "CWXTSUBC": {
+      "package": "WP-CWXTSUBC",
+      "status": "merged",
+      "levels": {
+        "tested": 3
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "CWXTCOB": {
+      "package": "WP-CWXTCOB",
+      "status": "failed",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [
+        "CWXTDATE",
+        "CWXTSUBC"
+      ],
+      "composed": false
+    }
+  },
+  "modules": {
+    "m01": {
+      "packages": [
+        "WP-CWXTCOB",
+        "WP-CWXTDATE",
+        "WP-CWXTSUBC"
+      ],
+      "gate": "green",
+      "complete": false,
+      "gate_summary": "7 paragraph(s) checked: 0 proven/bounded by T2, 0 blocked.",
+      "levels": {
+        "tested": 7
+      }
+    }
+  },
+  "paragraphs": {
+    "CWXTDATE::0000-MAINLINE": {
+      "program": "CWXTDATE",
+      "level": "tested",
+      "why_not_proven": "T2a: input domain has 9,500,000,000,000,000 cases (> exhaustive limit 2,000): EOM-SW=95, YRS-OF-SERVICE=100, RUN-YY=100, RUN-MM=100, RUN-DD=100, HIRE-YY=100, HIRE-MM=100, HIRE-DD=100; T2b: GOBACK at line 68 is outside th",
+      "t1_cases": 135,
+      "package": "WP-CWXTDATE"
+    },
+    "CWXTDATE::1000-CALC-YRS-OF-SERVICE": {
+      "program": "CWXTDATE",
+      "level": "tested",
+      "why_not_proven": "T2a: input domain has 9,500,000,000,000,000 cases (> exhaustive limit 2,000): EOM-SW=95, YRS-OF-SERVICE=100, RUN-YY=100, RUN-MM=100, RUN-DD=100, HIRE-YY=100, HIRE-MM=100, HIRE-DD=100; T2b: no target method for paragraph ",
+      "t1_cases": 135,
+      "package": "WP-CWXTDATE"
+    },
+    "CWXTDATE::2000-CALC-END-OF-MONTH": {
+      "program": "CWXTDATE",
+      "level": "tested",
+      "why_not_proven": "T2a: input domain has 9,500,000,000,000,000 cases (> exhaustive limit 2,000): EOM-SW=95, YRS-OF-SERVICE=100, RUN-YY=100, RUN-MM=100, RUN-DD=100, HIRE-YY=100, HIRE-MM=100, HIRE-DD=100; T2b: DATE-DD is part of a REDEFINES ",
+      "t1_cases": 135,
+      "package": "WP-CWXTDATE"
+    },
+    "CWXTDATE::3000-CALC-LEAP-YEAR": {
+      "program": "CWXTDATE",
+      "level": "tested",
+      "why_not_proven": "T2a: input domain has 9,500,000,000,000,000 cases (> exhaustive limit 2,000): EOM-SW=95, YRS-OF-SERVICE=100, RUN-YY=100, RUN-MM=100, RUN-DD=100, HIRE-YY=100, HIRE-MM=100, HIRE-DD=100; T2b: DIVIDE at line 103 is outside t",
+      "t1_cases": 135,
+      "package": "WP-CWXTDATE"
+    },
+    "CWXTSUBC::0000-MAINLINE": {
+      "program": "CWXTSUBC",
+      "level": "tested",
+      "why_not_proven": "T2a: SALES-AMOUNT: PIC 9(6)V99 has 100,000,000 values (> exhaustive limit 2,000); T2b: performs 1000-PROCESS-SALES: unsupported construct SET (index/pointer/switch forms) at CWXTSUBC.cbl:80",
+      "t1_cases": 110,
+      "package": "WP-CWXTSUBC"
+    },
+    "CWXTSUBC::1000-PROCESS-SALES": {
+      "program": "CWXTSUBC",
+      "level": "tested",
+      "why_not_proven": "T2a: SALES-AMOUNT: PIC 9(6)V99 has 100,000,000 values (> exhaustive limit 2,000); T2b: unsupported construct SET (index/pointer/switch forms) at CWXTSUBC.cbl:80",
+      "t1_cases": 110,
+      "package": "WP-CWXTSUBC"
+    },
+    "CWXTSUBC::2000-PROCESS-MANAGEMENT": {
+      "program": "CWXTSUBC",
+      "level": "tested",
+      "why_not_proven": "T2a: SALES-AMOUNT: PIC 9(6)V99 has 100,000,000 values (> exhaustive limit 2,000); T2b: unsupported construct SET (index/pointer/switch forms) at CWXTSUBC.cbl:99",
+      "t1_cases": 110,
+      "package": "WP-CWXTSUBC"
+    }
+  }
+}

@@ -1,0 +1,218 @@
+[
+ {
+  "file": "d01a.cob",
+  "program": "AOC-2021-01-1",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [
+   "INPUTFILE:INPUT:LINE SEQUENTIAL:d01.input"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe d01a.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "0000\n",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "d01b.cob",
+  "program": "AOC-2021-01-2",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [
+   "INPUTFILE:INPUT:LINE SEQUENTIAL:d01.input"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe d01b.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "0000\n",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "d02a.cob",
+  "program": "AOC-2021-02-1",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [
+   "INPUTFILE:INPUT:LINE SEQUENTIAL:d02.input"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe d02a.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "00000000\n",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "d02b.cob",
+  "program": "AOC-2021-02-2",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [
+   "INPUTFILE:INPUT:LINE SEQUENTIAL:d02.input"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe d02b.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "0000000000000000\n",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "d03a.cob",
+  "program": "AOC-2021-03-1",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [
+   "INPUTFILE:INPUT:LINE SEQUENTIAL:d03.input"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe d03a.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "0000000000000000\n",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "d03b.cob",
+  "program": "AOC-2021-03-2",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [
+   "INPUTFILE:INPUT:LINE SEQUENTIAL:d03.input"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe d03b.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "0000000000000000\n",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "d04a.cob",
+  "program": "AOC-2021-04-1",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [
+   "INPUTFILE:INPUT:LINE SEQUENTIAL:d04.input"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe d04a.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "d04b.cob",
+  "program": "AOC-2021-04-2",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [
+   "INPUTFILE:INPUT:LINE SEQUENTIAL:d04.input"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe d04b.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "",
+  "run_stderr_head": ""
+ }
+]

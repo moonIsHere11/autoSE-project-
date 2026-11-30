@@ -1,0 +1,90 @@
+[
+ {
+  "file": "CWXTCOB.cbl",
+  "program": "CWXTCOB",
+  "out_of_scope": [],
+  "nondet": [
+   "ACCEPT FROM DATE (line 621)"
+  ],
+  "call_problem": null,
+  "callees": [
+   "CWXTDATE",
+   "CWXTSUBC"
+  ],
+  "subprogram": true,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [
+   "date"
+  ],
+  "files": [
+   "EMPLOYEE-FILE:INPUT:SEQUENTIAL:EMPFILE",
+   "REPORT-FILE:OUTPUT:SEQUENTIAL:RPTFILE"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "driver": "ok",
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe VDRV6A980E26.cbl CWXTCOB.cbl CWXTDATE.cbl CWXTSUBC.cbl",
+  "build": "OK",
+  "build_warnings": 4,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "PARM-LTH=+0000\nPARM-DATA=0    \nRETURN-CODE=+000000000\n",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "CWXTDATE.cbl",
+  "program": "CWXTDATE",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": true,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [],
+  "ir": true,
+  "in_scope_frontend": true,
+  "driver": "ok",
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe VDRVDA797961.cbl CWXTDATE.cbl",
+  "build": "OK",
+  "build_warnings": 1,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "EOM-SW=0\nYRS-OF-SERVICE=00\nRUN-YY=00\nRUN-MM=00\nRUN-DD=00\nHIRE-YY=00\nHIRE-MM=00\nHIRE-DD=00\nRETURN-CODE=+000000000\n",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "CWXTSUBC.cbl",
+  "program": "CWXTSUBC",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": true,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [],
+  "ir": true,
+  "in_scope_frontend": true,
+  "driver": "ok",
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe VDRV87EB0B62.cbl CWXTSUBC.cbl",
+  "build": "OK",
+  "build_warnings": 1,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "EMP-TYPE=0\nSALES-AMOUNT=000000.00\nCOMM-TOTAL=00000.00\nRETURN-CODE=+000000000\n",
+  "run_stderr_head": ""
+ }
+]

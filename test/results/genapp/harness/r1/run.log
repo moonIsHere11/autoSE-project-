@@ -1,0 +1,292 @@
+[init] /home/mohit/Acads/sem_5/autose/autoSE-project-/.claude/worktrees/bench-medium-haiku/bench/repos/genapp -> /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/genapp/harness/r1/source
+[notes] 0 note(s) recorded in the KB overlay
+[kb] build --workspace (Phase 0) ...
+[kb] 31 programs, 13 copybooks, KB c5ebf4e395cc (3s); out of scope: LGACDB01 (uses EXEC SQL, uses EXEC CICS), LGACDB02 (uses EXEC SQL, uses EXEC CICS), LGACUS01 (uses EXEC CICS), LGACVS01 (uses EXEC CICS), LGAPDB01 (uses EXEC SQL, uses EXEC CICS), LGAPOL01 (uses EXEC CICS), LGAPVS01 (uses EXEC CICS), LGASTAT1 (uses EXEC CICS), LGDPDB01 (uses EXEC SQL, uses EXEC CICS), LGDPOL01 (uses EXEC CICS), LGDPVS01 (uses EXEC CICS), LGICDB01 (uses EXEC SQL, uses EXEC CICS), LGICUS01 (uses EXEC CICS), LGICVS01 (uses EXEC CICS), LGIPDB01 (uses EXEC SQL, uses EXEC CICS), LGIPOL01 (uses EXEC CICS), LGIPVS01 (uses EXEC CICS), LGSETUP (uses EXEC CICS), LGSTSQ (uses EXEC CICS), LGTESTC1 (uses EXEC CICS), LGTESTP1 (uses EXEC CICS), LGTESTP2 (uses EXEC CICS), LGTESTP3 (uses EXEC CICS), LGTESTP4 (uses EXEC CICS), LGUCDB01 (uses EXEC SQL, uses EXEC CICS), LGUCUS01 (uses EXEC CICS), LGUCVS01 (uses EXEC CICS), LGUPDB01 (uses EXEC SQL, uses EXEC CICS), LGUPOL01 (uses EXEC CICS), LGUPVS01 (uses EXEC CICS), LGWEBST5 (uses EXEC CICS)
+[plan] draft: 6 modules over 31 programs, 5 open question(s)
+
+Architecture plan:
+  menu                     domain    LGACVS01, LGAPOL01, LGAPVS01, LGASTAT1, LGDPOL01, LGDPVS01, LGTESTC1, LGTESTP1, LGTESTP2, LGTESTP3, LGTESTP4, LGUCUS01, LGUCVS01, LGUPOL01, LGUPVS01
+  db2                      domain    LGACDB01, LGACDB02, LGACUS01, LGAPDB01, LGDPDB01, LGICDB01, LGICUS01, LGIPDB01, LGIPOL01, LGUCDB01, LGUPDB01
+  cust                     domain    LGICVS01, LGSETUP
+  lgipvs01                 isolated  LGIPVS01
+  lgstsq                   isolated  LGSTSQ
+  lgwebst5                 isolated  LGWEBST5
+Migration order (callees first):
+  wave 1: WP-LGACVS01, WP-LGAPOL01, WP-LGAPVS01, WP-LGASTAT1, WP-LGDPOL01, WP-LGDPVS01, WP-LGTESTC1, WP-LGTESTP1, WP-LGTESTP2, WP-LGTESTP3, WP-LGTESTP4, WP-LGUCUS01, WP-LGUCVS01, WP-LGUPOL01, WP-LGUPVS01, WP-LGACDB01, WP-LGACDB02, WP-LGACUS01, WP-LGAPDB01, WP-LGDPDB01, WP-LGICDB01, WP-LGICUS01, WP-LGIPDB01, WP-LGIPOL01, WP-LGUCDB01, WP-LGUPDB01, WP-LGICVS01, WP-LGSETUP, WP-LGIPVS01, WP-LGSTSQ, WP-LGWEBST5
+Lanes: 0 verified (against GnuCOBOL), 31 tests (QA-written tests; the verifier cannot run them)
+  tests lane: WP-LGACVS01 (uses EXEC CICS)
+  tests lane: WP-LGAPOL01 (uses EXEC CICS)
+  tests lane: WP-LGAPVS01 (uses EXEC CICS)
+  tests lane: WP-LGASTAT1 (uses EXEC CICS)
+  tests lane: WP-LGDPOL01 (uses EXEC CICS)
+  tests lane: WP-LGDPVS01 (uses EXEC CICS)
+  tests lane: WP-LGTESTC1 (uses EXEC CICS)
+  tests lane: WP-LGTESTP1 (uses EXEC CICS)
+  tests lane: WP-LGTESTP2 (uses EXEC CICS)
+  tests lane: WP-LGTESTP3 (uses EXEC CICS)
+  tests lane: WP-LGTESTP4 (uses EXEC CICS)
+  tests lane: WP-LGUCUS01 (uses EXEC CICS)
+  tests lane: WP-LGUCVS01 (uses EXEC CICS)
+  tests lane: WP-LGUPOL01 (uses EXEC CICS)
+  tests lane: WP-LGUPVS01 (uses EXEC CICS)
+  tests lane: WP-LGACDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-LGACDB02 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-LGACUS01 (uses EXEC CICS)
+  tests lane: WP-LGAPDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-LGDPDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-LGICDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-LGICUS01 (uses EXEC CICS)
+  tests lane: WP-LGIPDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-LGIPOL01 (uses EXEC CICS)
+  tests lane: WP-LGUCDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-LGUPDB01 (uses EXEC SQL, uses EXEC CICS)
+  tests lane: WP-LGICVS01 (uses EXEC CICS)
+  tests lane: WP-LGSETUP (uses EXEC CICS)
+  tests lane: WP-LGIPVS01 (uses EXEC CICS)
+  tests lane: WP-LGSTSQ (uses EXEC CICS)
+  tests lane: WP-LGWEBST5 (uses EXEC CICS)
+Open questions for the reviewer: 5 (see plan/architecture.md)
+[plan] written to /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/genapp/harness/r1/plan/ (architecture.md, order.md)
+[migrate] engineers: claude-haiku-5-5; gate tier: bounded; workers: 4
+[wave 0] scaffold committed on main (0a9c9199): AGENTS.md, conventions, 6 module packages
+[wave 1] 31 package(s) in parallel (workers=4): WP-LGACVS01, WP-LGAPOL01, WP-LGAPVS01, WP-LGASTAT1, WP-LGDPOL01, WP-LGDPVS01, WP-LGTESTC1, WP-LGTESTP1, WP-LGTESTP2, WP-LGTESTP3, WP-LGTESTP4, WP-LGUCUS01, WP-LGUCVS01, WP-LGUPOL01, WP-LGUPVS01, WP-LGACDB01, WP-LGACDB02, WP-LGACUS01, WP-LGAPDB01, WP-LGDPDB01, WP-LGICDB01, WP-LGICUS01, WP-LGIPDB01, WP-LGIPOL01, WP-LGUCDB01, WP-LGUPDB01, WP-LGICVS01, WP-LGSETUP, WP-LGIPVS01, WP-LGSTSQ, WP-LGWEBST5
+[WP-LGACVS01] engineer started on LGACVS01 -> app.menu
+[WP-LGAPOL01] engineer started on LGAPOL01 -> app.menu
+[WP-LGAPVS01] engineer started on LGAPVS01 -> app.menu
+[WP-LGASTAT1] engineer started on LGASTAT1 -> app.menu
+[WP-LGACVS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGAPOL01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGAPVS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGASTAT1] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGASTAT1] QA committed 2 file(s): WP-LGASTAT1 QA gate written. Ports file src/main/java/app/menu/Lgastat1Ports.java defines the Cics port (getContainer, r
+[WP-LGACVS01] QA committed 2 file(s): WP-LGACVS01 contract and acceptance tests written. src/main/java/app/menu/Lgacvs01Ports.java defines the Cics port (EIBC
+[WP-LGAPVS01] QA committed 2 file(s): Wrote src/main/java/app/menu/Lgapvs01Ports.java (Cics port: commarea, eibcalen, writeFile, askTime, formatTime, link, re
+[WP-LGAPOL01] QA committed 2 file(s): WP-LGAPOL01 contract delivered. src/main/java/app/menu/Lgapol01Ports.java defines the Cics port (EIB fields, commarea, A
+[WP-LGASTAT1] submit #1 -> GREEN (S-0001)
+[WP-LGASTAT1] merged into main (07fd1997) after 1 submission(s)
+[WP-LGDPOL01] engineer started on LGDPOL01 -> app.menu
+[WP-LGDPOL01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGACVS01] submit #1 -> GREEN (S-0001)
+[WP-LGACVS01] merged into main (4a571650) after 1 submission(s)
+[WP-LGDPVS01] engineer started on LGDPVS01 -> app.menu
+[WP-LGDPVS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGAPOL01] submit #1 -> GREEN (S-0001)
+[WP-LGAPOL01] merged into main (43ebfff2) after 1 submission(s)
+[WP-LGTESTC1] engineer started on LGTESTC1 -> app.menu
+[WP-LGTESTC1] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGDPOL01] QA committed 2 file(s): WP-LGDPOL01 QA contract written: src/main/java/app/menu/Lgdpol01Ports.java (Cics port with abend/link/returnTask/askTime
+[WP-LGAPVS01] submit #1 -> GREEN (S-0001)
+[WP-LGAPVS01] merged into main (6c35936f) after 1 submission(s)
+[WP-LGTESTP1] engineer started on LGTESTP1 -> app.menu
+[WP-LGTESTP1] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGDPVS01] QA committed 2 file(s): Wrote src/main/java/app/menu/Lgdpvs01Ports.java (Cics port with deleteFile, askTime, formatTime, link, returnTask; Resp,
+[WP-LGDPOL01] submit #1 -> GREEN (S-0001)
+[WP-LGDPOL01] merged into main (7d48bcef) after 1 submission(s)
+[WP-LGTESTP2] engineer started on LGTESTP2 -> app.menu
+[WP-LGTESTP2] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGDPVS01] submit #1 -> GREEN (S-0001)
+[WP-LGDPVS01] merged into main (808f27d6) after 1 submission(s)
+[WP-LGTESTP3] engineer started on LGTESTP3 -> app.menu
+[WP-LGTESTP3] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGTESTC1] QA committed 2 file(s): Wrote src/main/java/app/menu/Lgtestc1Ports.java (Screen, Recv, LinkResult, TsItem, Eib, Cics interface, Env) and src/tes
+[WP-LGTESTP2] QA committed 2 file(s): WP-LGTESTP2 contract written: src/main/java/app/menu/Lgtestp2Ports.java (Cics port with one method per EXEC CICS stateme
+[WP-LGTESTP3] QA committed 2 file(s): Wrote src/main/java/app/menu/Lgtestp3Ports.java (Cics port with one method per CICS command, Received record, Env) and s
+[WP-LGTESTP1] QA committed 2 file(s): Wrote src/main/java/app/menu/Lgtestp1Ports.java (Cics port with handleAid, handleCondition, receiveMap, sendMap, sendTex
+[WP-LGTESTP2] submit #1 -> GREEN (S-0001)
+[WP-LGTESTP2] merged into main (0b88fac6) after 1 submission(s)
+[WP-LGTESTP4] engineer started on LGTESTP4 -> app.menu
+[WP-LGTESTP4] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGTESTC1] submit #1 -> GREEN (S-0001)
+[WP-LGTESTC1] merged into main (7a0f7ba0) after 1 submission(s)
+[WP-LGUCUS01] engineer started on LGUCUS01 -> app.menu
+[WP-LGUCUS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGUCUS01] QA committed 2 file(s): WP-LGUCUS01 contract and tests written. Ports: src/main/java/app/menu/Lgucus01Ports.java (Cics with abend, askTime, form
+[WP-LGUCUS01] submit #1 -> GREEN (S-0001)
+[WP-LGUCUS01] merged into main (8f1b3952) after 1 submission(s)
+[WP-LGUCVS01] engineer started on LGUCVS01 -> app.menu
+[WP-LGUCVS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGTESTP1] submit #1 -> GREEN (S-0001)
+[WP-LGTESTP1] merged into main (0de1ca2b) after 1 submission(s)
+[WP-LGUPOL01] engineer started on LGUPOL01 -> app.menu
+[WP-LGUPOL01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGUPOL01] QA committed 2 file(s): Wrote src/main/java/app/menu/Lgupol01Ports.java (Abend, Cics with eib fields, abend, asktime, formattime, link, returnTa
+[WP-LGTESTP3] submit #1 -> RED (S-0001): app.menu.Lgtestp3Test (exit 1):
+FAIL PF3 ends the transaction with the 'Transaction ended' text and a plain RETURN: end text length: expected <24> but was <23>
+
+[WP-LGTESTP4] QA committed 2 file(s): Wrote src/main/java/app/menu/Lgtestp4Ports.java (Cics port with Received record, MAPFAIL/NORMAL constants, and Env) and 
+[WP-LGTESTP3] submit #2 -> GREEN (S-0002)
+[WP-LGTESTP3] merged into main (6ba8a4ef) after 2 submission(s)
+[WP-LGUPVS01] engineer started on LGUPVS01 -> app.menu
+[WP-LGUPVS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGUCVS01] QA committed 2 file(s): WP-LGUCVS01 QA contract written. Ports: src/main/java/app/menu/Lgucvs01Ports.java (Cics with readForUpdate, rewrite, ask
+[WP-LGUPOL01] submit #1 -> GREEN (S-0001)
+[WP-LGUPOL01] merged into main (acb8b7c0) after 1 submission(s)
+[WP-LGACDB01] engineer started on LGACDB01 -> app.db2
+[WP-LGACDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-LGUCVS01] submit #1 -> GREEN (S-0001)
+[WP-LGUCVS01] merged into main (d5045f27) after 1 submission(s)
+[WP-LGACDB02] engineer started on LGACDB02 -> app.db2
+[WP-LGACDB02] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-LGUPVS01] QA committed 2 file(s): Wrote src/main/java/app/menu/Lgupvs01Ports.java (Cics port: readForUpdate, rewrite, abend, returnTask, askTime, formatTi
+[WP-LGACDB01] QA committed 2 file(s): WP-LGACDB01 QA contract written: src/main/java/app/db2/Lgacdb01Ports.java (TaskReturn/TaskAbend control-flow exceptions,
+[WP-LGTESTP4] submit #1 -> GREEN (S-0001)
+[WP-LGTESTP4] merged into main (d853dfee) after 1 submission(s)
+[WP-LGACUS01] engineer started on LGACUS01 -> app.db2
+[WP-LGACUS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGACDB02] QA committed 2 file(s): Wrote src/main/java/app/db2/Lgacdb02Ports.java (Db.insertCustomerSecure with SQLCODE return, Cics with eibtrnid/eibtrmid
+[WP-LGUPVS01] submit #1 -> GREEN (S-0001)
+[WP-LGUPVS01] merged into main (73f86e8b) after 1 submission(s)
+[WP-LGAPDB01] engineer started on LGAPDB01 -> app.db2
+[WP-LGAPDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-LGACUS01] QA committed 2 file(s): Wrote src/main/java/app/db2/Lgacus01Ports.java (Cics port with ASKTIME, FORMATTIME, LINK, ABEND, RETURN, plus AbendExcep
+[WP-LGACDB01] submit #1 -> GREEN (S-0001)
+[WP-LGACDB01] merged into main (e45fe5d3) after 1 submission(s)
+[WP-LGDPDB01] engineer started on LGDPDB01 -> app.db2
+[WP-LGDPDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-LGACDB02] submit #1 -> GREEN (S-0001)
+[WP-LGACDB02] merged into main (2abd69fd) after 1 submission(s)
+[WP-LGICDB01] engineer started on LGICDB01 -> app.db2
+[WP-LGICDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-LGACUS01] submit #1 -> GREEN (S-0001)
+[WP-LGACUS01] merged into main (88ff00d2) after 1 submission(s)
+[WP-LGICUS01] engineer started on LGICUS01 -> app.db2
+[WP-LGICUS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGDPDB01] QA committed 2 file(s): Wrote src/main/java/app/db2/Lgdpdb01Ports.java (Db.deletePolicy for the DELETE FROM POLICY statement; Cics with eib, com
+[WP-LGAPDB01] QA committed 2 file(s): Wrote src/main/java/app/db2/Lgapdb01Ports.java (Db, Cics, and Lgstsq-style LGSTSQ message port, plus Env) and src/test/j
+[WP-LGICUS01] QA committed 2 file(s): Wrote src/main/java/app/db2/Lgicus01Ports.java (Cics port with EIB fields, DFHCOMMAREA buffer, ASKTIME/FORMATTIME, LINK,
+[WP-LGICDB01] QA committed 2 file(s): WP-LGICDB01 QA contract written. Ports: src/main/java/app/db2/Lgicdb01Ports.java (Db.selectCustomer, Cics with eib/comma
+[WP-LGICDB01] submit #1 -> RED (S-0001): app.db2.Lgicdb01Test (exit 1):
+FAIL no commarea: ABEND LGCA after one LGSTSQ error message, no SQL: threw java.lang.AssertionError: EM-CUSNUM blank expected
+[WP-LGICUS01] submit #1 -> GREEN (S-0001)
+[WP-LGICUS01] merged into main (0618aa1e) after 1 submission(s)
+[WP-LGIPDB01] engineer started on LGIPDB01 -> app.db2
+[WP-LGIPDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-LGICDB01] submit #2 -> RED (S-0002): app.db2.Lgicdb01Test (exit 1):
+FAIL no commarea: ABEND LGCA after one LGSTSQ error message, no SQL: threw java.lang.AssertionError: EM-CUSNUM blank expected
+[WP-LGDPDB01] submit #1 -> RED (S-0001): app.db2.Lgdpdb01Test (exit 1):
+FAIL no commarea: one LGSTSQ message with EM-VARIABLE text, ABEND LGCA, no SQL: EM-VARIABLE text: expected < NO COMMAREA RECEIVED
+[WP-LGAPDB01] submit #1 -> RED (S-0001): app.db2.Lgapdb01Test (exit 1):
+FAIL cics links: expected <[LGSTSQ:87]> but was <[]>
+FAIL no commarea writes the error message to LGSTSQ and abends LGCA: threw j
+[WP-LGICDB01] submit #3 -> RED (S-0003): app.db2.Lgicdb01Test (exit 1):
+FAIL no commarea: ABEND LGCA after one LGSTSQ error message, no SQL: threw java.lang.AssertionError: EM-CUSNUM blank expected
+[WP-LGICDB01] FAILED: attempts_exhausted after 3 submission(s); branch wp/WP-LGICDB01 kept for a human
+[WP-LGIPOL01] engineer started on LGIPOL01 -> app.db2
+[WP-LGIPOL01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGIPDB01] QA committed 2 file(s): Lgipdb01Test.java compiles against the black-box API stub (check_tests exit=0). The boolean assertions now go through a 
+[WP-LGDPDB01] FAILED: max_steps after 1 submission(s); branch wp/WP-LGDPDB01 kept for a human
+[WP-LGUCDB01] engineer started on LGUCDB01 -> app.db2
+[WP-LGUCDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-LGIPOL01] QA committed 2 file(s): Wrote src/main/java/app/db2/Lgipol01Ports.java (Cics port with askTime, formatTime, link, abend, returnTask; Eib, Format
+[WP-LGUCDB01] QA committed 2 file(s): Wrote src/main/java/app/db2/Lgucdb01Ports.java (Db.updateCustomer, Cics with eib/commarea/askTime/formatTime/link/abend/
+[WP-LGIPOL01] submit #1 -> GREEN (S-0001)
+[WP-LGIPOL01] merged into main (f931aea4) after 1 submission(s)
+[WP-LGUPDB01] engineer started on LGUPDB01 -> app.db2
+[WP-LGUPDB01] tests lane (uses EXEC SQL, uses EXEC CICS): QA writing the contract and tests
+[WP-LGUCDB01] submit #1 -> RED (S-0001): app.db2.Lgucdb01Test (exit 1):
+FAIL EM-CUSNUM blank: expected <          > but was <MMAREA REC>
+FAIL no commarea: LGSTSQ error message then ABEND LGCA, no SQL: 
+[WP-LGUCDB01] submit #2 -> RED (S-0002): app.db2.Lgucdb01Test (exit 1):
+FAIL EM-CUSNUM blank: expected <          > but was <MMAREA REC>
+FAIL no commarea: LGSTSQ error message then ABEND LGCA, no SQL: 
+[WP-LGAPDB01] submit #2 -> GREEN (S-0002)
+[WP-LGAPDB01] merged into main (ee0fe56a) after 2 submission(s)
+[WP-LGICVS01] engineer started on LGICVS01 -> app.cust
+[WP-LGICVS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGUPDB01] QA committed 2 file(s): WP-LGUPDB01 QA contract done. Wrote src/main/java/app/db2/Lgupdb01Ports.java (Db, Cics, Lgstsq-style ports with SQLCODE/
+[WP-LGUCDB01] submit #3 -> RED (S-0003): app.db2.Lgucdb01Test (exit 1):
+FAIL EM-CUSNUM blank: expected <          > but was <MMAREA REC>
+FAIL no commarea: LGSTSQ error message then ABEND LGCA, no SQL: 
+[WP-LGUCDB01] FAILED: attempts_exhausted after 3 submission(s); branch wp/WP-LGUCDB01 kept for a human
+[WP-LGSETUP] engineer started on LGSETUP -> app.cust
+[WP-LGSETUP] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGICVS01] QA committed 2 file(s): Wrote src/main/java/app/cust/Lgicvs01Ports.java (Cics, Tsq, Ksds ports plus Env) and src/test/java/app/cust/Lgicvs01Test
+[WP-LGIPDB01] submit #1 -> RED (S-0001): app.db2.Lgipdb01Test (exit 1):
+FAIL commercial OPEN failure -> rc 89, no fetch: expected true
+[WP-LGIPDB01] submit #2 -> GREEN (S-0002)
+[WP-LGIPDB01] merged into main (7f246c9b) after 2 submission(s)
+[WP-LGIPVS01] engineer started on LGIPVS01 -> app.lgipvs01
+[WP-LGIPVS01] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGICVS01] submit #1 -> RED (S-0001): app.cust.Lgicvs01Test (exit 1):
+FAIL sent: expected <[HIGH CUSTOMER=0000000007]> but was <[HIGH CUSTOMER=0001000001]>
+FAIL GENACNTL items: expected <[**** GENAP
+[WP-LGSETUP] QA committed 2 file(s): WP-LGSETUP QA gate written. Ports: src/main/java/app/cust/LgsetupPorts.java (Cics port with receive, deleteQ, writeQ, de
+[WP-LGIPVS01] QA committed 2 file(s): Wrote Lgipvs01Ports.java (Cics port with one method per EXEC CICS statement used, plus Env) and Lgipvs01Test.java with 8
+[WP-LGSETUP] submit #1 -> GREEN (S-0001)
+[WP-LGSETUP] merged into main (7ea2f9fb) after 1 submission(s)
+[WP-LGSTSQ] engineer started on LGSTSQ -> app.lgstsq
+[WP-LGSTSQ] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGICVS01] FAILED: max_steps after 1 submission(s); branch wp/WP-LGICVS01 kept for a human
+[WP-LGWEBST5] engineer started on LGWEBST5 -> app.lgwebst5
+[WP-LGWEBST5] tests lane (uses EXEC CICS): QA writing the contract and tests
+[WP-LGIPVS01] submit #1 -> GREEN (S-0001)
+[WP-LGIPVS01] merged into main (72d91af8) after 1 submission(s)
+[WP-LGSTSQ] QA committed 2 file(s): Wrote src/main/java/app/lgstsq/LgstsqPorts.java (Cics port: ASSIGN SYSID/INVKPROG, EIBCALEN, commarea, RECEIVE, WRITEQ T
+[WP-LGSTSQ] submit #1 -> RED (S-0001): app.lgstsq.LgstsqTest (exit 1):
+FAIL receive: TD record to CSMT, length 40, sysid + msg: expected true
+FAIL receive: TS record to GENAERRS, same bytes: expected
+[WP-LGWEBST5] QA committed 2 file(s): Wrote src/main/java/app/lgwebst5/Lgwebst5Ports.java (Cics port with one method per EXEC CICS statement, DFHRESP constant
+[WP-LGUPDB01] submit #1 -> GREEN (S-0001)
+[WP-LGUPDB01] merged into main (c25eeccd) after 1 submission(s)
+[WP-LGWEBST5] submit #1 -> RED (S-0001): app.lgwebst5.Lgwebst5Test (exit 1):
+FAIL interval: 10:01:30 minus 10:00:00 gives 3690 - 36000, stored as magnitude 032310: interval items: expected <[100130, 03
+[WP-LGWEBST5] FAILED: gave_up after 1 submission(s); branch wp/WP-LGWEBST5 kept for a human
+[WP-LGSTSQ] submit #2 -> RED (S-0002): app.lgstsq.LgstsqTest (exit 1):
+FAIL receive: TD record to CSMT, length 40, sysid + msg: expected true
+FAIL receive: TS record to GENAERRS, same bytes: expected
+[WP-LGSTSQ] FAILED: max_steps after 2 submission(s); branch wp/WP-LGSTSQ kept for a human
+[wave 1] curator: 6 finding(s) accepted into the KB overlay (version c5ebf4e395cc+6.278f51df), 6 rejected, 8 for a human
+
+{
+ "packages": {
+  "failed": [
+   "WP-LGDPDB01",
+   "WP-LGICDB01",
+   "WP-LGICVS01",
+   "WP-LGSTSQ",
+   "WP-LGUCDB01",
+   "WP-LGWEBST5"
+  ],
+  "merged": [
+   "WP-LGACDB01",
+   "WP-LGACDB02",
+   "WP-LGACUS01",
+   "WP-LGACVS01",
+   "WP-LGAPDB01",
+   "WP-LGAPOL01",
+   "WP-LGAPVS01",
+   "WP-LGASTAT1",
+   "WP-LGDPOL01",
+   "WP-LGDPVS01",
+   "WP-LGICUS01",
+   "WP-LGIPDB01",
+   "WP-LGIPOL01",
+   "WP-LGIPVS01",
+   "WP-LGSETUP",
+   "WP-LGTESTC1",
+   "WP-LGTESTP1",
+   "WP-LGTESTP2",
+   "WP-LGTESTP3",
+   "WP-LGTESTP4",
+   "WP-LGUCUS01",
+   "WP-LGUCVS01",
+   "WP-LGUPDB01",
+   "WP-LGUPOL01",
+   "WP-LGUPVS01"
+  ]
+ },
+ "modules": {
+  "m01": "no verified-lane package merged",
+  "m02": "no verified-lane package merged",
+  "m03": "no verified-lane package merged",
+  "m04": "no verified-lane package merged",
+  "m05": "nothing merged",
+  "m06": "nothing merged"
+ }
+}
+
+Report: /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/genapp/harness/r1/REPORT.md
+Migrated repo (main = verified code only): /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/genapp/harness/r1/migrated
+[score] genapp/harness/r1: verifying 0 program(s) (0 without a Java class) ...
+[score] 0/0 programs pass; paragraphs {'proven': 0, 'bounded': 0, 'tested': 0, 'unchecked': 0}
+25/31 programs have a Java class

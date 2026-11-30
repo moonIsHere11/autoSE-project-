@@ -1,0 +1,18 @@
+{
+ "programs": 31,
+ "with_class": 20,
+ "missing": [
+  "CBACT01C",
+  "CBACT04C",
+  "CBIMPORT",
+  "CBSTM03A",
+  "CBTRN01C",
+  "CBTRN03C",
+  "COBIL00C",
+  "CORPT00C",
+  "COSGN00C",
+  "COTRN02C",
+  "COUSR00C"
+ ],
+ "builds": null
+}

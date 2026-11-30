@@ -1,0 +1,10 @@
+#!/bin/sh
+# bin/migrate: COBOL directory -> KB -> plan -> orchestrated, verified Java (see migrate/cli.py).
+# Python: $MIGRATE_PY if set, else the project venv (make venv) when it has the harness dependencies, else python3.
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+VENV_PY=$HOME/.venvs/cobol-verifier/bin/python
+if [ -n "${MIGRATE_PY:-}" ]; then PY=$MIGRATE_PY
+elif [ -x "$VENV_PY" ] && "$VENV_PY" -c "import yaml, networkx, numpy, scipy" 2>/dev/null; then PY=$VENV_PY
+else PY=python3
+fi
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m migrate.cli "$@"

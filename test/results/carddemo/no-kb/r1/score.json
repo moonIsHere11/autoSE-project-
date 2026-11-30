@@ -1,0 +1,76 @@
+{
+  "arm": "carddemo/no-kb/r1",
+  "source": "/home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/no-kb/r1/source",
+  "target": "/home/aytidava/Courses/AutoSE/CourseProject/autoSE-project-/out/ablation/carddemo/no-kb/r1/migrated",
+  "seconds": 1.7,
+  "programs_in_scope": 3,
+  "programs_passed": 0,
+  "pass_rate": 0.0,
+  "paragraphs": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 0,
+    "unchecked": 4
+  },
+  "out_of_scope": {
+    "CBACT01C": "uses indexed files",
+    "CBACT02C": "uses indexed files",
+    "CBACT03C": "uses indexed files",
+    "CBACT04C": "uses indexed files",
+    "CBCUS01C": "uses indexed files",
+    "CBEXPORT": "uses indexed files",
+    "CBIMPORT": "uses indexed files",
+    "CBSTM03B": "uses indexed files",
+    "CBTRN01C": "uses indexed files",
+    "CBTRN02C": "uses indexed files",
+    "CBTRN03C": "uses indexed files",
+    "COACTUPC": "uses EXEC CICS",
+    "COACTVWC": "uses EXEC CICS",
+    "COADM01C": "uses EXEC CICS",
+    "COBIL00C": "uses EXEC CICS",
+    "COCRDLIC": "uses EXEC CICS",
+    "COCRDSLC": "uses EXEC CICS",
+    "COCRDUPC": "uses EXEC CICS",
+    "COMEN01C": "uses EXEC CICS",
+    "CORPT00C": "uses EXEC CICS",
+    "COSGN00C": "uses EXEC CICS",
+    "COTRN00C": "uses EXEC CICS",
+    "COTRN01C": "uses EXEC CICS",
+    "COTRN02C": "uses EXEC CICS",
+    "COUSR00C": "uses EXEC CICS",
+    "COUSR01C": "uses EXEC CICS",
+    "COUSR02C": "uses EXEC CICS",
+    "COUSR03C": "uses EXEC CICS"
+  },
+  "programs": {
+    "CBSTM03A": {
+      "passed": false,
+      "blockers": [
+        "no Java class Cbstm03a"
+      ],
+      "levels": {}
+    },
+    "COBSWAIT": {
+      "passed": false,
+      "blockers": [
+        "(MAIN): T0 FAIL, T0 FAIL, T1 NOT_APPLICABLE: CALL 'MVSWAIT' at cbl/COBSWAIT.cbl:38: program MVSWAIT is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked), integrity checks not clean"
+      ],
+      "levels": {
+        "unchecked": 1
+      }
+    },
+    "CSUTLDTC": {
+      "passed": false,
+      "blockers": [
+        "(MAIN): T0 FAIL, T0 FAIL, T1 NOT_APPLICABLE: CALL 'CEEDAYS' at cbl/CSUTLDTC.cbl:116: program CEEDAYS is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked), integrity checks not clean",
+        "A000-MAIN: T0 FAIL, T0 FAIL, T1 NOT_APPLICABLE: CALL 'CEEDAYS' at cbl/CSUTLDTC.cbl:116: program CEEDAYS is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked), integrity checks not clean",
+        "A000-MAIN-EXIT: T0 FAIL, T0 FAIL, T1 NOT_APPLICABLE: CALL 'CEEDAYS' at cbl/CSUTLDTC.cbl:116: program CEEDAYS is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked), integrity checks not clean"
+      ],
+      "levels": {
+        "unchecked": 3
+      }
+    }
+  },
+  "verifier_verdict": "red",
+  "verifier_summary": "4 paragraph(s) checked: 0 proven/bounded by T2, 4 blocked.\nBlocked units: COBSWAIT::(MAIN): T0 FAIL, T0 FAIL, T1 NOT_APPLICABLE: CALL 'MVSWAIT' at cbl/COBSWAIT.cbl:38: program MVSWAIT is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked), integrity checks not clean; CSUTLDTC::(MAIN): T0 FAIL, T0 FAIL, T1 NOT_APPLICABLE: CALL 'CEEDAYS' at cbl/CSUTLDTC.cbl:116: program CEEDAYS is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked), integrity checks not "
+}

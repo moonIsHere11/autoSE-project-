@@ -592,9 +592,14 @@ def sample_mutants(mutants: list[Mutant], n: int, seed: int) -> list[Mutant]:
         return hashlib.sha256(f"{seed}:{m.id}".encode()).hexdigest()
 
     queues = {c: sorted(v, key=key) for c, v in sorted(by_cat.items())}
+    # Category order is a seeded shuffle per mutant set (i.e. per program), not alphabetical: with a small n
+    # per program, a fixed order sampled only the first few categories everywhere (RESULTS.md, 6 Nov: only
+    # branch_swap/comparison/double/loop_bound were ever tested). Still deterministic for (seed, program).
+    salt = min((m.id for m in mutants), default="")
+    order = sorted(queues, key=lambda c: hashlib.sha256(f"{seed}:{salt}:{c}".encode()).hexdigest())
     out: list[Mutant] = []
     while len(out) < n and any(queues.values()):
-        for c in sorted(queues):
+        for c in order:
             if queues[c] and len(out) < n:
                 out.append(queues[c].pop(0))
     return out

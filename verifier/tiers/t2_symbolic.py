@@ -17,11 +17,13 @@ NOT_APPLICABLE with the exact reason):
 6. vacuity: the `reach` run must FAIL, and mutation sanity must kill most COBOL-semantic mutants of
    the candidate unit; otherwise a PASS is downgraded to ERROR.
 
-Python T2b (CrossHair) is in `t2_crosshair.py`; Go is NOT_APPLICABLE (no mature model checker).
+Python and Go have no reference emitter or model checker: their unit-level evidence is T1u against the
+validated COBOL interpreter (`t1u_model.py`); T2b is NOT_APPLICABLE for them (Python's labelled STUB).
 """
 
 from __future__ import annotations
 
+import dataclasses
 import random
 import re
 import shutil
@@ -62,7 +64,7 @@ from verifier.report.schema import (
     TierResult,
     ToolInfo,
 )
-from verifier.sandbox.docker_runner import Mount
+from verifier.sandbox.docker_runner import DockerRunner, Mount
 
 if TYPE_CHECKING:
     from verifier.pipeline import Pipeline, ProgramCtx
@@ -88,18 +90,12 @@ class ProgramT2b:
 # ---------------------------------------------------------------------------------------------
 def run_t2b(pl: Pipeline, pc: ProgramCtx) -> dict[str, TierResult]:
     paras = pc.selected_paragraphs
-    if pl.req.lang == "go":
-        return {p: TierResult.not_applicable("no mature model checker for Go (spec section 6, T2b.6)", METHOD)
-                for p in paras}
-    if pl.req.lang == "python":
-        from verifier.pipeline import optional
+    if pl.req.lang in ("python", "go"):
+        # no reference emitter / model checker for these targets: unit-level evidence is T1u against the
+        # validated COBOL interpreter (verifier/tiers/t1u_model.py); T2b stays NOT_APPLICABLE (Python: STUB)
+        from verifier.tiers.t1u_model import run_t1u_model
 
-        run_py = optional("verifier.tiers.t2_crosshair", "run_t2b_python")
-        if run_py is None:
-            return {p: TierResult(status=Status.NOT_APPLICABLE, stub=True, reason="Python T2b not implemented yet")
-                    for p in paras}
-        result: dict[str, TierResult] = run_py(pl, pc)
-        return result
+        return run_t1u_model(pl, pc)
     prog = pc.program
     start = time.monotonic()
     work = pl.req.out / "t2b" / prog.program_id
@@ -197,12 +193,12 @@ def _unit(pl: Pipeline, pc: ProgramCtx, pt: ProgramT2b, para: str) -> tuple[Tier
         return t1u, t1u_fail
     # ---- JBMC -----------------------------------------------------------------------------------
     fast = pl.req.mode == "fast"
-    k = max(pl.cfg.t2.unwind_fast if fast else pl.cfg.t2.unwind_full, ref.loop_bound + 2)
+    k = max(pl.cfg.t2.unwind_fast if fast else pl.cfg.t2.unwind_full, ref.loop_bound + 2, harness_loop_bound(slots))
     k = min(k, 64)
     tmo = pl.cfg.t2.checker_timeout_fast_s if fast else pl.cfg.t2.checker_timeout_s
     cp = _harness_cp(pt, uw)
     mounts = _mounts(pl)
-    eq = jbmc.run_jbmc(pl.runner, pt.work, cp, h.qualified_harness, h.check_function, unwind=k, timeout_s=tmo,
+    eq = jbmc.run_jbmc(_jbmc_runner(pl), pt.work, cp, h.qualified_harness, h.check_function, unwind=k, timeout_s=tmo,
                        tag=f"{slug}_check", extra_mounts=mounts)
     bound = "complete"
     commands = [eq.command]
@@ -222,8 +218,8 @@ def _unit(pl: Pipeline, pc: ProgramCtx, pt: ProgramT2b, para: str) -> tuple[Tier
     if eq.verdict != "PROVED":
         return t1u, TierResult.error(f"JBMC {eq.verdict}: {'; '.join(eq.errors)[:500]}", METHOD)
     # ---- vacuity ------------------------------------------------------------------------------------
-    reach = jbmc.run_jbmc(pl.runner, pt.work, cp, h.qualified_harness, h.reach_function, unwind=k, timeout_s=tmo,
-                          tag=f"{slug}_reach", extra_mounts=mounts)
+    reach = jbmc.run_jbmc(_jbmc_runner(pl), pt.work, cp, h.qualified_harness, h.reach_function, unwind=k, timeout_s=tmo,
+                          tag=f"{slug}_reach", extra_mounts=mounts, trace=False)  # verdict only (memory)
     reach_ok = reach.verdict in ("COUNTEREXAMPLE", "BOUND_INSUFFICIENT") and any(
         f.kind == "assertion" for f in reach.failed)
     vac: dict[str, Any] = {"reachability": "end of both units reachable" if reach_ok else f"FAILED ({reach.verdict})"}
@@ -252,6 +248,15 @@ def _unit(pl: Pipeline, pc: ProgramCtx, pt: ProgramT2b, para: str) -> tuple[Tier
 
 
 # ---------------------------------------------------------------------------------------------
+def _jbmc_runner(pl: Pipeline) -> DockerRunner:
+    """JBMC gets its own memory cap (t2.jbmc_memory_mb), larger than the default sandbox's: bit-blasted
+    harnesses with large alphanumeric state were killed at 3 GB (MERGE2 *-EXIT, LIMITATIONS.md)."""
+    mem = max(pl.runner.limits.memory_mb, pl.cfg.t2.jbmc_memory_mb)
+    if mem == pl.runner.limits.memory_mb:
+        return pl.runner
+    return DockerRunner(pl.runner.image, dataclasses.replace(pl.runner.limits, memory_mb=mem), pl.runner.docker)
+
+
 def _slots(pc: ProgramCtx, ref: EmittedRef) -> list[Slot]:
     res = pc.resolved
     assert res is not None and res.type_sym is not None
@@ -357,8 +362,22 @@ def _compile_harness(pl: Pipeline, pt: ProgramT2b, uw: Path, ref: EmittedRef, h:
 def _bounded(pl: Pipeline, work: Path, tag: str, cp: list[str], h: Harness, k: int, tmo: float,
              mounts: list[Mount]) -> jbmc.JbmcOutcome:
     """Bounded check: `--unwind k` without unwinding assertions (paths beyond k are cut)."""
-    return jbmc.run_jbmc(pl.runner, work, cp, h.qualified_harness, h.check_function, unwind=None, timeout_s=tmo,
-                         tag=tag, extra_mounts=mounts, extra_flags=["--unwind", str(k)])
+    return jbmc.run_jbmc(_jbmc_runner(pl), work, cp, h.qualified_harness, h.check_function, unwind=None, timeout_s=tmo,
+                         tag=tag, extra_mounts=mounts, extra_flags=bounded_flags(k))
+
+
+def harness_loop_bound(slots: list[Slot]) -> int:
+    """Unwinding the harness and reference need for their own constant loops: `pic(digits)` and
+    `RT.pow10(digits)` run `digits` iterations, so k must exceed the widest numeric field. With a smaller
+    k every path through them is cut, and a bounded run (no unwinding assertions) proves nothing (the
+    reachability check then rejects it)."""
+    return max((s.digits for s in slots if s.kind == "num"), default=0) + 2
+
+
+def bounded_flags(k: int) -> list[str]:
+    """JBMC 6.8 turns unwinding assertions on by default: a bounded run must switch them off explicitly,
+    otherwise it reports the same unwinding failure as the complete run (BOUND_INSUFFICIENT)."""
+    return ["--unwind", str(k), "--no-unwinding-assertions"]
 
 
 def _replay(pl: Pipeline, pt: ProgramT2b, uw: Path, h: Harness, lines: list[str]) -> str:
@@ -527,7 +546,7 @@ def _mutation_sanity(pl: Pipeline, pc: ProgramCtx, pt: ProgramT2b, uw: Path, h: 
             rows.append({"mutant": m.id, "result": "stillborn"})
             continue
         live += 1
-        out = jbmc.run_jbmc(pl.runner, pt.work, [f"/w/{rel}/cls", COBOLRT_JAR], h.qualified_harness,
+        out = jbmc.run_jbmc(_jbmc_runner(pl), pt.work, [f"/w/{rel}/cls", COBOLRT_JAR], h.qualified_harness,
                             h.check_function, unwind=k, timeout_s=min(tmo, 120), tag=f"{uw.name}_mut{i}",
                             extra_mounts=_mounts(pl))
         hit = out.verdict == "COUNTEREXAMPLE"

@@ -1,0 +1,1 @@
+{"file": "worker.cob", "program": "WORKER", "out_of_scope": [], "nondet": ["ACCEPT FROM TIME (line 44)", "FUNCTION RANDOM (line 45)"], "accepts": ["time"], "files": [], "callees": [], "call_problem": "CALL 'get_http_form' at worker.cob:27: program GET_HTTP_FORM is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)", "subprogram": false, "ir": true}

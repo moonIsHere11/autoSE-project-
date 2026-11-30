@@ -1,0 +1,4 @@
+# Staged benchmark sources must stay byte-exact as published (CRLF, missing final newlines, data files).
+* -text
+*.md text eol=lf
+_screening/** text eol=lf

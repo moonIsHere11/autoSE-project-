@@ -1,39 +1,64 @@
-# Results: COBOL → Java verifier
+# Results: COBOL → Java, Python, Go verifier
 
-*Run on 6 Nov 2026 (scope: Java only), `python -m tools.selftest --lang java --mutants 3 --mode full`,
-seed 1, on the 14-program seed corpus (101 paragraphs). The table between the markers is generated;
-the reading below is hand-written.*
+*Run on 29 Nov 2026, branch `nan-v2`, with `python -m tools.selftest --mutants 4 --seed 1`:*
+- *Java in full mode (all tiers);*
+- *Python and Go in fast mode (T0, T1, T2a, T1u; T3 is not run in fast mode and does not exist for them).*
+
+*Corpus: 14 COBOL programs (Java) and 6 of them (Python, Go). The per-language tables below are generated and
+copied verbatim; this reading is hand-written.*
+
+## Summary
+
+| | Java | Python | Go |
+|---|---|---|---|
+| Correct translations | 14 programs, 101 paragraphs | 6 programs, 39 paragraphs | 6 programs, 39 paragraphs |
+| **False positives** (any FAIL on a correct translation) | **0** | **0** | **0** |
+| Paragraphs accepted (correct translations) | 97 / 101 | 39 / 39 | 39 / 39 |
+| Paragraphs at level ≥ 2 (a proof: T2a exhaustive or T2b) | 18 | 16 | 16 |
+| T1u per-paragraph checks passing | 7 (vs emitted Java reference) | 12 (vs validated COBOL model) | 12 (vs validated COBOL model) |
+| T2b complete proofs (JBMC) | 3 | n/a | n/a |
+| T3 contract proofs | 16 paragraphs | not implemented | not applicable |
+| **Planted bugs caught** | **75% (41/55)** | **75% (18/24)** | **88% (21/24)** |
+| … of those that change behaviour* | **80% (41/51)** | **90% (18/20)** | **91% (21/23)** |
+| Bug types exercised | 9 of 10 (no padding sites in the Java corpus) | 9 of 10 | 10 of 10 |
+
+\* Some surviving mutants are **proven equivalent**: their program passed T2a, i.e. every possible input gave
+the same output as GnuCOBOL. They cannot be caught because they do not change behaviour:
+- Java: DIVREM ×2, TAXCALC, TEMPCONV;
+- Python: DIVREM ×2, TAXCALC, TEMPCONV;
+- Go: DIVREM.
+
+Several other survivors are very likely equivalent too, but not proven. For example, removing `% 1000` from
+`wsSum / 11`, where `wsSum` ≤ 999. They are counted as survivors.
 
 ## How to read it
 
-* **False positives: 0.** On all 14 correct Java translations no tier reported FAIL. Every program
-  passes T0 and T1 (265–408 generated inputs each, byte-identical to GnuCOBOL 3.2).
-* **Levels reached by correct paragraphs:** 101 units. All reach level ≥ 1 (T1). 18 reach level 2 or 3 (5 of them level 3):
-  * whole-program exhaustive proofs (T2a) on DIVREM, TAXCALC, TEMPCONV;
-  * complete JBMC proofs (T2b) on DIVREM/INVENTORY `SET-RETURN` and PAYROLL `SPLIT-HOURS`;
-  * T3 contract proofs on 7 programs.
-* **Not accepted although correct (8 units), never because of a FAIL:**
-  * MERGE2: 4 empty `*-EXIT` paragraphs; the T2b vacuity run was killed by the 3 GB memory cap.
-  * PAYROLL: 3 units with T3 TIMEOUT.
-  * INVENTORY: `VALIDATE-RECORD`, T3 ERROR "contradictory preconditions" (see LIMITATIONS.md).
-* **Planted bugs: 71% caught (29/41 live mutants), all by T1.** This is below the proposal's 90% target.
-  * Branch swaps 100%, comparison flips 86%, loop bounds 50%, `double` arithmetic 11%.
-  * 8 of the 12 survivors replace exact integer/BigDecimal arithmetic with `double` inside an
-    expression. T0 only flags `double` *fields*, not `double` intermediate arithmetic. For the small
-    PIC sizes in the corpus, doubles are exact (< 2^53), so several of these mutants are probably
-    behaviourally equivalent and undetectable by any tier. That has **not** been proven
-    mutant-by-mutant, so they are counted as survived.
-  * The other 4 (two comparison flips, two loop bounds) were not exercised by the generated inputs
-    (e.g. in helper code on paths the program never reaches) or are equivalent; not yet reviewed.
-* **Why T2b/T3 caught none of the mutants:** mutants are sampled at random over each program (3 per
-  program), and only 7/101 units are T2b-eligible and 18/101 T3-eligible. No sampled mutant landed
-  in an eligible unit. T2b's ability to catch a bug that T1 misses is shown separately by the e2e
-  test `tests/e2e/test_t2b_t3_e2e.py::test_t2b_refutes_a_planted_bug_with_a_concrete_counterexample`.
-* **Time:** about 30–240 s per program in full mode (T1 ≈ 31 s, T3 ≈ 37 s mean). The whole self-test
-  took 84 min.
+* **Zero false positives in every language.** No tier ever reported FAIL on a correct translation. Every
+  correct program passes T0 and T1, with 248–661 generated inputs per program, all byte-identical to GnuCOBOL 3.2.
+* **The 4 Java paragraphs not accepted** are MERGE2's empty `*-EXIT` paragraphs. Their T2b equivalence run
+  passes, but the vacuity check exceeds JBMC's 5 GB memory, so the proof is not reported (ERROR, never FAIL).
+* **Python and Go now have per-paragraph evidence (T1u).** Random PIC-domain states go through the candidate
+  method and through the COBOL interpreter (validated against GnuCOBOL first).
+  * In Python it caught 8 of the 24 planted bugs, one of them missed by T1.
+  * It also found a real COBOL-semantics gap in the INVENTORY translations, in all three languages (D27).
+* **Java T0 now catches decimal arithmetic done in `double`** (D24). That was the main group of survivors on
+  6 Nov; all 4 such mutants were caught this time.
+* **Previous run (6 Nov):** Java 0 false positives, 71% (29/41). The old sampler only ever drew 4 bug types (D25),
+  so the numbers are not directly comparable.
 
-<!-- selftest:begin -->
-_Generated by `make selftest` (mode `full`, tiers default, seed 1, 3 mutants/program, ungated: every tier runs on every mutant); total 5030.0 s._
+## Time
+
+Mean seconds per program on the correct translations, from the tables below.
+- Java (full mode): about 94 s.
+- Python and Go (fast mode): about 27 s and 33 s.
+
+All runs were on a 16-core, 7 GB WSL2 VM.
+
+## Java (full mode: T0, T1, T2a, T1u, T2b, T3)
+
+<!-- generated by tools.selftest, copied verbatim -->
+
+_Generated by `make selftest` (mode `full`, tiers default, seed 1, 4 mutants/program, ungated: every tier runs on every mutant); total 6825.4 s._
 
 ### java
 
@@ -41,66 +66,184 @@ _Generated by `make selftest` (mode `full`, tiers default, seed 1, 3 mutants/pro
 
 | program | T0 | T1 | T2 (T2a / T2b) | T3 | accepted units | levels | time (s) |
 |---|---|---|---|---|---|---|---|
-| acctpost | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | NOT_APPLICABLE | 6/6 | L1:6 | 62.44 |
-| binops | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | NOT_APPLICABLE | 5/5 | L1:5 | 42.41 |
-| checkdig | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | PASS | 6/6 | L1:6 | 90.74 |
-| digits | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | PASS | 10/10 | L1:10 | 107.53 |
-| divrem | PASS | PASS | PASS (PASS / PASS) | PASS | 7/7 | L2:4, L3:3 | 151.57 |
-| grades | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | PASS | 9/9 | L1:9 | 47.76 |
-| inventory | PASS | PASS | PASS (NOT_APPLICABLE / PASS) | ERROR | 7/8 | L1:7, L3:1 | 107.62 |
-| loancalc | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | NOT_APPLICABLE | 4/4 | L1:4 | 33.6 |
-| merge2 | PASS | PASS | ERROR (NOT_APPLICABLE / ERROR) | PASS | 9/13 | L1:13 | 123.76 |
-| payroll | PASS | PASS | PASS (NOT_APPLICABLE / PASS) | TIMEOUT | 11/14 | L1:13, L2:1 | 240.0 |
-| signfmt | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | PASS | 5/5 | L1:5 | 64.6 |
-| strmanip | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | NOT_APPLICABLE | 5/5 | L1:5 | 30.79 |
-| taxcalc | PASS | PASS | PASS (PASS / NOT_APPLICABLE) | PASS | 4/4 | L2:3, L3:1 | 67.1 |
-| tempconv | PASS | PASS | PASS (PASS / NOT_APPLICABLE) | NOT_APPLICABLE | 5/5 | L2:5 | 52.86 |
+| acctpost | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | NOT_APPLICABLE | 6/6 | L1:6 | 40.71 |
+| binops | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | NOT_APPLICABLE | 5/5 | L1:5 | 28.69 |
+| checkdig | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | PASS | 6/6 | L1:6 | 79.83 |
+| digits | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | PASS | 10/10 | L1:10 | 92.68 |
+| divrem | PASS | PASS | PASS (PASS / PASS) | PASS | 7/7 | L2:4, L3:3 | 157.69 |
+| grades | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | PASS | 9/9 | L1:9 | 57.9 |
+| inventory | PASS | PASS | PASS (NOT_APPLICABLE / PASS) | PASS | 8/8 | L1:7, L3:1 | 148.08 |
+| loancalc | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | NOT_APPLICABLE | 4/4 | L1:4 | 33.54 |
+| merge2 | PASS | PASS | ERROR (NOT_APPLICABLE / ERROR) | PASS | 9/13 | L1:13 | 201.7 |
+| payroll | PASS | PASS | PASS (NOT_APPLICABLE / PASS) | PASS | 14/14 | L1:13, L3:1 | 211.47 |
+| signfmt | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | PASS | 5/5 | L1:5 | 86.29 |
+| strmanip | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | NOT_APPLICABLE | 5/5 | L1:5 | 44.97 |
+| taxcalc | PASS | PASS | PASS (PASS / NOT_APPLICABLE) | PASS | 4/4 | L2:3, L3:1 | 91.46 |
+| tempconv | PASS | PASS | PASS (PASS / NOT_APPLICABLE) | NOT_APPLICABLE | 5/5 | L2:5 | 53.71 |
 
 **False positives: 0** (programs with any FAIL on the correct translation).
 
-**Planted bugs:** 42 mutants, 1 stillborn (do not compile; excluded), 41 live. **Caught overall: 71% (29/41).** Survivors accepted by the verifier (a wrong ACCEPT): 12.
+**Planted bugs:** 56 mutants, 1 stillborn (do not compile; excluded), 55 live. **Caught overall: 75% (41/55).** Survivors accepted by the verifier (a wrong ACCEPT): 14.
 
 | tier | catches (any) | first catching tier (as a gated run reports) |
 |---|---|---|
-| T0 | 0% (0/41) | 0 |
-| T1 | 71% (29/41) | 29 |
-| T2 | 10% (4/41) | 0 |
-| T2a | 10% (4/41) | 0 |
-| T2b | 0% (0/41) | 0 |
-| T3 | 0% (0/41) | 0 |
+| T0 | 7% (4/55) | 4 |
+| T1 | 67% (37/55) | 37 |
+| T2 | 13% (7/55) | 0 |
+| T2a | 13% (7/55) | 0 |
+| T2b | 0% (0/55) | 0 |
+| T3 | 0% (0/55) | 0 |
 
 | category | live | caught | rate |
 |---|---|---|---|
-| rounding (drop ROUNDED, or use HALF_EVEN instead) | 0 | 0 | n/a |
-| truncation (remove truncation, or use a wider field) | 0 | 0 | n/a |
-| sign (drop the sign (abs)) | 0 | 0 | n/a |
-| scale (shift the scale by one place) | 0 | 0 | n/a |
-| loop_bound (off-by-one in a loop bound) | 4 | 2 | 50% (2/4) |
-| comparison (flip a comparison) | 14 | 12 | 86% (12/14) |
+| rounding (drop ROUNDED, or use HALF_EVEN instead) | 3 | 2 | 67% (2/3) |
+| truncation (remove truncation, or use a wider field) | 6 | 2 | 33% (2/6) |
+| sign (drop the sign (abs)) | 4 | 3 | 75% (3/4) |
+| scale (shift the scale by one place) | 4 | 2 | 50% (2/4) |
+| loop_bound (off-by-one in a loop bound) | 11 | 8 | 73% (8/11) |
+| comparison (flip a comparison) | 7 | 7 | 100% (7/7) |
 | padding (pad on the wrong side) | 0 | 0 | n/a |
-| size_error (ignore ON SIZE ERROR) | 0 | 0 | n/a |
-| double (replace a decimal with double) | 9 | 1 | 11% (1/9) |
-| branch_swap (swap two branches) | 14 | 14 | 100% (14/14) |
+| size_error (ignore ON SIZE ERROR) | 8 | 5 | 62% (5/8) |
+| double (replace a decimal with double) | 4 | 4 | 100% (4/4) |
+| branch_swap (swap two branches) | 8 | 8 | 100% (8/8) |
 
-Time per tier (mean seconds per program, correct translations): T0 1.6, T1 31.4, T2 16.3, T2a 8.4, T2b 7.9, T3 36.5.
+Time per tier (mean seconds per program, correct translations): T0 1.5, T1 33.2, T2 23.6, T2a 9.8, T2b 13.8, T3 35.2.
 
-Units eligible for T2b: 7% (7/101); for T3: 18% (18/101) (eligible = status other than NOT_APPLICABLE/SKIPPED on the correct translation).
+Units eligible for T2b: 7% (7/101); for T3: 16% (16/101) (eligible = status other than NOT_APPLICABLE/SKIPPED on the correct translation).
 
 <details><summary>Surviving mutants (review: some are semantically equivalent)</summary>
 
-- `src/main/java/corpus/Acctpost.java:133` DOUBLE_ARITHMETIC: BigDecimal multiply done in double — **accepted**
-- `src/main/java/corpus/Binops.java:73` DOUBLE_ARITHMETIC: `(prod < 0 ? -1 : 1) * ((prod < 0 ? -prod : prod) % 1000000)` evaluated in double — **accepted**
+- `src/main/java/corpus/Acctpost.java:207` ROUNDING_HALF_EVEN: HALF_UP → HALF_EVEN — **accepted**
+- `src/main/java/corpus/Binops.java:155` LOOP_BOUND_OFF_BY_ONE: loop condition `<` → `<=` — **accepted**
+- `src/main/java/corpus/Checkdig.java:80` TRUNCATION_REMOVED: `(wsSum / 11) % 1000` → `(wsSum / 11)` (no high-order truncation) — **accepted**
 - `src/main/java/corpus/Digits.java:53` LOOP_BOUND_OFF_BY_ONE: loop condition `>` → `>=` — **accepted**
-- `src/main/java/corpus/Divrem.java:101` DOUBLE_ARITHMETIC: `wsDividend / wsDivisor` evaluated in double — **accepted**
-- `src/main/java/corpus/Grades.java:143` DOUBLE_ARITHMETIC: `s * wsWeight[(int) wsI - 1]` evaluated in double — **accepted**
-- `src/main/java/corpus/Inventory.java:129` DOUBLE_ARITHMETIC: `wsCost * (100 + wsDisc)` evaluated in double — **accepted**
-- `src/main/java/corpus/Payroll.java:210` DOUBLE_ARITHMETIC: `wsRegHours * wsRate` evaluated in double — **accepted**
-- `src/main/java/corpus/Signfmt.java:237` LOOP_BOUND_OFF_BY_ONE: loop condition `<` → `<=` — **accepted**
-- `src/main/java/corpus/Taxcalc.java:188` COMPARISON_FLIP: comparison `==` → `!=` — **accepted**
-- `src/main/java/corpus/Taxcalc.java:108` DOUBLE_ARITHMETIC: `n / wsIncome` evaluated in double — **accepted**
-- `src/main/java/corpus/Tempconv.java:211` COMPARISON_FLIP: comparison `==` → `!=` — **accepted**
-- `src/main/java/corpus/Tempconv.java:95` DOUBLE_ARITHMETIC: BigDecimal multiply done in double — **accepted**
+- `src/main/java/corpus/Divrem.java:104` TRUNCATION_REMOVED: `(wsQuot * wsDivisor + wsRem) % 1000` → `(wsQuot * wsDivisor + wsRem)` (no high-order truncation) — **accepted**
+- `src/main/java/corpus/Divrem.java:177` LOOP_BOUND_OFF_BY_ONE: loop condition `>=` → `>` — **accepted**
+- `src/main/java/corpus/Grades.java:177` SIZE_ERROR_IGNORED: overflow guard `(wsWeighted >= 900 && wsWeighted <= 1000)` never taken — **accepted**
+- `src/main/java/corpus/Inventory.java:177` SIGN_DROPPED: `-wsAmount` → `wsAmount` — **accepted**
+- `src/main/java/corpus/Loancalc.java:92` SCALE_SHIFT: `setScale(2…)` → `setScale(3…)` — **accepted**
+- `src/main/java/corpus/Payroll.java:254` SIZE_ERROR_IGNORED: overflow guard `(net > 99999999L || net < -99999999L)` never taken — **accepted**
+- `src/main/java/corpus/Signfmt.java:113` SIZE_ERROR_IGNORED: overflow guard `(total > 999999 || total < -999999)` never taken — **accepted**
+- `src/main/java/corpus/Strmanip.java:94` TRUNCATION_REMOVED: `(wsTotalVowels + wsVowels) % 1000` → `(wsTotalVowels + wsVowels)` (no high-order truncation) — **accepted**
+- `src/main/java/corpus/Taxcalc.java:93` TRUNCATION_WIDER: modulus 10000000 → 100000000 (wider field) — **accepted**
+- `src/main/java/corpus/Tempconv.java:30` SCALE_SHIFT: `setScale(1…)` → `setScale(2…)` — **accepted**
 
 </details>
 
-<!-- selftest:end -->
+## Python (fast mode: T0, T1, T2a, T1u)
+
+<!-- generated by tools.selftest, copied verbatim -->
+
+_Generated by `make selftest` (mode `fast`, tiers default, seed 1, 4 mutants/program, ungated: every tier runs on every mutant); total 926.6 s._
+
+### python
+
+**Correct translations (false positives must be 0):**
+
+| program | T0 | T1 | T2 (T2a / T2b) | T3 | accepted units | levels | time (s) |
+|---|---|---|---|---|---|---|---|
+| checkdig | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | SKIPPED | 6/6 | L1:6 | 8.5 |
+| divrem | PASS | PASS | PASS (PASS / NOT_APPLICABLE) | SKIPPED | 7/7 | L2:7 | 47.58 |
+| grades | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | SKIPPED | 9/9 | L1:9 | 13.61 |
+| inventory | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | SKIPPED | 8/8 | L1:8 | 16.83 |
+| taxcalc | PASS | PASS | PASS (PASS / NOT_APPLICABLE) | SKIPPED | 4/4 | L2:4 | 37.58 |
+| tempconv | PASS | PASS | PASS (PASS / NOT_APPLICABLE) | SKIPPED | 5/5 | L2:5 | 42.85 |
+
+**False positives: 0** (programs with any FAIL on the correct translation).
+
+**Planted bugs:** 24 mutants, 0 stillborn (do not compile; excluded), 24 live. **Caught overall: 75% (18/24).** Survivors accepted by the verifier (a wrong ACCEPT): 6.
+
+| tier | catches (any) | first catching tier (as a gated run reports) |
+|---|---|---|
+| T0 | 4% (1/24) | 1 |
+| T1 | 67% (16/24) | 16 |
+| T2 | 46% (11/24) | 0 |
+| T2a | 29% (7/24) | 0 |
+| T2b | 33% (8/24) | 1 |
+| T3 | 0% (0/24) | 0 |
+
+| category | live | caught | rate |
+|---|---|---|---|
+| rounding (drop ROUNDED, or use HALF_EVEN instead) | 2 | 2 | 100% (2/2) |
+| truncation (remove truncation, or use a wider field) | 5 | 1 | 20% (1/5) |
+| sign (drop the sign (abs)) | 2 | 1 | 50% (1/2) |
+| scale (shift the scale by one place) | 3 | 2 | 67% (2/3) |
+| loop_bound (off-by-one in a loop bound) | 2 | 2 | 100% (2/2) |
+| comparison (flip a comparison) | 1 | 1 | 100% (1/1) |
+| padding (pad on the wrong side) | 3 | 3 | 100% (3/3) |
+| size_error (ignore ON SIZE ERROR) | 0 | 0 | n/a |
+| double (replace a decimal with double) | 1 | 1 | 100% (1/1) |
+| branch_swap (swap two branches) | 5 | 5 | 100% (5/5) |
+
+Time per tier (mean seconds per program, correct translations): T0 1.9, T1 6.1, T2 18.5, T2a 16.5, T2b 2.0.
+
+Units eligible for T2b: 0% (0/39); for T3: 0% (0/39) (eligible = status other than NOT_APPLICABLE/SKIPPED on the correct translation).
+
+<details><summary>Surviving mutants (review: some are semantically equivalent)</summary>
+
+- `checkdig.py:80` TRUNCATION_REMOVED: `(self.ws_sum + self.ws_digit * self.ws_weight) % 1000` → `(self.ws_sum + self.ws_digit * self.ws_weight)` — **accepted**
+- `calc/divrem.py:111` TRUNCATION_WIDER: modulus 100 → 1000 — **accepted**
+- `calc/cobolsem.py:58` SIGN_DROPPED: `-int_digits` → `int_digits` — **accepted**
+- `grades.py:174` TRUNCATION_WIDER: modulus 10000 → 100000 — **accepted**
+- `taxcalc.py:85` TRUNCATION_REMOVED: `(ws_tax + ws_surcharge) % 10000000` → `(ws_tax + ws_surcharge)` — **accepted**
+- `tempconv.py:101` SCALE_SHIFT: scale factor 10 → 100 — **accepted**
+
+</details>
+
+## Go (fast mode: T0, T1, T2a, T1u)
+
+<!-- generated by tools.selftest, copied verbatim -->
+
+_Generated by `make selftest` (mode `fast`, tiers default, seed 1, 4 mutants/program, ungated: every tier runs on every mutant); total 1143.6 s._
+
+### go
+
+**Correct translations (false positives must be 0):**
+
+| program | T0 | T1 | T2 (T2a / T2b) | T3 | accepted units | levels | time (s) |
+|---|---|---|---|---|---|---|---|
+| checkdig | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | SKIPPED | 6/6 | L1:6 | 23.34 |
+| divrem | PASS | PASS | PASS (PASS / NOT_APPLICABLE) | SKIPPED | 7/7 | L2:7 | 59.15 |
+| grades | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | SKIPPED | 9/9 | L1:9 | 20.62 |
+| inventory | PASS | PASS | NOT_APPLICABLE (NOT_APPLICABLE / NOT_APPLICABLE) | SKIPPED | 8/8 | L1:8 | 29.95 |
+| taxcalc | PASS | PASS | PASS (PASS / NOT_APPLICABLE) | SKIPPED | 4/4 | L2:4 | 34.52 |
+| tempconv | PASS | PASS | PASS (PASS / NOT_APPLICABLE) | SKIPPED | 5/5 | L2:5 | 37.7 |
+
+**False positives: 0** (programs with any FAIL on the correct translation).
+
+**Planted bugs:** 24 mutants, 0 stillborn (do not compile; excluded), 24 live. **Caught overall: 88% (21/24).** Survivors accepted by the verifier (a wrong ACCEPT): 3.
+
+| tier | catches (any) | first catching tier (as a gated run reports) |
+|---|---|---|
+| T0 | 4% (1/24) | 1 |
+| T1 | 83% (20/24) | 20 |
+| T2 | 50% (12/24) | 0 |
+| T2a | 42% (10/24) | 0 |
+| T2b | 25% (6/24) | 0 |
+| T3 | 0% (0/24) | 0 |
+
+| category | live | caught | rate |
+|---|---|---|---|
+| rounding (drop ROUNDED, or use HALF_EVEN instead) | 1 | 1 | 100% (1/1) |
+| truncation (remove truncation, or use a wider field) | 1 | 0 | 0% (0/1) |
+| sign (drop the sign (abs)) | 2 | 1 | 50% (1/2) |
+| scale (shift the scale by one place) | 3 | 3 | 100% (3/3) |
+| loop_bound (off-by-one in a loop bound) | 4 | 3 | 75% (3/4) |
+| comparison (flip a comparison) | 4 | 4 | 100% (4/4) |
+| padding (pad on the wrong side) | 1 | 1 | 100% (1/1) |
+| size_error (ignore ON SIZE ERROR) | 2 | 2 | 100% (2/2) |
+| double (replace a decimal with double) | 1 | 1 | 100% (1/1) |
+| branch_swap (swap two branches) | 5 | 5 | 100% (5/5) |
+
+Time per tier (mean seconds per program, correct translations): T0 10.8, T1 3.6, T2 18.7, T2a 9.0, T2b 9.6.
+
+Units eligible for T2b: 0% (0/39); for T3: 0% (0/39) (eligible = status other than NOT_APPLICABLE/SKIPPED on the correct translation).
+
+<details><summary>Surviving mutants (review: some are semantically equivalent)</summary>
+
+- `checkdig/helpers.go:20` SIGN_DROPPED: `-v` → `v` — **accepted**
+- `checkdig/main.go:44` TRUNCATION_REMOVED: `(p.WsAcctNo + 1) % 10` → `(p.WsAcctNo + 1)` — **accepted**
+- `divrem/helpers.go:87` LOOP_BOUND_OFF_BY_ONE: loop condition `>` → `>=` — **accepted**
+
+</details>
+

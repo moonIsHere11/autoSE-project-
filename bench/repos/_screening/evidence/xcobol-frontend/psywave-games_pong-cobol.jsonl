@@ -1,0 +1,1 @@
+{"file": "game.cbl", "program": "PONG0001", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": "CALL 'InitWindow' at game.cbl:83: program INITWINDOW is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)", "subprogram": false, "ir": true}

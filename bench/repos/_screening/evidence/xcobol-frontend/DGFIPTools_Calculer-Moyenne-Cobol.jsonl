@@ -1,0 +1,2 @@
+{"file": "eleve.cob", "program": "ELEVE", "out_of_scope": ["uses indexed files"], "nondet": [], "accepts": ["stdin(loop)"], "files": ["NOTES:INPUT/OUTPUT:LINE SEQUENTIAL", "NIDX:I-O/INPUT/OUTPUT:INDEXED"], "callees": ["FORMAT-NUMBER"], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "format-number.cob", "program": "FORMAT-NUMBER", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
