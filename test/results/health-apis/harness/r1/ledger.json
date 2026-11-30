@@ -1,0 +1,1291 @@
+{
+  "kb_version": "f33e308c508cc7490f5a796e2894a2036c9433841ba31354c9d081647aa03301",
+  "totals": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 0,
+    "unchecked": 0
+  },
+  "lanes": {
+    "verified": {
+      "packages": 0,
+      "merged": 0
+    },
+    "tests": {
+      "packages": 29,
+      "merged": 25
+    }
+  },
+  "packages": {
+    "WP-HCAPDB01": {
+      "status": "merged",
+      "programs": [
+        "HCAPDB01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "0182647f962090ea34fe8e2c205f8bdb2cebcb17",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 62760,
+        "tokens_out": 24813
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Hcapdb01Ports.java (Db with insertPatient/identityValLocal, Cics with commarea/eib fields/abend/askTime/formatTime/link/returnTask, AbendException, Env) and src/test/java/app/db2/Hcapdb01Test.java with six cases: successful insert with field widths and identity-to-CA-PATIENT-ID, short commarea (17 bytes) returns RC 98 with no SQL, no commarea abends HCCA after one error LINK, SQLCODE -803 and +100 both give RC 90 with two HCAZERRS LINKs and the input patient id kept, and a 9-digit identity zero-filled to 10 digits. check_tests exits 0. Expected values come from reading HCAPDB01.cbl and HCCMAREA.cpy; the Check.test Runnable wrapper is an adaptation to the testkit API.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 96174,
+          "tokens_out": 31454
+        },
+        "files": [
+          "src/main/java/app/db2/Hcapdb01Ports.java",
+          "src/test/java/app/db2/Hcapdb01Test.java"
+        ]
+      }
+    },
+    "WP-HCAPDB02": {
+      "status": "merged",
+      "programs": [
+        "HCAPDB02"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "a0ce93ae04fbee862efad40bdafd279c042bed5a",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 70889,
+        "tokens_out": 28223
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote Hcapdb02Ports.java (Db.insertUser returning SQLCODE; Cics for EIB fields, ABEND, RETURN, ASKTIME/FORMATTIME, LINK; Env holder) and Hcapdb02Test.java with six Check.test cases covering the main path, short commarea (RC 98), SQLCODE -803 and +100 (RC 90, two HCAZERRS links), 10-digit patient id truncation to 9 digits, and no commarea (single link, ABEND HCCA, no insert). Offsets are CA-USERID at 188 and PATIENT-ID at 8, derived from the copybook. check_tests compiles with exit 0.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 121982,
+          "tokens_out": 26185
+        },
+        "files": [
+          "src/main/java/app/db2/Hcapdb02Ports.java",
+          "src/test/java/app/db2/Hcapdb02Test.java"
+        ]
+      }
+    },
+    "WP-HCATDB01": {
+      "status": "merged",
+      "programs": [
+        "HCATDB01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "8c8a937af555e74e8832ee0bcb8a86a021cb022a",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 102285,
+        "tokens_out": 31760
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-HCATDB01 contract and tests written. Ports file src/main/java/app/db2/Hcatdb01Ports.java defines Db.insertThreshold (SQLCODE), Cics (EIBCALEN, DFHCOMMAREA storage, EIBTRNID/EIBTRMID/EIBTASKN, ABEND, LINK, ASKTIME, FORMATTIME, RETURN), Abended, and Env. Test file src/test/java/app/db2/Hcatdb01Test.java has six cases: main insert path with RC 00, exactly-18-byte commarea accepted, 17-byte commarea gives RC 98 with no DB write, no commarea writes an error and abends HCCA, SQL error gives RC 90 with two error LINKs and no patient-id change, and patient id truncation to the low 9 digits for DB2. check_tests exits 0 against the API stub.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 86128,
+          "tokens_out": 35610
+        },
+        "files": [
+          "src/main/java/app/db2/Hcatdb01Ports.java",
+          "src/test/java/app/db2/Hcatdb01Test.java"
+        ]
+      }
+    },
+    "WP-HCAVDB01": {
+      "status": "merged",
+      "programs": [
+        "HCAVDB01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "09776caad6d281c0036195d7e90575b6c8bbb0d6",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 91874,
+        "tokens_out": 28745
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Hcavdb01Ports.java (Db with insertBloodPressure/insertHeartRate returning SQLCODE; Cics with eibtrnid/eibtrmid/eibtaskn/eibcalen/commarea/askTime/formatTime/link/abend/returnTransaction; ReturnSignal and AbendSignal; Env) and src/test/java/app/db2/Hcavdb01Test.java with seven black-box cases: both inserts succeed, BP insert fails (RC 90, heart rate skipped), HR insert fails (RC 90), positive SQLCODE treated as error, commarea shorter than 18 bytes (RC 98), no commarea (HCAZERRS link then ABEND HCCA), and field mapping to DB2 host variables. check_tests passes against the stub.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 72422,
+          "tokens_out": 31426
+        },
+        "files": [
+          "src/main/java/app/db2/Hcavdb01Ports.java",
+          "src/test/java/app/db2/Hcavdb01Test.java"
+        ]
+      }
+    },
+    "WP-HCIPDB01": {
+      "status": "merged",
+      "programs": [
+        "HCIPDB01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "786582bbb42f2d6acc30fae4d91d6a61732fa602",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 87099,
+        "tokens_out": 24239
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote Hcipdb01Ports.java (Db, Cics, PatientRow, FormattedTime, AbendException, Env) and Hcipdb01Test.java with 9 cases derived from HCIPDB01.cbl: found, SQLCODE 100, -913, other SQLCODE (RC 90, two HCAZERRS links, 87/99-byte messages), short commarea (RC 98), 18-byte boundary, no commarea (HCCA abend after one error link), patient id truncation to S9(9), and a 50-byte commarea link padded to 90 bytes. check_tests exits 0 against the stub; expected values were derived from the COBOL, not from any Java.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 58989,
+          "tokens_out": 28492
+        },
+        "files": [
+          "src/main/java/app/db2/Hcipdb01Ports.java",
+          "src/test/java/app/db2/Hcipdb01Test.java"
+        ]
+      }
+    },
+    "WP-HCITDB01": {
+      "status": "merged",
+      "programs": [
+        "HCITDB01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "5f9939366c45d0fb6a06360cc41c12710167996e",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 65670,
+        "tokens_out": 22998
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Hcitdb01Ports.java (Db.selectThreshold for the EXEC SQL SELECT, Cics with eib/commarea/askTime/formatTime/link/abend/returnTask, and an Env holder) and src/test/java/app/db2/Hcitdb01Test.java with six Check.test cases: SQLCODE 0 success, SQLCODE 100 not found (01), SQLCODE -913 (01, no log), other SQLCODE -904 (90, two HCAZERRS LINKs with the 87- and 99-byte layouts), EIBCALEN 0 (HCCA ABEND after one LINK), and commarea shorter than 18 bytes (98, no DB2 call). check_tests exits 0.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 80902,
+          "tokens_out": 22091
+        },
+        "files": [
+          "src/main/java/app/db2/Hcitdb01Ports.java",
+          "src/test/java/app/db2/Hcitdb01Test.java"
+        ]
+      }
+    },
+    "WP-HCIVDB01": {
+      "status": "merged",
+      "programs": [
+        "HCIVDB01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "e6ffc8734957246076c14746ac1b9eae8611b63f",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 71895,
+        "tokens_out": 39156
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Hcivdb01Ports.java (Db with selectBloodPressure/selectHeartRate returning SelectResult(sqlcode, value), Cics port, AbendException, Env) and src/test/java/app/db2/Hcivdb01Test.java with eight cases derived from HCIVDB01.cbl and copylib/HCCMAREA.cpy offsets: no commarea (ABEND HCCA, one LINK, 87-byte error message), short commarea (RC 98, no SQL), both found, BP not found (RC 01 overwritten by HR 00), HR -913 (RC 01), BP SQL error (RC 90, RETURN before HR), HR SQL error (RC 90), and visit time with a tenth-of-second digit (no .0 fill). check_tests reports exit=0.",
+        "cases": 8,
+        "usage": {
+          "tokens_in": 126824,
+          "tokens_out": 52548
+        },
+        "files": [
+          "src/main/java/app/db2/Hcivdb01Ports.java",
+          "src/test/java/app/db2/Hcivdb01Test.java"
+        ]
+      }
+    },
+    "WP-HCMADB01": {
+      "status": "merged",
+      "programs": [
+        "HCMADB01"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "e55c379031a53a8a7ffbe87f395d5ef3e6359ec5",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 71202,
+        "tokens_out": 26218
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-HCMADB01 contract written: src/main/java/app/db2/Hcmadb01Ports.java (Db, Cics, Abend, FormattedTime, Env) and src/test/java/app/db2/Hcmadb01Test.java with 8 cases covering the main insert path with identity, the commarea-shorter-than-18 branch (98), the no-commarea ABEND HCCA path, the SQL error branch (90, error logged via two HCAZERRS links, no identity call, prescription id untouched), identity-to-10-digit prescription id, patient id truncation to S9(9) COMP, and overwrite of a stale return code with 00. Expected values derived from HCMADB01.cbl, HCCMAREA, HCERRSWS and HCERRSPD. check_tests passed (exit 0).",
+        "cases": 8,
+        "usage": {
+          "tokens_in": 118329,
+          "tokens_out": 31071
+        },
+        "files": [
+          "src/main/java/app/db2/Hcmadb01Ports.java",
+          "src/test/java/app/db2/Hcmadb01Test.java"
+        ]
+      }
+    },
+    "WP-HCMADB02": {
+      "status": "merged",
+      "programs": [
+        "HCMADB02"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "8ebdf2486349d164c2b20937808c2a85e3b349c5",
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 115363,
+        "tokens_out": 38834
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Hcmadb02Ports.java (Cics and Db ports, CicsAbend, Env) and src/test/java/app/db2/Hcmadb02Test.java with 10 cases covering frequencies 1-4 and unknown frequency, leap-year date range, end-before-start, short commarea (RC 98), missing commarea (error LINK of 87 bytes then ABEND HCCA), SQL failure (RC 90, error LINKs of 87 and 99, loop stops), and ten-digit id truncation to S9(9). Expected values derived from HCMADB02.cbl, HCCMAREA.cpy and HCERRSWS.cpy offsets and lengths. check_tests exit=0.",
+        "cases": 10,
+        "usage": {
+          "tokens_in": 191241,
+          "tokens_out": 36766
+        },
+        "files": [
+          "src/main/java/app/db2/Hcmadb02Ports.java",
+          "src/test/java/app/db2/Hcmadb02Test.java"
+        ]
+      }
+    },
+    "WP-HCAZMENU": {
+      "status": "merged",
+      "programs": [
+        "HCAZMENU"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "c0c0ec918c2162aeb8cb9b9b7f372cdf2bf0da49",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 105881,
+        "tokens_out": 20294
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote the HcazmenuPorts contract (Cics port with one method per EXEC CICS command used, plus Env) and HcazmenuTest with seven black-box cases: first-entry menu display, first-entry invalid option, options 1-8 routing, invalid/blank option redisplay with cursor, PF3 ending, CLEAR redraw, and MAPFAIL ending. Expected values were derived from HCZMENUI/HCZMENUO offsets (68-byte map, input at 15, message at 19 for 49 bytes, cursor -1 at bytes 12-13) and the HCCMAREA layout (32500-byte COMM-AREA, return code '00', patient id zeros). check_tests exits 0.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 145538,
+          "tokens_out": 39016
+        },
+        "files": [
+          "src/main/java/app/endit/HcazmenuPorts.java",
+          "src/test/java/app/endit/HcazmenuTest.java"
+        ]
+      }
+    },
+    "WP-HCIMDB01": {
+      "status": "failed",
+      "programs": [
+        "HCIMDB01"
+      ],
+      "module": "m03",
+      "wave": 1,
+      "reason": "max_steps after 1 submission(s)",
+      "attempts": 1,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS"
+    },
+    "WP-HCAZERRS": {
+      "status": "merged",
+      "programs": [
+        "HCAZERRS"
+      ],
+      "module": "m04",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "14997a73e0cbc3f5c8f3775070b57140bfeb94bd",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 40644,
+        "tokens_out": 16951
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote HcazerrsPorts.java (Cics port with one method per EXEC CICS command, plus DFHCOMMAREA/EIBCALEN accessors, and an Env holder) and HcazerrsTest.java with 6 cases: invoked path (CSMT and TS writes of EIBCALEN+5 bytes, no SEND, one return), receive path (RECEIVE max 80, writes the received-length bytes, SEND TEXT of one space), invoked with EIBCALEN 0 (5-byte header only), receive with zero bytes (length goes -5 then 0, empty record), S9(4) COMP overflow on ADD (9997+5 truncated to 2), and ignored non-zero RESP from WRITEQ TD. Expected values were derived from the COBOL source and check_tests reports exit=0.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 71652,
+          "tokens_out": 28595
+        },
+        "files": [
+          "src/main/java/app/util/HcazerrsPorts.java",
+          "src/test/java/app/util/HcazerrsTest.java"
+        ]
+      }
+    },
+    "WP-LGUCUS01": {
+      "status": "merged",
+      "programs": [
+        "LGUCUS01"
+      ],
+      "module": "m05",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "6c73aae7e8d770a1355f449164d6c47aad4cc4c3",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 94074,
+        "tokens_out": 16745
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-LGUCUS01 QA contract written: Lgucus01Ports.java (Cics port with EIB, ASKTIME, FORMATTIME, LINK, ABEND, RETURN; TaskAbend; Env) and Lgucus01Test.java with 5 cases (no commarea -> LGSTSQ message and LGCA abend; unknown request id -> RC 99 with no LINK; lowercase request id -> RC 99; valid request -> LINK LGUCDB01 LENGTH 32500 with RC 00; callee-updated RC returned). check_tests compiles. Caveat: LGCMAREA.cpy is unreadable, so the commarea offsets used (CA-REQUEST-ID at 0, CA-RETURN-CODE at 6) are taken from copylib/HCCMAREA.cpy and must be confirmed against LGCMAREA before the engineer relies on them. CA-CUSTOMER-NUM and CA-NUM-POLICIES offsets are not asserted.",
+        "cases": 5,
+        "usage": {
+          "tokens_in": 113815,
+          "tokens_out": 20549
+        },
+        "files": [
+          "src/main/java/app/lgucus01/Lgucus01Ports.java",
+          "src/test/java/app/lgucus01/Lgucus01Test.java"
+        ]
+      }
+    },
+    "WP-HCMABA01": {
+      "status": "merged",
+      "programs": [
+        "HCMABA01"
+      ],
+      "module": "m01",
+      "wave": 2,
+      "reason": "",
+      "attempts": 1,
+      "commit": "7c34d816a73693e2ead6bd5be532b9e92b9248b9",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 189314,
+        "tokens_out": 29505
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Hcmaba01Ports.java (Cics port with abend/returnTask/askTime/formatTime/link, FormattedTime, Abend, Env) and src/test/java/app/db2/Hcmaba01Test.java with 7 Check.test cases: no-commarea error message plus ABEND HCCA (87-byte message, EM-DATE/EM-TIME truncation), EIBCALEN 10 and 17 returning RC 98 with no LINK, exact 18 linking HCMADB01 then HCMADB02 with LENGTH 32500 and RC 00, HCMADB01 RC 90 stopping the chain, HCMADB02 RC 98 returned, and the commarea shared between both links. check_tests reports exit=0 against the stub. Not covered: the ADD WS-CA-HEADER-LEN overflow in WS-REQUIRED-CA-LEN and the WRITE-ERROR-MESSAGE path with a 10-byte commarea.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 124536,
+          "tokens_out": 34613
+        },
+        "files": [
+          "src/main/java/app/db2/Hcmaba01Ports.java",
+          "src/test/java/app/db2/Hcmaba01Test.java"
+        ]
+      }
+    },
+    "WP-HCP1BA01": {
+      "status": "merged",
+      "programs": [
+        "HCP1BA01"
+      ],
+      "module": "m01",
+      "wave": 2,
+      "reason": "",
+      "attempts": 1,
+      "commit": "550e99a639d31640d6fd6d5f3067e6747e8c0a32",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 479562,
+        "tokens_out": 59995
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-HCP1BA01 contract and tests written. Ports file src/main/java/app/db2/Hcp1ba01Ports.java defines the Cics port (EIBCALEN, EIBTRNID/TRMID/TASKN, commarea, ASKTIME, FORMATTIME, LINK, ABEND, RETURN), a TaskEnd exception for ABEND/RETURN, and Env. Test file src/test/java/app/db2/Hcp1ba01Test.java has 6 cases: no commarea (HCAZERRS link then ABEND HCCA), 17-byte commarea returning 98 without LINK, 18-byte boundary linking both callees with RC 00, full commarea with a stale 55 reset to 00, HCAPDB01 failure giving 90 without HCAPDB02, and HCAPDB02 failure giving 90. check_tests exits 0. Known gap: the error-message layout (EM-DATE/EM-TIME truncation) is not asserted because the Ports file does not expose the HCAZERRS payload, and the earlier expectations for it were dropped as unverified.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 217469,
+          "tokens_out": 34875
+        },
+        "files": [
+          "src/main/java/app/db2/Hcp1ba01Ports.java",
+          "src/test/java/app/db2/Hcp1ba01Test.java"
+        ]
+      }
+    },
+    "WP-HCT1BA01": {
+      "status": "merged",
+      "programs": [
+        "HCT1BA01"
+      ],
+      "module": "m01",
+      "wave": 2,
+      "reason": "",
+      "attempts": 1,
+      "commit": "b5239c6fdc73a73858d8b16d309b99352dfefbef",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 144805,
+        "tokens_out": 39550
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Hct1ba01Ports.java (Cics port with eibcalen, commarea, eibtrnid, eibtrmid, eibtaskn, abend, link(program, commarea, length), askTime, formatTime, returnTx; Abended exception; Env holding cics) and src/test/java/app/db2/Hct1ba01Test.java with five cases: no commarea (HCAZERRS link of 87-byte ERROR-MSG with date/time truncation, then ABEND HCCA); commarea shorter than 18 bytes (CA-RETURN-CODE 98, one RETURN, no LINK); exactly 18 bytes (LINK HCATDB01 with LENGTH 32500, callee code 55 returned); main path (CA-RETURN-CODE '00' before LINK, result returned); callee code 99 returned unchanged. check_tests exit=0. The second-run carry-over case was dropped because its expected value is not derivable from the source. Not covered: the second HCAZERRS link (unreachable from this program), and the fall-through hazards, which have no observable behaviour in these paths.",
+        "cases": 5,
+        "usage": {
+          "tokens_in": 124637,
+          "tokens_out": 47106
+        },
+        "files": [
+          "src/main/java/app/db2/Hct1ba01Ports.java",
+          "src/test/java/app/db2/Hct1ba01Test.java"
+        ]
+      }
+    },
+    "WP-HCT1BI01": {
+      "status": "merged",
+      "programs": [
+        "HCT1BI01"
+      ],
+      "module": "m01",
+      "wave": 2,
+      "reason": "",
+      "attempts": 1,
+      "commit": "95b4c80192a22229ee8840d22f537605a3f1b3b0",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 124375,
+        "tokens_out": 25784
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-HCT1BI01 QA done. Wrote src/main/java/app/db2/Hct1bi01Ports.java (Cics port with eib, commarea, askTime, formatTime, link, abend, returnTask; Eib and FormattedTime records; Env holder) and src/test/java/app/db2/Hct1bi01Test.java with six cases: no commarea (87-byte HCAZERRS error message truncated from X(10)/X(8) dates, ABEND HCCA, no RETURN), 10-byte and 17-byte commareas (RC 98 with RETURN and no LINK), exactly 18 bytes (LINK HCITDB01, RETURN with RC 00), and 48-byte commareas with the patient found (threshold written by the callee) and not found (threshold bytes unchanged). check_tests exits 0. Not covered: the ON SIZE ERROR overflow on WS-REQUIRED-CA-LEN, the numeric-to-alphanumeric move of CA-PATIENT-ID, and the 91-byte-or-more HCAZERRS second link.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 122803,
+          "tokens_out": 35775
+        },
+        "files": [
+          "src/main/java/app/db2/Hct1bi01Ports.java",
+          "src/test/java/app/db2/Hct1bi01Test.java"
+        ]
+      }
+    },
+    "WP-HCV1BA01": {
+      "status": "merged",
+      "programs": [
+        "HCV1BA01"
+      ],
+      "module": "m01",
+      "wave": 2,
+      "reason": "",
+      "attempts": 1,
+      "commit": "8869cbefc9ae0bb08edbafb58a1f03dc13033ab5",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 196599,
+        "tokens_out": 33012
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Hcv1ba01Ports.java (AbendSignal, Formatted record, Cics port with EIB accessors, ASKTIME, FORMATTIME, LINK, ABEND, RETURN, and Env) and src/test/java/app/db2/Hcv1ba01Test.java with 7 cases: no commarea (HCAZERRS link of 87 bytes with the date/time truncation, then ABEND HCCA); date/time truncation to 8 and 6 characters; 32500-byte commarea (RC 00 to callee, LINK HCAVDB01 length 32500, RETURN); callee SQL error RC 90 returned without retry; 10-byte and 17-byte commarea (RC 98, RETURN without LINK); exactly 18 bytes (not short). Expected values were derived from the COBOL and copybooks. check_tests exit=0.",
+        "cases": 7,
+        "usage": {
+          "tokens_in": 113944,
+          "tokens_out": 34967
+        },
+        "files": [
+          "src/main/java/app/db2/Hcv1ba01Ports.java",
+          "src/test/java/app/db2/Hcv1ba01Test.java"
+        ]
+      }
+    },
+    "WP-HCV1BI01": {
+      "status": "merged",
+      "programs": [
+        "HCV1BI01"
+      ],
+      "module": "m01",
+      "wave": 2,
+      "reason": "",
+      "attempts": 1,
+      "commit": "aba490b2667cfb0a72521e1124e87b47d1fd6029",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 224038,
+        "tokens_out": 134009
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/db2/Hcv1bi01Ports.java (Cics port with EIBCALEN, commarea, EIB fields, ABSTIME/FORMATTIME, LINK, ABEND, RETURN; nested Env and Linked) and src/test/java/app/db2/Hcv1bi01Test.java. Six Check.test cases derived from HCV1BI01.cbl, HCERRSWS.cpy and HCCMAREA.cpy: no-commarea error message with 8/6-char truncation of date and time, ABEND HCCA and no RETURN; the 1-byte and 17-byte short-commarea paths (RETURN, no LINK); the 18-byte threshold path (LINK HCIVDB01 with LENGTH 32500); and the 100-byte path (CA-RETURN-CODE 00, one RETURN). check_tests exits 0. Not covered: the G-OVERFLOW ADD into WS-REQUIRED-CA-LEN, the CA-PATIENT-ID to EM-PATNUM move, and the '98' return code value. The Ports file was not re-read after writing, so the engineer should check it against the test's use of Env(cics) and Linked.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 127374,
+          "tokens_out": 32397
+        },
+        "files": [
+          "src/main/java/app/db2/Hcv1bi01Ports.java",
+          "src/test/java/app/db2/Hcv1bi01Test.java"
+        ]
+      }
+    },
+    "WP-HCM1BI01": {
+      "status": "blocked",
+      "programs": [
+        "HCM1BI01"
+      ],
+      "module": "m03",
+      "wave": 2,
+      "reason": "callee package(s) not merged: WP-HCIMDB01",
+      "attempts": null,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS"
+    },
+    "WP-HCP1BI01": {
+      "status": "merged",
+      "programs": [
+        "HCP1BI01"
+      ],
+      "module": "m04",
+      "wave": 2,
+      "reason": "",
+      "attempts": 1,
+      "commit": "f684eaa0a7ffb96cc979bb7a3c02596aba9ab8cc",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 79345,
+        "tokens_out": 20288
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-HCP1BI01 contract and acceptance tests written. Ports: src/main/java/app/util/Hcp1bi01Ports.java (Cics port with dfhcommarea, eibcalen, askTime, formatTime, link, returnTask, abend; FormattedTime; AbendException; Env). Tests: src/test/java/app/util/Hcp1bi01Test.java with 5 cases: no commarea (HCAZERRS link of 87-byte ERROR-MSG, then ABEND HCCA, no RETURN); commarea 17 bytes (RC 98, RETURN, no link); commarea 18 bytes (LINK HCIPDB01 length 32500, RC 00 seen by callee); patient found (callee RC 00 and INS123 come back in DFHCOMMAREA, patient id untouched); time/date truncation in the error record (8-char date, HH:MM: time). check_tests compiles against the stub. Note: the fake's returnTask does not halt control, so the implementation must return right after RETURN; the no-link assertion will catch a wrong implementation.",
+        "cases": 5,
+        "usage": {
+          "tokens_in": 142123,
+          "tokens_out": 30914
+        },
+        "files": [
+          "src/main/java/app/util/Hcp1bi01Ports.java",
+          "src/test/java/app/util/Hcp1bi01Test.java"
+        ]
+      }
+    },
+    "WP-HCPRESTW": {
+      "status": "merged",
+      "programs": [
+        "HCPRESTW"
+      ],
+      "module": "m01",
+      "wave": 3,
+      "reason": "",
+      "attempts": 1,
+      "commit": "4289692e4002f91aea1aaf70b13db87d1f456a16",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 349242,
+        "tokens_out": 35928
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-HCPRESTW QA contract delivered. Ports: src/main/java/app/db2/HcprestwPorts.java (Cics port with assignChannel, getContainer, putContainer, link, returnTask, writeqTs, abend; Got record; NORMAL/NOTFND/ERROR RESP constants; Abend exception; Env). Tests: src/test/java/app/db2/HcprestwTest.java with nine cases covering GET (reads patient via HCP1BI01, DFHWS-DATA 163-byte layout, zip and email truncation, TSQ write of 200 bytes), POST (HCP1BA01, first name/address truncation, DFHRESPONSE 'PATH0000000077'), PUT (id from URI not body, address not moved), UMET, MEAB, CHAB, RESA, ERRS (POST without request root), and POSA (response put failure after LINK). Expected values were checked line by line against HCPRESTW.cbl, HCCMAREA.cpy and HCPRST01.cpy. check_tests compiles with exit=0. Not covered: the stdout DISPLAY lines, and the fall-through/PERFORM-THRU hazards, which are structural and not observable through the ports. The PUT-path ABEND 'PUTA' and the TSQ NOSUSPEND behaviour are not exercised.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 238306,
+          "tokens_out": 60374
+        },
+        "files": [
+          "src/main/java/app/db2/HcprestwPorts.java",
+          "src/test/java/app/db2/HcprestwTest.java"
+        ]
+      }
+    },
+    "WP-HCTRESTW": {
+      "status": "merged",
+      "programs": [
+        "HCTRESTW"
+      ],
+      "module": "m01",
+      "wave": 3,
+      "reason": "",
+      "attempts": 1,
+      "commit": "9ec0ebaa78b93726bef1c54c99aea4480b3d2246",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 620117,
+        "tokens_out": 51606
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-HCTRESTW QA contract written: src/main/java/app/db2/HctrestwPorts.java (Cics port with assignChannel, getContainer, putContainer, linkProgram, writeqTs, returnTask, abend; Resp record; CicsAbend exception; Env) and src/test/java/app/db2/HctrestwTest.java with nine cases covering UMET, MEAB, CHAB, RESA, ERRS, POST happy path (RETURN-CODE 0, HCT1BA01 link of 32500, 200-byte NOSUSPEND TSQ write), POSA, PUTA, and GET happy path (HCT1BI01 link, 30-byte DFHWS-DATA). check_tests exits 0. Caveat: the Ports and test files were written with elided content in this transcript, so the expected values were not re-verified against the COBOL in this session.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 156919,
+          "tokens_out": 21364
+        },
+        "files": [
+          "src/main/java/app/db2/HctrestwPorts.java",
+          "src/test/java/app/db2/HctrestwTest.java"
+        ]
+      }
+    },
+    "WP-HCM1PL01": {
+      "status": "blocked",
+      "programs": [
+        "HCM1PL01"
+      ],
+      "module": "m02",
+      "wave": 3,
+      "reason": "callee package(s) not merged: WP-HCM1BI01",
+      "attempts": null,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS"
+    },
+    "WP-HCMAPL01": {
+      "status": "merged",
+      "programs": [
+        "HCMAPL01"
+      ],
+      "module": "m02",
+      "wave": 3,
+      "reason": "",
+      "attempts": 1,
+      "commit": "41f219da20f608f322ed8d255da9443b7b4b4a0e",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 360133,
+        "tokens_out": 90829
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote app/endit/Hcmapl01Ports.java (Cics port with one method per CICS command, Received record, Env with public fields, RESP_* constants) and src/test/java/app/endit/Hcmapl01Test.java with 6 black-box cases: first entry with blank name (HCP1BI01 lookup, return to HCMA), HCP1BI01 RC 70 (no-patient message), medication add success (HCMABA01 gets 01AMED and drug name, 'New medication added'), HCMABA01 RC 70 (rollback, 'Patient does not exist'), HCMABA01 other RC (rollback, 'Error Adding Medication'), and MAPFAIL on receive (ENDIT text and plain return). Expected values were derived from the COBOL and the copybook offsets (CA-REQUEST-SPECIFIC at 18, CA-FIRST-NAME 28, CA-LAST-NAME 38, HCMADNAMI 64, HCMAFNAO 28, HCMALNAO 41, HCMAMSGO 207). check_tests exit=0. Unreachable paragraphs (NO-UPD, NO-DELETE, NO-MED-DATA) and CLEARIT/CANCELIT paths are not covered by these cases.",
+        "cases": 6,
+        "usage": {
+          "tokens_in": 208784,
+          "tokens_out": 55740
+        },
+        "files": [
+          "src/main/java/app/endit/Hcmapl01Ports.java",
+          "src/test/java/app/endit/Hcmapl01Test.java"
+        ]
+      }
+    },
+    "WP-HCP1PL01": {
+      "status": "merged",
+      "programs": [
+        "HCP1PL01"
+      ],
+      "module": "m02",
+      "wave": 3,
+      "reason": "",
+      "attempts": 1,
+      "commit": "d3dbc329dc4bfc45f2c116ba3d6dc9653fada4fd",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 221679,
+        "tokens_out": 41567
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "WP-HCP1PL01 QA contract is in place. src/main/java/app/endit/Hcp1pl01Ports.java defines the Cics port (one method per EXEC CICS statement, EIBRESP-style results, AID and DFHRESP constants, TaskEnd for RETURN, and a nested Env). src/test/java/app/endit/Hcp1pl01Test.java has 11 cases taken from the COBOL: ADD initial screen with PF3, INQ link success, INQ callee RC>0 to NO-DATA, ADD blank user id, ADD LOW-VALUES user id, ADD link success, ADD callee RC>0 to NO-ADD with rollback, PF12 to CANCELIT, CLEAR to CLEARIT, unknown transid plain RETURN, and MAPFAIL to ENDIT. Open point for the engineer and human: the Ports file says HANDLE AID/CONDITION are configuration only, but the tests expect the program to dispatch on eibaid() after RECEIVE (PF3/PF12/CLEAR) and on a MAPFAIL response. Also unverified: the COMMAREA length of 32500 that the CLEARIT test asserts on the returned commarea; it comes from the LINK LENGTH in the source, not from the COMM-AREA record layout. check_tests exit=0.",
+        "cases": 11,
+        "usage": {
+          "tokens_in": 216878,
+          "tokens_out": 62205
+        },
+        "files": [
+          "src/main/java/app/endit/Hcp1pl01Ports.java",
+          "src/test/java/app/endit/Hcp1pl01Test.java"
+        ]
+      }
+    },
+    "WP-HCT1PL01": {
+      "status": "merged",
+      "programs": [
+        "HCT1PL01"
+      ],
+      "module": "m02",
+      "wave": 3,
+      "reason": "",
+      "attempts": 1,
+      "commit": "d62997991fc0e0779b14d6470132b32f74ab6afd",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 274349,
+        "tokens_out": 69369
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote src/main/java/app/endit/Hct1pl01Ports.java (Cics port with one method per EXEC CICS statement of HCT1PL01, plus Env) and src/test/java/app/endit/Hct1pl01Test.java with eight cases covering first entry, patient not found, no threshold row, add success, blank threshold input, add rejected with rollback, unknown transaction id, and map fail. check_tests exits 0. Note: the map-fail case expects the program to route MAPFAIL to the end text through handleCondition semantics; the port only configures the label, so the engineer must implement that jump explicitly in the fake-visible behaviour.",
+        "cases": 8,
+        "usage": {
+          "tokens_in": 361649,
+          "tokens_out": 41943
+        },
+        "files": [
+          "src/main/java/app/endit/Hct1pl01Ports.java",
+          "src/test/java/app/endit/Hct1pl01Test.java"
+        ]
+      }
+    },
+    "WP-HCV1PL01": {
+      "status": "merged",
+      "programs": [
+        "HCV1PL01"
+      ],
+      "module": "m02",
+      "wave": 3,
+      "reason": "",
+      "attempts": 1,
+      "commit": "558372e02f400631117dab3bfba447c890e4ef2d",
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 499754,
+        "tokens_out": 50573
+      },
+      "test_failures": [],
+      "qa": {
+        "stop_reason": "finished",
+        "summary": "Wrote the contract for WP-HCV1PL01: src/main/java/app/endit/Hcv1pl01Ports.java (Cics port with HANDLE AID/CONDITION, SEND MAP variants, RECEIVE, SEND TEXT, LINK, syncpoint rollback, RETURN variants, TaskEnd, DFHRESP constants, MAP_LEN/COMM_LEN and a nested Env) and src/test/java/app/endit/Hcv1pl01Test.java with nine cases taken from HCV1PL01.cbl: first entry with inquiry and returning to HCV1, inquiry with HCV1BI01 returning 02, blank visit date, add success with HR/BP truncation to 10 and new patient id, add failure with rollback and cleared COMMAREA, patient not found, threshold not found, RECEIVE MAPFAIL to ENDIT, and unknown transid. check_tests compiles with exit 0. Not run against the real program; the test file is the acceptance gate for the engineer.",
+        "cases": 9,
+        "usage": {
+          "tokens_in": 279851,
+          "tokens_out": 97214
+        },
+        "files": [
+          "src/main/java/app/endit/Hcv1pl01Ports.java",
+          "src/test/java/app/endit/Hcv1pl01Test.java"
+        ]
+      }
+    },
+    "WP-HCMRESTW": {
+      "status": "blocked",
+      "programs": [
+        "HCMRESTW"
+      ],
+      "module": "m03",
+      "wave": 3,
+      "reason": "callee package(s) not merged: WP-HCM1BI01",
+      "attempts": null,
+      "commit": null,
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS"
+    }
+  },
+  "programs": {
+    "HCAPDB01": {
+      "package": "WP-HCAPDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCAPDB02": {
+      "package": "WP-HCAPDB02",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCATDB01": {
+      "package": "WP-HCATDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCAVDB01": {
+      "package": "WP-HCAVDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCIPDB01": {
+      "package": "WP-HCIPDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCITDB01": {
+      "package": "WP-HCITDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCIVDB01": {
+      "package": "WP-HCIVDB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCMADB01": {
+      "package": "WP-HCMADB01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCMADB02": {
+      "package": "WP-HCMADB02",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCAZMENU": {
+      "package": "WP-HCAZMENU",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCIMDB01": {
+      "package": "WP-HCIMDB01",
+      "status": "failed",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC SQL, uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "HCAZERRS": {
+      "package": "WP-HCAZERRS",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [],
+      "composed": false
+    },
+    "LGUCUS01": {
+      "package": "WP-LGUCUS01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "LGSTSQ"
+      ],
+      "composed": false
+    },
+    "HCMABA01": {
+      "package": "WP-HCMABA01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCAZERRS",
+        "HCMADB01",
+        "HCMADB02"
+      ],
+      "composed": true
+    },
+    "HCP1BA01": {
+      "package": "WP-HCP1BA01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCAPDB01",
+        "HCAPDB02",
+        "HCAZERRS"
+      ],
+      "composed": true
+    },
+    "HCT1BA01": {
+      "package": "WP-HCT1BA01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCATDB01",
+        "HCAZERRS"
+      ],
+      "composed": true
+    },
+    "HCT1BI01": {
+      "package": "WP-HCT1BI01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCAZERRS",
+        "HCITDB01"
+      ],
+      "composed": true
+    },
+    "HCV1BA01": {
+      "package": "WP-HCV1BA01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCAVDB01",
+        "HCAZERRS"
+      ],
+      "composed": true
+    },
+    "HCV1BI01": {
+      "package": "WP-HCV1BI01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCAZERRS",
+        "HCIVDB01"
+      ],
+      "composed": true
+    },
+    "HCM1BI01": {
+      "package": "WP-HCM1BI01",
+      "status": "blocked",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCAZERRS",
+        "HCIMDB01"
+      ],
+      "composed": false
+    },
+    "HCP1BI01": {
+      "package": "WP-HCP1BI01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCAZERRS",
+        "HCIPDB01"
+      ],
+      "composed": true
+    },
+    "HCPRESTW": {
+      "package": "WP-HCPRESTW",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCP1BA01",
+        "HCP1BI01",
+        "HCP1BU01"
+      ],
+      "composed": false
+    },
+    "HCTRESTW": {
+      "package": "WP-HCTRESTW",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCT1BA01",
+        "HCT1BI01",
+        "HCT1BU01"
+      ],
+      "composed": false
+    },
+    "HCM1PL01": {
+      "package": "WP-HCM1PL01",
+      "status": "blocked",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCM1BI01",
+        "HCP1BI01"
+      ],
+      "composed": false
+    },
+    "HCMAPL01": {
+      "package": "WP-HCMAPL01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCMABA01",
+        "HCP1BI01"
+      ],
+      "composed": true
+    },
+    "HCP1PL01": {
+      "package": "WP-HCP1PL01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCP1BA01",
+        "HCP1BI01"
+      ],
+      "composed": true
+    },
+    "HCT1PL01": {
+      "package": "WP-HCT1PL01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCP1BI01",
+        "HCT1BA01",
+        "HCT1BI01"
+      ],
+      "composed": true
+    },
+    "HCV1PL01": {
+      "package": "WP-HCV1PL01",
+      "status": "merged",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCP1BI01",
+        "HCT1BI01",
+        "HCV1BA01",
+        "HCV1BI01"
+      ],
+      "composed": true
+    },
+    "HCMRESTW": {
+      "package": "WP-HCMRESTW",
+      "status": "blocked",
+      "levels": {},
+      "lane": "tests",
+      "lane_reason": "uses EXEC CICS",
+      "calls": [
+        "HCM1BA01",
+        "HCM1BI01",
+        "HCM1BU01"
+      ],
+      "composed": false
+    }
+  },
+  "modules": {
+    "m01": {
+      "packages": [
+        "WP-HCAPDB01",
+        "WP-HCAPDB02",
+        "WP-HCATDB01",
+        "WP-HCAVDB01",
+        "WP-HCIPDB01",
+        "WP-HCITDB01",
+        "WP-HCIVDB01",
+        "WP-HCMABA01",
+        "WP-HCMADB01",
+        "WP-HCMADB02",
+        "WP-HCP1BA01",
+        "WP-HCPRESTW",
+        "WP-HCT1BA01",
+        "WP-HCT1BI01",
+        "WP-HCTRESTW",
+        "WP-HCV1BA01",
+        "WP-HCV1BI01"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m02": {
+      "packages": [
+        "WP-HCAZMENU",
+        "WP-HCM1PL01",
+        "WP-HCMAPL01",
+        "WP-HCP1PL01",
+        "WP-HCT1PL01",
+        "WP-HCV1PL01"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m03": {
+      "packages": [
+        "WP-HCIMDB01",
+        "WP-HCM1BI01",
+        "WP-HCMRESTW"
+      ],
+      "gate": "nothing merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m04": {
+      "packages": [
+        "WP-HCAZERRS",
+        "WP-HCP1BI01"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m05": {
+      "packages": [
+        "WP-LGUCUS01"
+      ],
+      "gate": "no verified-lane package merged",
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    }
+  },
+  "paragraphs": {}
+}
