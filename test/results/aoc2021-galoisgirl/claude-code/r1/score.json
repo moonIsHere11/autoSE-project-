@@ -1,0 +1,76 @@
+{
+  "arm": "aoc2021-galoisgirl/claude-code/r1",
+  "source": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/claude-code/r1/source",
+  "target": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/claude-code/r1/migrated",
+  "seconds": 48.3,
+  "programs_in_scope": 8,
+  "programs_passed": 8,
+  "pass_rate": 1.0,
+  "paragraphs": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 40,
+    "unchecked": 0
+  },
+  "out_of_scope": {},
+  "programs": {
+    "AOC-2021-01-1": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 3
+      }
+    },
+    "AOC-2021-01-2": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 3
+      }
+    },
+    "AOC-2021-02-1": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 3
+      }
+    },
+    "AOC-2021-02-2": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 3
+      }
+    },
+    "AOC-2021-03-1": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 4
+      }
+    },
+    "AOC-2021-03-2": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 6
+      }
+    },
+    "AOC-2021-04-1": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 9
+      }
+    },
+    "AOC-2021-04-2": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 9
+      }
+    }
+  },
+  "verifier_verdict": "green",
+  "verifier_summary": "40 paragraph(s) checked: 0 proven/bounded by T2, 0 blocked."
+}

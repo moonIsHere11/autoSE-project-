@@ -1,0 +1,84 @@
+{
+  "arm": "aoc2021-galoisgirl/no-verifier/r1",
+  "source": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/no-verifier/r1/source",
+  "target": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/no-verifier/r1/migrated",
+  "seconds": 59.4,
+  "programs_in_scope": 8,
+  "programs_passed": 6,
+  "pass_rate": 0.75,
+  "paragraphs": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 34,
+    "unchecked": 6
+  },
+  "out_of_scope": {},
+  "programs": {
+    "AOC-2021-01-1": {
+      "passed": false,
+      "blockers": [
+        "001-MAIN: T1 FAIL",
+        "002-READ: T1 FAIL",
+        "003-PROCESS-RECORD: T1 FAIL"
+      ],
+      "levels": {
+        "unchecked": 3
+      }
+    },
+    "AOC-2021-01-2": {
+      "passed": false,
+      "blockers": [
+        "001-MAIN: T1 FAIL",
+        "002-READ: T1 FAIL",
+        "003-PROCESS-RECORD: T1 FAIL"
+      ],
+      "levels": {
+        "unchecked": 3
+      }
+    },
+    "AOC-2021-02-1": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 3
+      }
+    },
+    "AOC-2021-02-2": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 3
+      }
+    },
+    "AOC-2021-03-1": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 4
+      }
+    },
+    "AOC-2021-03-2": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 6
+      }
+    },
+    "AOC-2021-04-1": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 9
+      }
+    },
+    "AOC-2021-04-2": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 9
+      }
+    }
+  },
+  "verifier_verdict": "red",
+  "verifier_summary": "40 paragraph(s) checked: 0 proven/bounded by T2, 6 blocked.\nBlocked units: AOC-2021-01-1::001-MAIN: T1 FAIL; AOC-2021-01-1::002-READ: T1 FAIL; AOC-2021-01-1::003-PROCESS-RECORD: T1 FAIL; AOC-2021-01-2::001-MAIN: T1 FAIL; AOC-2021-01-2::002-READ: T1 FAIL; AOC-2021-01-2::003-PROCESS-RECORD: T1 FAIL"
+}

@@ -1,0 +1,67 @@
+[init] /home/mohit/Acads/sem_5/autose/autoSE-project-/.claude/worktrees/bench-medium-haiku/bench/repos/aoc2021-galoisgirl -> /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/no-verifier/r1/source
+[notes] 0 note(s) recorded in the KB overlay
+[kb] build --workspace (Phase 0) ...
+[kb] 8 programs, 0 copybooks, KB 7392f54f3f0d (2s)
+[plan] draft: 6 modules over 8 programs, 6 open question(s)
+
+Architecture plan:
+  prev                     domain    AOC-2021-01-1, AOC-2021-01-2
+  boards                   domain    AOC-2021-04-1, AOC-2021-04-2
+  aoc-2021-02-1            isolated  AOC-2021-02-1
+  aoc-2021-02-2            isolated  AOC-2021-02-2
+  aoc-2021-03-1            isolated  AOC-2021-03-1
+  aoc-2021-03-2            isolated  AOC-2021-03-2
+Migration order (callees first):
+  wave 1: WP-AOC-2021-01-1, WP-AOC-2021-01-2, WP-AOC-2021-04-1, WP-AOC-2021-04-2, WP-AOC-2021-02-1, WP-AOC-2021-02-2, WP-AOC-2021-03-1, WP-AOC-2021-03-2
+Lanes: 8 verified (against GnuCOBOL), 0 tests (QA-written tests; the verifier cannot run them)
+Open questions for the reviewer: 6 (see plan/architecture.md)
+[plan] written to /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/no-verifier/r1/plan/ (architecture.md, order.md)
+[migrate] engineers: claude-haiku-5-5; gate tier: bounded; workers: 4
+[wave 0] scaffold committed on main (3dfa9913): AGENTS.md, conventions, 6 module packages
+[wave 1] 8 package(s) in parallel (workers=4): WP-AOC-2021-01-1, WP-AOC-2021-01-2, WP-AOC-2021-04-1, WP-AOC-2021-04-2, WP-AOC-2021-02-1, WP-AOC-2021-02-2, WP-AOC-2021-03-1, WP-AOC-2021-03-2
+[WP-AOC-2021-01-1] engineer started on AOC-2021-01-1 -> app.prev
+[WP-AOC-2021-01-2] engineer started on AOC-2021-01-2 -> app.prev
+[WP-AOC-2021-04-1] engineer started on AOC-2021-04-1 -> app.boards
+[WP-AOC-2021-04-2] engineer started on AOC-2021-04-2 -> app.boards
+[WP-AOC-2021-01-2] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-01-2] merged into main (70a490b0) after 1 submission(s)
+[WP-AOC-2021-02-1] engineer started on AOC-2021-02-1 -> app.aoc_2021_02_1
+[WP-AOC-2021-01-1] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-01-1] merged into main (a2a4c573) after 1 submission(s)
+[WP-AOC-2021-02-2] engineer started on AOC-2021-02-2 -> app.aoc_2021_02_2
+[WP-AOC-2021-02-1] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-02-1] merged into main (ba30cb5b) after 1 submission(s)
+[WP-AOC-2021-03-1] engineer started on AOC-2021-03-1 -> app.aoc_2021_03_1
+[WP-AOC-2021-02-2] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-02-2] merged into main (19609167) after 1 submission(s)
+[WP-AOC-2021-03-2] engineer started on AOC-2021-03-2 -> app.aoc_2021_03_2
+[WP-AOC-2021-03-1] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-03-1] merged into main (e4a49a7b) after 1 submission(s)
+[WP-AOC-2021-03-2] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-03-2] merged into main (e89e5ebc) after 1 submission(s)
+[WP-AOC-2021-04-2] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-04-2] merged into main (e3517818) after 1 submission(s)
+[WP-AOC-2021-04-1] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-04-1] merged into main (03bde88d) after 1 submission(s)
+
+{
+ "packages": {
+  "merged": [
+   "WP-AOC-2021-01-1",
+   "WP-AOC-2021-01-2",
+   "WP-AOC-2021-02-1",
+   "WP-AOC-2021-02-2",
+   "WP-AOC-2021-03-1",
+   "WP-AOC-2021-03-2",
+   "WP-AOC-2021-04-1",
+   "WP-AOC-2021-04-2"
+  ]
+ },
+ "modules": {}
+}
+
+Report: /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/no-verifier/r1/REPORT.md
+Migrated repo (main = verified code only): /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/no-verifier/r1/migrated
+[score] aoc2021-galoisgirl/no-verifier/r1: verifying 8 program(s) (0 without a Java class) ...
+[score] 6/8 programs pass; paragraphs {'proven': 0, 'bounded': 0, 'tested': 34, 'unchecked': 6}
+8/8 programs have a Java class

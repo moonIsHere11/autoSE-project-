@@ -1,0 +1,166 @@
+{
+  "kb_version": "41e673ea2b6e3b7baa5a1cfbf3df561f93733e6e9ab94667149963da01120973",
+  "totals": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 0,
+    "unchecked": 0
+  },
+  "lanes": {
+    "verified": {
+      "packages": 4,
+      "merged": 4
+    },
+    "tests": {
+      "packages": 0,
+      "merged": 0
+    }
+  },
+  "packages": {
+    "WP-HELLOCBL": {
+      "status": "merged",
+      "programs": [
+        "HELLOCBL"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "fba53ebf19971a324ffb7e9f35b2af7c734efc66",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 15744,
+        "tokens_out": 4011
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-HELLOTSO": {
+      "status": "merged",
+      "programs": [
+        "HELLOTSO"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "d235854796510c6b9b8dec5efde4e9c6dec34629",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 10281,
+        "tokens_out": 2939
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-TOPACCTS": {
+      "status": "merged",
+      "programs": [
+        "TOPACCTS"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "a579ec503688ed0852bec7fdd0a631d2f733f813",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 36748,
+        "tokens_out": 19512
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-FIZZBUZZ": {
+      "status": "merged",
+      "programs": [
+        "FIZZBUZZ"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "3a914826a2489984cca41e66c78ddb229aedb8f1",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 20628,
+        "tokens_out": 5832
+      },
+      "test_failures": [],
+      "qa": null
+    }
+  },
+  "programs": {
+    "HELLOCBL": {
+      "package": "WP-HELLOCBL",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "HELLOTSO": {
+      "package": "WP-HELLOTSO",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "TOPACCTS": {
+      "package": "WP-TOPACCTS",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "FIZZBUZZ": {
+      "package": "WP-FIZZBUZZ",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    }
+  },
+  "modules": {
+    "m01": {
+      "packages": [
+        "WP-HELLOCBL",
+        "WP-HELLOTSO",
+        "WP-TOPACCTS"
+      ],
+      "gate": null,
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m02": {
+      "packages": [
+        "WP-FIZZBUZZ"
+      ],
+      "gate": null,
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    }
+  },
+  "paragraphs": {}
+}

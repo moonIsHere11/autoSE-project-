@@ -1,0 +1,4 @@
+done: /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cowol/claude-code/r1 (score it with bin/migrate score --source /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cowol/claude-code/r1/source --target /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cowol/claude-code/r1/migrated --out /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cowol/claude-code/r1/score --arm claude-code)
+[score] cowol/claude-code/r1: verifying 4 program(s) (0 without a Java class) ...
+[score] 3/4 programs pass; paragraphs {'proven': 1, 'bounded': 0, 'tested': 2, 'unchecked': 1}
+4/4 programs have a Java class; builds: True

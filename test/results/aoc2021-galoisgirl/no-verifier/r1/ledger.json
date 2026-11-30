@@ -1,0 +1,322 @@
+{
+  "kb_version": "7392f54f3f0d0e4501890eb03ad19d2917e26bea998b2121001b282a28131502",
+  "totals": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 0,
+    "unchecked": 0
+  },
+  "lanes": {
+    "verified": {
+      "packages": 8,
+      "merged": 8
+    },
+    "tests": {
+      "packages": 0,
+      "merged": 0
+    }
+  },
+  "packages": {
+    "WP-AOC-2021-01-1": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-01-1"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "a2a4c57368cd6b8f2e0e1ba5a97c07aad65f0ad3",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 23103,
+        "tokens_out": 6195
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-01-2": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-01-2"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "70a490b0f44702fff40fb3eb3d52de84a749167a",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 15714,
+        "tokens_out": 6223
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-04-1": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-04-1"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "03bde88dce8c2d21c2459a77e4595f44be0f1623",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 75062,
+        "tokens_out": 47921
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-04-2": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-04-2"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "e351781817b747e29e91c9cc170186a9eb66b3e4",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 71192,
+        "tokens_out": 44254
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-02-1": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-02-1"
+      ],
+      "module": "m03",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "ba30cb5b79f98ed88709fcd79e63a7b24ef23426",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 23280,
+        "tokens_out": 8818
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-02-2": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-02-2"
+      ],
+      "module": "m04",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "19609167abef011a69e4dc28145570360d41e030",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 15221,
+        "tokens_out": 9359
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-03-1": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-03-1"
+      ],
+      "module": "m05",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "e4a49a7bd9418ba313edc394a11afcb5a0b23a43",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 29263,
+        "tokens_out": 8387
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-03-2": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-03-2"
+      ],
+      "module": "m06",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "e89e5ebc286a4c87a67594ba1352d4c6e65436bb",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 30450,
+        "tokens_out": 11381
+      },
+      "test_failures": [],
+      "qa": null
+    }
+  },
+  "programs": {
+    "AOC-2021-01-1": {
+      "package": "WP-AOC-2021-01-1",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-01-2": {
+      "package": "WP-AOC-2021-01-2",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-04-1": {
+      "package": "WP-AOC-2021-04-1",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-04-2": {
+      "package": "WP-AOC-2021-04-2",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-02-1": {
+      "package": "WP-AOC-2021-02-1",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-02-2": {
+      "package": "WP-AOC-2021-02-2",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-03-1": {
+      "package": "WP-AOC-2021-03-1",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-03-2": {
+      "package": "WP-AOC-2021-03-2",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    }
+  },
+  "modules": {
+    "m01": {
+      "packages": [
+        "WP-AOC-2021-01-1",
+        "WP-AOC-2021-01-2"
+      ],
+      "gate": null,
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m02": {
+      "packages": [
+        "WP-AOC-2021-04-1",
+        "WP-AOC-2021-04-2"
+      ],
+      "gate": null,
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m03": {
+      "packages": [
+        "WP-AOC-2021-02-1"
+      ],
+      "gate": null,
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m04": {
+      "packages": [
+        "WP-AOC-2021-02-2"
+      ],
+      "gate": null,
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m05": {
+      "packages": [
+        "WP-AOC-2021-03-1"
+      ],
+      "gate": null,
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    },
+    "m06": {
+      "packages": [
+        "WP-AOC-2021-03-2"
+      ],
+      "gate": null,
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    }
+  },
+  "paragraphs": {}
+}

@@ -1,0 +1,649 @@
+{
+  "kb_version": "7392f54f3f0d0e4501890eb03ad19d2917e26bea998b2121001b282a28131502",
+  "totals": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 37,
+    "unchecked": 0
+  },
+  "lanes": {
+    "verified": {
+      "packages": 8,
+      "merged": 7
+    },
+    "tests": {
+      "packages": 0,
+      "merged": 0
+    }
+  },
+  "packages": {
+    "WP-AOC-2021-01-1": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-01-1"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 3,
+      "commit": "95df2fa23ab65e7d5148519579ca89d615ac926b",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [
+        {
+          "unit": "AOC-2021-01-1::001-MAIN",
+          "message": "VALUE_MISMATCH stdout:d01a.cob:28:WS-NUM.  Field WS-NUM PIC 9(4) -> wsNum:long. (same failure affects 3 units: 001-MAIN, 002-READ, 003-PROCESS-RECORD)",
+          "counterexample": {
+            "inputs": {
+              "d01.input": "12 record(s)",
+              "INPUTRECORD": "BQB"
+            },
+            "expected": {
+              "WS-NUM": "0002"
+            },
+            "actual": {
+              "WS-NUM": "0000"
+            }
+          },
+          "sid": "S-0001"
+        },
+        {
+          "unit": "AOC-2021-01-1::001-MAIN",
+          "message": "VALUE_MISMATCH stdout:d01a.cob:28:WS-NUM. likely WS-NUM (9(4)): truncated where COBOL ROUNDED rounds half away from zero (or vice versa) Field WS-NUM PIC 9(4) -> wsNum:long. (same failure affects 3 units: 001-MAIN, 002-READ, 003-PROCESS-RECORD)",
+          "counterexample": {
+            "inputs": {
+              "d01.input": "2 record(s)",
+              "INPUTRECORD": "2FC"
+            },
+            "expected": {
+              "WS-NUM": "0001"
+            },
+            "actual": {
+              "WS-NUM": "0000"
+            }
+          },
+          "sid": "S-0002"
+        }
+      ],
+      "review": null,
+      "usage": {
+        "tokens_in": 171518,
+        "tokens_out": 19832
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-01-2": {
+      "status": "failed",
+      "programs": [
+        "AOC-2021-01-2"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "attempts_exhausted after 3 submission(s)",
+      "attempts": 3,
+      "commit": null,
+      "lane": "verified",
+      "lane_reason": ""
+    },
+    "WP-AOC-2021-04-1": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-04-1"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 2,
+      "commit": "25b1adfcfef70f8f708f42a584400187da25dd17",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [
+        {
+          "unit": "AOC-2021-04-1::001-MAIN",
+          "message": "TARGET_CRASH java.lang.ArrayIndexOutOfBoundsException. likely the target throws (java.lang.ArrayIndexOutOfBoundsException) where COBOL continues (same failure affects 9 units: 001-MAIN, 002-READ, 003-PROCESS-RECORD, 004-READ-NUMBERS, 005-READ-BOARDS, 006-NEXT-BOARD)",
+          "counterexample": {
+            "inputs": {
+              "d04.input": "1 record(s)",
+              "INPUTRECORD": "A"
+            },
+            "expected": {},
+            "actual": {}
+          },
+          "sid": "S-0001"
+        }
+      ],
+      "review": null,
+      "usage": {
+        "tokens_in": 148624,
+        "tokens_out": 66814
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-04-2": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-04-2"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "b2c10fe8bf3b5c21a6592d5f799af6547847cbd9",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 119187,
+        "tokens_out": 56404
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-02-1": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-02-1"
+      ],
+      "module": "m03",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "cbc6c2f04a3a8dc16590d35ac588c699d08f7247",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 67758,
+        "tokens_out": 13162
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-02-2": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-02-2"
+      ],
+      "module": "m04",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "2eabba20812ccc50cda8b23e5863cd477f60ec57",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 70316,
+        "tokens_out": 20074
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-03-1": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-03-1"
+      ],
+      "module": "m05",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "d5e2d8ee467ab5e3da3962a17c64b59fff0810b6",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 15886,
+        "tokens_out": 7265
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-AOC-2021-03-2": {
+      "status": "merged",
+      "programs": [
+        "AOC-2021-03-2"
+      ],
+      "module": "m06",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "2c424b85916fb04b437320c6445ce727189fd264",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 28469,
+        "tokens_out": 14878
+      },
+      "test_failures": [],
+      "qa": null
+    }
+  },
+  "programs": {
+    "AOC-2021-01-1": {
+      "package": "WP-AOC-2021-01-1",
+      "status": "merged",
+      "levels": {
+        "tested": 3
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-01-2": {
+      "package": "WP-AOC-2021-01-2",
+      "status": "failed",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-04-1": {
+      "package": "WP-AOC-2021-04-1",
+      "status": "merged",
+      "levels": {
+        "tested": 9
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-04-2": {
+      "package": "WP-AOC-2021-04-2",
+      "status": "merged",
+      "levels": {
+        "tested": 9
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-02-1": {
+      "package": "WP-AOC-2021-02-1",
+      "status": "merged",
+      "levels": {
+        "tested": 3
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-02-2": {
+      "package": "WP-AOC-2021-02-2",
+      "status": "merged",
+      "levels": {
+        "tested": 3
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-03-1": {
+      "package": "WP-AOC-2021-03-1",
+      "status": "merged",
+      "levels": {
+        "tested": 4
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "AOC-2021-03-2": {
+      "package": "WP-AOC-2021-03-2",
+      "status": "merged",
+      "levels": {
+        "tested": 6
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    }
+  },
+  "modules": {
+    "m01": {
+      "packages": [
+        "WP-AOC-2021-01-1",
+        "WP-AOC-2021-01-2"
+      ],
+      "gate": "green",
+      "complete": false,
+      "gate_summary": "3 paragraph(s) checked: 0 proven/bounded by T2, 0 blocked.",
+      "levels": {
+        "tested": 3
+      }
+    },
+    "m02": {
+      "packages": [
+        "WP-AOC-2021-04-1",
+        "WP-AOC-2021-04-2"
+      ],
+      "gate": "green",
+      "complete": true,
+      "gate_summary": "18 paragraph(s) checked: 0 proven/bounded by T2, 0 blocked.",
+      "levels": {
+        "tested": 18
+      }
+    },
+    "m03": {
+      "packages": [
+        "WP-AOC-2021-02-1"
+      ],
+      "gate": "green",
+      "complete": true,
+      "gate_summary": "3 paragraph(s) checked: 0 proven/bounded by T2, 0 blocked.",
+      "levels": {
+        "tested": 3
+      }
+    },
+    "m04": {
+      "packages": [
+        "WP-AOC-2021-02-2"
+      ],
+      "gate": "green",
+      "complete": true,
+      "gate_summary": "3 paragraph(s) checked: 0 proven/bounded by T2, 0 blocked.",
+      "levels": {
+        "tested": 3
+      }
+    },
+    "m05": {
+      "packages": [
+        "WP-AOC-2021-03-1"
+      ],
+      "gate": "green",
+      "complete": true,
+      "gate_summary": "4 paragraph(s) checked: 0 proven/bounded by T2, 0 blocked.",
+      "levels": {
+        "tested": 4
+      }
+    },
+    "m06": {
+      "packages": [
+        "WP-AOC-2021-03-2"
+      ],
+      "gate": "green",
+      "complete": true,
+      "gate_summary": "6 paragraph(s) checked: 0 proven/bounded by T2, 0 blocked.",
+      "levels": {
+        "tested": 6
+      }
+    }
+  },
+  "paragraphs": {
+    "AOC-2021-01-1::001-MAIN": {
+      "program": "AOC-2021-01-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d01.input (unbounded record count); T2b: I/O statement OPEN at d01a.cob:25",
+      "t1_cases": 49,
+      "package": "WP-AOC-2021-01-1"
+    },
+    "AOC-2021-01-1::002-READ": {
+      "program": "AOC-2021-01-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d01.input (unbounded record count); T2b: I/O statement READ at d01a.cob:32",
+      "t1_cases": 49,
+      "package": "WP-AOC-2021-01-1"
+    },
+    "AOC-2021-01-1::003-PROCESS-RECORD": {
+      "program": "AOC-2021-01-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d01.input (unbounded record count); T2b: unsupported construct COMPUTE: FUNCTION NUMVAL at d01a.cob:38",
+      "t1_cases": 49,
+      "package": "WP-AOC-2021-01-1"
+    },
+    "AOC-2021-04-1::001-MAIN": {
+      "program": "AOC-2021-04-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 39: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 46,
+      "package": "WP-AOC-2021-04-1"
+    },
+    "AOC-2021-04-1::002-READ": {
+      "program": "AOC-2021-04-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 39: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 46,
+      "package": "WP-AOC-2021-04-1"
+    },
+    "AOC-2021-04-1::003-PROCESS-RECORD": {
+      "program": "AOC-2021-04-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 39: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 46,
+      "package": "WP-AOC-2021-04-1"
+    },
+    "AOC-2021-04-1::004-READ-NUMBERS": {
+      "program": "AOC-2021-04-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 39: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 46,
+      "package": "WP-AOC-2021-04-1"
+    },
+    "AOC-2021-04-1::005-READ-BOARDS": {
+      "program": "AOC-2021-04-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 39: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 46,
+      "package": "WP-AOC-2021-04-1"
+    },
+    "AOC-2021-04-1::006-NEXT-BOARD": {
+      "program": "AOC-2021-04-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 39: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 46,
+      "package": "WP-AOC-2021-04-1"
+    },
+    "AOC-2021-04-1::007-DRAW-NUMBERS": {
+      "program": "AOC-2021-04-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 39: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 46,
+      "package": "WP-AOC-2021-04-1"
+    },
+    "AOC-2021-04-1::008-CHECK-IF-BINGO": {
+      "program": "AOC-2021-04-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 39: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 46,
+      "package": "WP-AOC-2021-04-1"
+    },
+    "AOC-2021-04-1::009-CHECK": {
+      "program": "AOC-2021-04-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 39: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 46,
+      "package": "WP-AOC-2021-04-1"
+    },
+    "AOC-2021-04-2::001-MAIN": {
+      "program": "AOC-2021-04-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 42: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 48,
+      "package": "WP-AOC-2021-04-2"
+    },
+    "AOC-2021-04-2::002-READ": {
+      "program": "AOC-2021-04-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 42: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 48,
+      "package": "WP-AOC-2021-04-2"
+    },
+    "AOC-2021-04-2::003-PROCESS-RECORD": {
+      "program": "AOC-2021-04-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 42: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 48,
+      "package": "WP-AOC-2021-04-2"
+    },
+    "AOC-2021-04-2::004-READ-NUMBERS": {
+      "program": "AOC-2021-04-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 42: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 48,
+      "package": "WP-AOC-2021-04-2"
+    },
+    "AOC-2021-04-2::005-READ-BOARDS": {
+      "program": "AOC-2021-04-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 42: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 48,
+      "package": "WP-AOC-2021-04-2"
+    },
+    "AOC-2021-04-2::006-NEXT-BOARD": {
+      "program": "AOC-2021-04-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 42: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 48,
+      "package": "WP-AOC-2021-04-2"
+    },
+    "AOC-2021-04-2::007-DRAW-NUMBERS": {
+      "program": "AOC-2021-04-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 42: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 48,
+      "package": "WP-AOC-2021-04-2"
+    },
+    "AOC-2021-04-2::008-CHECK-IF-BINGO": {
+      "program": "AOC-2021-04-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 42: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 48,
+      "package": "WP-AOC-2021-04-2"
+    },
+    "AOC-2021-04-2::009-CHECK": {
+      "program": "AOC-2021-04-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d04.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 42: unexpected 'UNSIGNED-INT' in data entry STRING-PTR",
+      "t1_cases": 48,
+      "package": "WP-AOC-2021-04-2"
+    },
+    "AOC-2021-02-1::001-MAIN": {
+      "program": "AOC-2021-02-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d02.input (unbounded record count); T2b: I/O statement OPEN at d02a.cob:28",
+      "t1_cases": 45,
+      "package": "WP-AOC-2021-02-1"
+    },
+    "AOC-2021-02-1::002-READ": {
+      "program": "AOC-2021-02-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d02.input (unbounded record count); T2b: I/O statement READ at d02a.cob:36",
+      "t1_cases": 45,
+      "package": "WP-AOC-2021-02-1"
+    },
+    "AOC-2021-02-1::003-PROCESS-RECORD": {
+      "program": "AOC-2021-02-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d02.input (unbounded record count); T2b: unsupported construct UNSTRING at d02a.cob:42",
+      "t1_cases": 45,
+      "package": "WP-AOC-2021-02-1"
+    },
+    "AOC-2021-02-2::001-MAIN": {
+      "program": "AOC-2021-02-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d02.input (unbounded record count); T2b: I/O statement OPEN at d02b.cob:28",
+      "t1_cases": 45,
+      "package": "WP-AOC-2021-02-2"
+    },
+    "AOC-2021-02-2::002-READ": {
+      "program": "AOC-2021-02-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d02.input (unbounded record count); T2b: I/O statement READ at d02b.cob:36",
+      "t1_cases": 45,
+      "package": "WP-AOC-2021-02-2"
+    },
+    "AOC-2021-02-2::003-PROCESS-RECORD": {
+      "program": "AOC-2021-02-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d02.input (unbounded record count); T2b: unsupported construct UNSTRING at d02b.cob:42",
+      "t1_cases": 45,
+      "package": "WP-AOC-2021-02-2"
+    },
+    "AOC-2021-03-1::001-MAIN": {
+      "program": "AOC-2021-03-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d03.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 28: unexpected 'UNSIGNED-INT' in data entry I",
+      "t1_cases": 47,
+      "package": "WP-AOC-2021-03-1"
+    },
+    "AOC-2021-03-1::002-READ": {
+      "program": "AOC-2021-03-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d03.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 28: unexpected 'UNSIGNED-INT' in data entry I",
+      "t1_cases": 47,
+      "package": "WP-AOC-2021-03-1"
+    },
+    "AOC-2021-03-1::003-PROCESS-RECORD": {
+      "program": "AOC-2021-03-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d03.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 28: unexpected 'UNSIGNED-INT' in data entry I",
+      "t1_cases": 47,
+      "package": "WP-AOC-2021-03-1"
+    },
+    "AOC-2021-03-1::004-COMPUTE-GAMMA-DEC": {
+      "program": "AOC-2021-03-1",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d03.input (unbounded record count); T2b: parse errors: DATA DIVISION (LOCAL-STORAGE): line 28: unexpected 'UNSIGNED-INT' in data entry I",
+      "t1_cases": 47,
+      "package": "WP-AOC-2021-03-1"
+    },
+    "AOC-2021-03-2::001-MAIN": {
+      "program": "AOC-2021-03-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d03.input (unbounded record count); T2b: parse errors: DATA DIVISION (WORKING-STORAGE): line 34: unexpected 'UNSIGNED-INT' in data entry I",
+      "t1_cases": 40,
+      "package": "WP-AOC-2021-03-2"
+    },
+    "AOC-2021-03-2::002-READ": {
+      "program": "AOC-2021-03-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d03.input (unbounded record count); T2b: parse errors: DATA DIVISION (WORKING-STORAGE): line 34: unexpected 'UNSIGNED-INT' in data entry I",
+      "t1_cases": 40,
+      "package": "WP-AOC-2021-03-2"
+    },
+    "AOC-2021-03-2::003-PROCESS-RECORD": {
+      "program": "AOC-2021-03-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d03.input (unbounded record count); T2b: parse errors: DATA DIVISION (WORKING-STORAGE): line 34: unexpected 'UNSIGNED-INT' in data entry I",
+      "t1_cases": 40,
+      "package": "WP-AOC-2021-03-2"
+    },
+    "AOC-2021-03-2::004-FILTER-NUMBERS": {
+      "program": "AOC-2021-03-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d03.input (unbounded record count); T2b: parse errors: DATA DIVISION (WORKING-STORAGE): line 34: unexpected 'UNSIGNED-INT' in data entry I",
+      "t1_cases": 40,
+      "package": "WP-AOC-2021-03-2"
+    },
+    "AOC-2021-03-2::005-FILTER-BY-BIT": {
+      "program": "AOC-2021-03-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d03.input (unbounded record count); T2b: parse errors: DATA DIVISION (WORKING-STORAGE): line 34: unexpected 'UNSIGNED-INT' in data entry I",
+      "t1_cases": 40,
+      "package": "WP-AOC-2021-03-2"
+    },
+    "AOC-2021-03-2::006-COMPUTE-DECIMALS": {
+      "program": "AOC-2021-03-2",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) d03.input (unbounded record count); T2b: parse errors: DATA DIVISION (WORKING-STORAGE): line 34: unexpected 'UNSIGNED-INT' in data entry I",
+      "t1_cases": 40,
+      "package": "WP-AOC-2021-03-2"
+    }
+  }
+}

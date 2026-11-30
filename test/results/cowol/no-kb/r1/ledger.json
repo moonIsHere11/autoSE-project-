@@ -1,0 +1,190 @@
+{
+  "kb_version": "41e673ea2b6e3b7baa5a1cfbf3df561f93733e6e9ab94667149963da01120973",
+  "totals": {
+    "proven": 1,
+    "bounded": 0,
+    "tested": 2,
+    "unchecked": 0
+  },
+  "lanes": {
+    "verified": {
+      "packages": 4,
+      "merged": 3
+    },
+    "tests": {
+      "packages": 0,
+      "merged": 0
+    }
+  },
+  "packages": {
+    "WP-HELLOCBL": {
+      "status": "merged",
+      "programs": [
+        "HELLOCBL"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "5a775d7618d260a466c2ca35b87a9ef07cb18fae",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 14578,
+        "tokens_out": 2140
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-HELLOTSO": {
+      "status": "merged",
+      "programs": [
+        "HELLOTSO"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "08a5ac148e8653c6ad23b7e1a8875f0d7aa5cedc",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 14950,
+        "tokens_out": 3655
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-TOPACCTS": {
+      "status": "failed",
+      "programs": [
+        "TOPACCTS"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "max_steps after 2 submission(s)",
+      "attempts": 2,
+      "commit": null,
+      "lane": "verified",
+      "lane_reason": ""
+    },
+    "WP-FIZZBUZZ": {
+      "status": "merged",
+      "programs": [
+        "FIZZBUZZ"
+      ],
+      "module": "m02",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "548ac3b40a03da12624e3ebedd9f952b6f537a7a",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 15337,
+        "tokens_out": 2812
+      },
+      "test_failures": [],
+      "qa": null
+    }
+  },
+  "programs": {
+    "HELLOCBL": {
+      "package": "WP-HELLOCBL",
+      "status": "merged",
+      "levels": {
+        "tested": 1
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "HELLOTSO": {
+      "package": "WP-HELLOTSO",
+      "status": "merged",
+      "levels": {
+        "tested": 1
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "TOPACCTS": {
+      "package": "WP-TOPACCTS",
+      "status": "failed",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "FIZZBUZZ": {
+      "package": "WP-FIZZBUZZ",
+      "status": "merged",
+      "levels": {
+        "proven": 1
+      },
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    }
+  },
+  "modules": {
+    "m01": {
+      "packages": [
+        "WP-HELLOCBL",
+        "WP-HELLOTSO",
+        "WP-TOPACCTS"
+      ],
+      "gate": "green",
+      "complete": false,
+      "gate_summary": "2 paragraph(s) checked: 0 proven/bounded by T2, 0 blocked.",
+      "levels": {
+        "tested": 2
+      }
+    },
+    "m02": {
+      "packages": [
+        "WP-FIZZBUZZ"
+      ],
+      "gate": "green",
+      "complete": true,
+      "gate_summary": "1 paragraph(s) checked: 1 proven/bounded by T2, 0 blocked.",
+      "levels": {
+        "proven": 1
+      }
+    }
+  },
+  "paragraphs": {
+    "HELLOCBL::(MAIN)": {
+      "program": "HELLOCBL",
+      "level": "tested",
+      "why_not_proven": "T2a: input space not finite: reads input file(s) SOMECBL (unbounded record count); T2b: I/O statement OPEN at hellocbl.cob:23",
+      "t1_cases": 43,
+      "package": "WP-HELLOCBL"
+    },
+    "HELLOTSO::(MAIN)": {
+      "program": "HELLOTSO",
+      "level": "tested",
+      "why_not_proven": "T2a: MYNAMEIS: 95^20 possible values (> exhaustive limit 2,000); T2b: I/O statement DISPLAY at hellotso.cob:15",
+      "t1_cases": 44,
+      "package": "WP-HELLOTSO"
+    },
+    "FIZZBUZZ::(MAIN)": {
+      "program": "FIZZBUZZ",
+      "level": "proven",
+      "why_not_proven": "",
+      "t1_cases": 1,
+      "package": "WP-FIZZBUZZ"
+    }
+  }
+}

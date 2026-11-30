@@ -23,3 +23,6 @@ Open questions for the reviewer: 6 (see plan/architecture.md)
 [WP-AOC-2021-01-2] engineer started on AOC-2021-01-2 -> app.prev
 [WP-AOC-2021-04-1] engineer started on AOC-2021-04-1 -> app.boards
 [WP-AOC-2021-04-2] engineer started on AOC-2021-04-2 -> app.boards
+[score] aoc2021-galoisgirl/harness/r1: verifying 7 program(s) (1 without a Java class) ...
+[score] 7/8 programs pass; paragraphs {'proven': 0, 'bounded': 0, 'tested': 37, 'unchecked': 0}
+7/8 programs have a Java class

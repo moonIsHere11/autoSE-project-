@@ -1,0 +1,4 @@
+done: /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/claude-code/r1 (score it with bin/migrate score --source /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/claude-code/r1/source --target /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/claude-code/r1/migrated --out /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/claude-code/r1/score --arm claude-code)
+[score] aoc2021-galoisgirl/claude-code/r1: verifying 8 program(s) (0 without a Java class) ...
+[score] 8/8 programs pass; paragraphs {'proven': 0, 'bounded': 0, 'tested': 40, 'unchecked': 0}
+8/8 programs have a Java class; builds: True

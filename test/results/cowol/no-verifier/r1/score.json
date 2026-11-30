@@ -1,0 +1,50 @@
+{
+  "arm": "cowol/no-verifier/r1",
+  "source": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cowol/no-verifier/r1/source",
+  "target": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cowol/no-verifier/r1/migrated",
+  "seconds": 23.2,
+  "programs_in_scope": 4,
+  "programs_passed": 3,
+  "pass_rate": 0.75,
+  "paragraphs": {
+    "proven": 1,
+    "bounded": 0,
+    "tested": 2,
+    "unchecked": 1
+  },
+  "out_of_scope": {},
+  "programs": {
+    "FIZZBUZZ": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "proven": 1
+      }
+    },
+    "HELLOCBL": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 1
+      }
+    },
+    "HELLOTSO": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 1
+      }
+    },
+    "TOPACCTS": {
+      "passed": false,
+      "blockers": [
+        "(MAIN): T1 FAIL"
+      ],
+      "levels": {
+        "unchecked": 1
+      }
+    }
+  },
+  "verifier_verdict": "red",
+  "verifier_summary": "4 paragraph(s) checked: 1 proven/bounded by T2, 1 blocked.\nBlocked units: TOPACCTS::(MAIN): T1 FAIL"
+}

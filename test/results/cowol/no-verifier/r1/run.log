@@ -1,0 +1,48 @@
+[init] /home/mohit/Acads/sem_5/autose/autoSE-project-/.claude/worktrees/bench-medium-haiku/bench/repos/cowol -> /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cowol/no-verifier/r1/source
+[notes] 0 note(s) recorded in the KB overlay
+[kb] build --workspace (Phase 0) ...
+[kb] 4 programs, 0 copybooks, KB 41e673ea2b6e (1s)
+[plan] draft: 2 modules over 4 programs, 4 open question(s)
+
+Architecture plan:
+  cust                     domain    HELLOCBL, HELLOTSO, TOPACCTS
+  fizzbuzz                 isolated  FIZZBUZZ
+Migration order (callees first):
+  wave 1: WP-HELLOCBL, WP-HELLOTSO, WP-TOPACCTS, WP-FIZZBUZZ
+Lanes: 4 verified (against GnuCOBOL), 0 tests (QA-written tests; the verifier cannot run them)
+Open questions for the reviewer: 4 (see plan/architecture.md)
+[plan] written to /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cowol/no-verifier/r1/plan/ (architecture.md, order.md)
+[migrate] engineers: claude-haiku-5-5; gate tier: bounded; workers: 4
+[wave 0] scaffold committed on main (e9f611c5): AGENTS.md, conventions, 2 module packages
+[wave 1] 4 package(s) in parallel (workers=4): WP-HELLOCBL, WP-HELLOTSO, WP-TOPACCTS, WP-FIZZBUZZ
+[WP-HELLOCBL] engineer started on HELLOCBL -> app.cust
+[WP-HELLOTSO] engineer started on HELLOTSO -> app.cust
+[WP-TOPACCTS] engineer started on TOPACCTS -> app.cust
+[WP-FIZZBUZZ] engineer started on FIZZBUZZ -> app.fizzbuzz
+[WP-HELLOTSO] submit #1 -> GREEN (S-0001)
+[WP-HELLOTSO] merged into main (d2358547) after 1 submission(s)
+[WP-HELLOCBL] submit #1 -> GREEN (S-0001)
+[WP-HELLOCBL] merged into main (fba53ebf) after 1 submission(s)
+[WP-FIZZBUZZ] submit #1 -> GREEN (S-0001)
+[WP-FIZZBUZZ] merged into main (3a914826) after 1 submission(s)
+[WP-TOPACCTS] submit #1 -> GREEN (S-0001)
+[WP-TOPACCTS] merged into main (a579ec50) after 1 submission(s)
+[wave 1] curator: 0 finding(s) accepted into the KB overlay (version 41e673ea2b6e+0), 0 rejected, 1 for a human
+
+{
+ "packages": {
+  "merged": [
+   "WP-FIZZBUZZ",
+   "WP-HELLOCBL",
+   "WP-HELLOTSO",
+   "WP-TOPACCTS"
+  ]
+ },
+ "modules": {}
+}
+
+Report: /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cowol/no-verifier/r1/REPORT.md
+Migrated repo (main = verified code only): /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cowol/no-verifier/r1/migrated
+[score] cowol/no-verifier/r1: verifying 4 program(s) (0 without a Java class) ...
+[score] 3/4 programs pass; paragraphs {'proven': 1, 'bounded': 0, 'tested': 2, 'unchecked': 1}
+4/4 programs have a Java class

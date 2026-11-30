@@ -1,0 +1,3 @@
+{"label": "cowol/claude-code/r1", "repo": "cowol", "arm": "claude-code", "rep": 1, "member": "moonishere", "model": "claude-haiku-5-5",
+ "workers": 4, "attempts": 3, "lean": true, "harness_commit": "b74c493", "run_exit": 0, "score_exit": 0,
+ "run_seconds": 526, "score_seconds": 47, "finished": "2026-12-01T00:57:35+05:30"}

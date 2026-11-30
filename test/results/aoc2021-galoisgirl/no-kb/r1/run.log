@@ -1,0 +1,90 @@
+[init] /home/mohit/Acads/sem_5/autose/autoSE-project-/.claude/worktrees/bench-medium-haiku/bench/repos/aoc2021-galoisgirl -> /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/no-kb/r1/source
+[notes] 0 note(s) recorded in the KB overlay
+[kb] build --workspace (Phase 0) ...
+[kb] 8 programs, 0 copybooks, KB 7392f54f3f0d (3s)
+[plan] draft: 6 modules over 8 programs, 6 open question(s)
+
+Architecture plan:
+  prev                     domain    AOC-2021-01-1, AOC-2021-01-2
+  boards                   domain    AOC-2021-04-1, AOC-2021-04-2
+  aoc-2021-02-1            isolated  AOC-2021-02-1
+  aoc-2021-02-2            isolated  AOC-2021-02-2
+  aoc-2021-03-1            isolated  AOC-2021-03-1
+  aoc-2021-03-2            isolated  AOC-2021-03-2
+Migration order (callees first):
+  wave 1: WP-AOC-2021-01-1, WP-AOC-2021-01-2, WP-AOC-2021-04-1, WP-AOC-2021-04-2, WP-AOC-2021-02-1, WP-AOC-2021-02-2, WP-AOC-2021-03-1, WP-AOC-2021-03-2
+Lanes: 8 verified (against GnuCOBOL), 0 tests (QA-written tests; the verifier cannot run them)
+Open questions for the reviewer: 6 (see plan/architecture.md)
+[plan] written to /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/no-kb/r1/plan/ (architecture.md, order.md)
+[migrate] engineers: claude-haiku-5-5; gate tier: bounded; workers: 4
+[wave 0] scaffold committed on main (1fa8e678): AGENTS.md, conventions, 6 module packages
+[wave 1] 8 package(s) in parallel (workers=4): WP-AOC-2021-01-1, WP-AOC-2021-01-2, WP-AOC-2021-04-1, WP-AOC-2021-04-2, WP-AOC-2021-02-1, WP-AOC-2021-02-2, WP-AOC-2021-03-1, WP-AOC-2021-03-2
+[WP-AOC-2021-01-1] engineer started on AOC-2021-01-1 -> app.prev
+[WP-AOC-2021-01-2] engineer started on AOC-2021-01-2 -> app.prev
+[WP-AOC-2021-04-1] engineer started on AOC-2021-04-1 -> app.boards
+[WP-AOC-2021-04-2] engineer started on AOC-2021-04-2 -> app.boards
+[WP-AOC-2021-01-2] submit #1 -> RED (S-0001): VALUE_MISMATCH stdout:d01b.cob:32:WS-NUM. likely WS-NUM (9(4)): rounds differently by one unit in the last place (COBOL ROUNDED = half away from zero; truncatio
+[WP-AOC-2021-01-1] submit #1 -> RED (S-0001): VALUE_MISMATCH stdout:d01a.cob:28:WS-NUM.  Field WS-NUM PIC 9(4) -> wsNum:long. (same failure affects 3 units: 001-MAIN, 002-READ, 003-PROCESS-RECORD)
+[WP-AOC-2021-04-1] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-04-1] merged into main (8cb36ce5) after 1 submission(s)
+[WP-AOC-2021-02-1] engineer started on AOC-2021-02-1 -> app.aoc_2021_02_1
+[WP-AOC-2021-04-2] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-04-2] merged into main (170dfc63) after 1 submission(s)
+[WP-AOC-2021-02-2] engineer started on AOC-2021-02-2 -> app.aoc_2021_02_2
+[WP-AOC-2021-01-1] submit #2 -> RED (S-0002): VALUE_MISMATCH stdout:d01a.cob:28:WS-NUM. likely WS-NUM (9(4)): truncated where COBOL ROUNDED rounds half away from zero (or vice versa) Field WS-NUM PIC 9(4) -
+[WP-AOC-2021-01-2] submit #2 -> RED (S-0002): VALUE_MISMATCH stdout:d01b.cob:32:WS-NUM. likely WS-NUM (9(4)): truncated where COBOL ROUNDED rounds half away from zero (or vice versa) Field WS-NUM PIC 9(4) -
+[WP-AOC-2021-01-1] submit #3 -> RED (S-0003): VALUE_MISMATCH stdout:d01a.cob:28:WS-NUM. likely WS-NUM (9(4)): truncated where COBOL ROUNDED rounds half away from zero (or vice versa) Field WS-NUM PIC 9(4) -
+[WP-AOC-2021-01-1] FAILED: attempts_exhausted after 3 submission(s); branch wp/WP-AOC-2021-01-1 kept for a human
+[WP-AOC-2021-03-1] engineer started on AOC-2021-03-1 -> app.aoc_2021_03_1
+[WP-AOC-2021-02-2] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-02-2] merged into main (e1f46a84) after 1 submission(s)
+[WP-AOC-2021-03-2] engineer started on AOC-2021-03-2 -> app.aoc_2021_03_2
+[WP-AOC-2021-02-1] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-02-1] merged into main (b029db70) after 1 submission(s)
+[WP-AOC-2021-03-1] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-03-1] merged into main (8229edec) after 1 submission(s)
+[WP-AOC-2021-01-2] submit #3 -> RED (S-0003): VALUE_MISMATCH stdout:d01b.cob:32:WS-NUM.  Field WS-NUM PIC 9(4) -> wsNum:long. (same failure affects 3 units: 001-MAIN, 002-READ, 003-PROCESS-RECORD)
+[WP-AOC-2021-01-2] FAILED: attempts_exhausted after 3 submission(s); branch wp/WP-AOC-2021-01-2 kept for a human
+[WP-AOC-2021-03-2] submit #1 -> GREEN (S-0001)
+[WP-AOC-2021-03-2] merged into main (c680de53) after 1 submission(s)
+[module m02] module gate: re-verifying 2 program(s) on main (tier bounded) ...
+[module m02] module gate GREEN
+[module m03] module gate: re-verifying 1 program(s) on main (tier bounded) ...
+[module m03] module gate GREEN
+[module m04] module gate: re-verifying 1 program(s) on main (tier bounded) ...
+[module m04] module gate GREEN
+[module m05] module gate: re-verifying 1 program(s) on main (tier bounded) ...
+[module m05] module gate GREEN
+[module m06] module gate: re-verifying 1 program(s) on main (tier bounded) ...
+[module m06] module gate GREEN
+
+{
+ "packages": {
+  "failed": [
+   "WP-AOC-2021-01-1",
+   "WP-AOC-2021-01-2"
+  ],
+  "merged": [
+   "WP-AOC-2021-02-1",
+   "WP-AOC-2021-02-2",
+   "WP-AOC-2021-03-1",
+   "WP-AOC-2021-03-2",
+   "WP-AOC-2021-04-1",
+   "WP-AOC-2021-04-2"
+  ]
+ },
+ "modules": {
+  "m01": "nothing merged",
+  "m02": "green",
+  "m03": "green",
+  "m04": "green",
+  "m05": "green",
+  "m06": "green"
+ }
+}
+
+Report: /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/no-kb/r1/REPORT.md
+Migrated repo (main = verified code only): /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/aoc2021-galoisgirl/no-kb/r1/migrated
+[score] aoc2021-galoisgirl/no-kb/r1: verifying 6 program(s) (2 without a Java class) ...
+[score] 6/8 programs pass; paragraphs {'proven': 0, 'bounded': 0, 'tested': 34, 'unchecked': 0}
+6/8 programs have a Java class
