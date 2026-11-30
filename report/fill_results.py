@@ -7,7 +7,8 @@
 
 Blocks handled: main (Table 6), cost (Table 7), failures (Table 9). A block keeps its `Table:` caption line and only
 the table body is regenerated, so re-running is safe. Cells with no evidence stay "–".
-Tables 8 (verifier self-test, docs/RESULTS.md) and 10 (blind ratings) are filled by hand.
+Table 8 (verifier self-test, copied from docs/RESULTS.md) is filled by hand. A claude-code run with 0 Java classes is
+reported as "invalid" and a missing one as "not run".
 
 Definitions (see Table 5 of the report):
   Class coverage   COBOL programs with a Java class / programs            (stats.json, every arm)
@@ -88,6 +89,12 @@ def table(header, rows):
     return "\n".join(lines)
 
 
+def invalid_cc(arm, r):
+    """A claude-code run that migrated nothing (0 classes) is an aborted/invalid run, not a result: the headless session
+    skipped every program (fixed in harness commit 7cf2ca4). It is excluded and reported as such."""
+    return arm == "claude-code" and r.ok and (r.stats.get("with_class") or 0) == 0
+
+
 def main_table(R):
     hdr = ["Dataset", "Arm", "Class coverage", "Builds", "Merged", "QA catches", "First-try", "Attempts / merged", "Failed / blocked"]
     rows = []
@@ -95,7 +102,10 @@ def main_table(R):
         for arm, an in ARMS:
             r = R[(ds, arm)]
             if not r.ok:
-                rows.append([dn, an] + [DASH] * 7 if arm != "claude-code" else [dn, an, DASH, DASH] + ["n/a"] * 5)
+                rows.append([dn, an] + [DASH] * 7 if arm != "claude-code" else [dn, an] + ["not run"] * 7)
+                continue
+            if invalid_cc(arm, r):
+                rows.append([dn, an] + ["invalid"] * 7)
                 continue
             cov = f"{r.stats.get('with_class')}/{r.stats.get('programs')}" if r.stats else DASH
             if arm == "claude-code":
@@ -121,7 +131,10 @@ def cost_table(R):
         for arm, an in ARMS:
             r = R[(ds, arm)]
             if not r.ok:
-                rows.append([dn, an, DASH, DASH, DASH, "n/a" if arm != "claude-code" else DASH, DASH, DASH])
+                rows.append([dn, an] + (["not run"] * 6 if arm == "claude-code" else [DASH, DASH, DASH, "n/a", DASH, DASH]))
+                continue
+            if invalid_cc(arm, r):
+                rows.append([dn, an] + ["invalid"] * 6)
                 continue
             mins = r.meta.get("run_seconds", 0) / 60
             tok = r.tokens()

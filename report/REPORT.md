@@ -23,7 +23,12 @@ runs the original program under GnuCOBOL as the oracle, plus QA-written tests wh
 reaches the migrated repository only through a validator gate. We instantiate the approach for COBOL to Java and
 evaluate it in an ablation study on three real IBM/AWS estates (91 programs, 35.7k lines of CICS, DB2 and VSAM code),
 comparing the full harness, a harness without the knowledge base, and plain Claude Code, all with the same model
-(Haiku 5.5, low effort). **Results: to be filled once the ablation runs are final.**
+(Haiku 5.5, low effort). With one repetition per cell, the harness merged 75 of 91 work packages against 70 without the
+knowledge base (it helped on two estates and hurt on one) at about 26% more tokens per migrated program. Plain Claude
+Code reached the same coverage on CardDemo (25 of 31 programs) in about a fifth of the time, but without any check on
+its output, and only that one of the three baseline runs is valid. Counterexample repair was not exercised in this
+study, so the verifier is validated separately on a planted-bug corpus: no false positives, but 75% of planted Java bugs
+caught, short of our 90% target.
 
 # 1 Introduction
 
@@ -53,14 +58,14 @@ We therefore propose an agentic, verification-first harness and make four contri
 2. **An independent verification gate** with a tiered evidence ladder (build and static rules, differential testing
    against GnuCOBOL, bounded proofs, contracts) that returns concrete counterexamples to the generator, plus a
    **two-lane design** that still migrates programs the oracle cannot run (CICS, DB2, VSAM) with QA-first tests and
-   labels them as weaker evidence.
+   labels them as weaker evidence. The gate is validated on a planted-bug corpus; the ablation exercises only its tests
+   lane.
 3. **A reproducible ablation platform** (Section 4) comparing the full harness, a harness without its knowledge base,
    and plain Claude Code, on three real estates, with metrics that separate *coverage*, *evidence strength* and *cost*.
 4. **An open implementation** with datasets, scripts and saved run evidence (see Availability).
 
 The rest of the paper is structured as follows. Section 2 gives the motivation and overview and explains each design
-decision. Section 3 describes the agents and the verifier. Section 4 details the experiments, metrics and (pending)
-results. Section 5 discusses related work and Section 6 concludes.
+decision. Section 3 describes the agents and the verifier. Section 4 details the experiments, metrics and results. Section 5 discusses related work and Section 6 concludes.
 
 # 2 Motivation and Overview
 
@@ -177,6 +182,7 @@ Table: Table 3: Verification tiers (verified lane) and the evidence they give.
 |---|---|---|
 | T0 | Java builds; static rules (no `double` for decimals, no clock/network, no hard-coded outputs, every paragraph mapped, counterexample constants not copied) | necessary, not sufficient |
 | T1 | differential run of COBOL and Java on boundary, literal-seeded and random inputs; stdout, files and exit code compared byte for byte | strong testing |
+| T1u | random PIC-domain states through one paragraph, compared with a reference (emitted Java, or the validated COBOL model for Python and Go) | localises a failure to a paragraph |
 | T2a / T2b | exhaustive input enumeration for small programs; JBMC bounded proof that a paragraph equals its Java method | proof where eligible |
 | T3 | OpenJML contracts derived from the COBOL (ranges, frame, exact result) | proof where eligible |
 
@@ -231,7 +237,10 @@ the Claude Code CLI, on the same input:
 * **No-verifier** (build-only gate): defined, but identical to Harness on the tests-lane datasets, so it is reserved for
   the small verified-lane datasets.
 
-This gives 3 datasets $\times$ 3 arms = 9 runs, one repetition each, plus an optional second repetition if budget allows.
+This gives 3 datasets $\times$ 3 arms = 9 planned runs, one repetition each. Seven are valid. The first plain-agent
+attempts on GenApp and Health APIs skipped every program because of a task-file defect (fixed in harness commit
+`7cf2ca4`): the GenApp run was discarded, and the Health APIs run, made before the fix, is excluded as invalid
+(Tables 6 and 7).
 
 **Protocol.** Each member runs their own dataset with a single scripted command that executes the arms in order,
 scores them and saves the evidence (`meta.json`, `ledger.json`, `REPORT.md`, `score.json`, `stats.json`, `run.log`)
@@ -255,16 +264,11 @@ Table: Table 5: Metrics, what each measures and which arms it applies to. [wide]
 | Failed and blocked | packages not merged, with reason (budget, tests, callee) | harness, no-KB |
 | Tokens, USD, minutes | model tokens in/out (engineer and QA agents; Claude Code: from its usage report) and USD where reported; wall clock; tokens and minutes per program with a Java class | all |
 | Verifier validation | false positives on correct translations; planted-bug detection per tier; paragraphs by level | verifier |
-| Blind quality rating | 1 to 5 stars on five criteria (below) | all |
 
-**Blind quality review (planned).** Coverage and test passes do not measure *quality*, and QA's tests are only a
-reading of the COBOL. Following the blind user-study design of agentic knowledge-management work [12], we plan to
-anonymise the arms ("config 1" to "config 3") for a sample of programs per dataset and ask raters who did not run that
-arm to score the migrated Java from 1 to 5 on *Fidelity* (does it capture the COBOL's rules), *Coherence* (structure,
-naming, readable Java rather than JOBOL), *Completeness* (nothing skipped or stubbed), *Conciseness*, and *Overall*,
-with free-text comments. The protocol is fixed here; the ratings are collected after the runs are final.
+Coverage and test passes do not measure code *quality*, and QA's tests are only a reading of the COBOL; we did not run
+a blind rating study (Section 6).
 
-**Hypotheses** (not results): H1, the harness covers at least as many programs as plain Claude Code and attaches
+**Hypotheses** (judged at the end of Section 4.3): H1, the harness covers at least as many programs as plain Claude Code and attaches
 evidence that the plain agent lacks; H2, the harness is at least as good as No-KB on merged packages, attempts and
 tokens; H3, the gates catch real defects (QA catches above zero; the verifier gives no false positives and catches most
 planted bugs, against a target of 90% in the proposal); H4, the harness costs more tokens per run but not more per
@@ -272,8 +276,9 @@ planted bugs, against a target of 90% in the proposal); H4, the harness costs mo
 
 ## 4.3 Results
 
-*Results pending: the ablation runs were still in progress when this draft was written. Cells marked "–" are filled
-from the saved evidence by `report/fill_results.py`; no number below is final.*
+All numbers come from the saved evidence in `test/results/` (Haiku 5.5, effort low, one repetition per cell) through
+`report/fill_results.py`, apart from Table 8, which is copied from the verifier self-test (`docs/RESULTS.md`).
+"Invalid" marks a plain-agent run that migrated nothing and is excluded.
 
 **RQ1 (effectiveness).** Does the harness migrate real CICS, DB2 and VSAM estates more completely than plain Claude
 Code, and with what evidence? Table 6 reports coverage, builds and merge outcomes per dataset and arm.
@@ -283,19 +288,33 @@ Table: Table 6: RQ1 and RQ2: coverage and merge outcomes per dataset and arm (on
 
 | Dataset | Arm | Class coverage | Builds | Merged | QA catches | First-try | Attempts / merged | Failed / blocked |
 |---|---|---|---|---|---|---|---|---|
-| CardDemo | Harness | – | – | – | – | – | – | – |
-| CardDemo | No-KB | – | – | – | – | – | – | – |
-| CardDemo | Claude Code | – | – | n/a | n/a | n/a | n/a | n/a |
-| GenApp | Harness | – | – | – | – | – | – | – |
-| GenApp | No-KB | – | – | – | – | – | – | – |
-| GenApp | Claude Code | – | – | n/a | n/a | n/a | n/a | n/a |
-| Health APIs | Harness | – | – | – | – | – | – | – |
-| Health APIs | No-KB | – | – | – | – | – | – | – |
-| Health APIs | Claude Code | – | – | n/a | n/a | n/a | n/a | n/a |
+| CardDemo | Harness | 25/31 | by gate | 25/31 | 1 | 24/25 | 1.0 | 6 / 0 |
+| CardDemo | No-KB | 20/31 | by gate | 20/31 | 1 | 19/20 | 1.1 | 11 / 0 |
+| CardDemo | Claude Code | 25/31 | yes | n/a | n/a | n/a | n/a | n/a |
+| GenApp | Harness | 25/31 | by gate | 25/31 | 3 | 22/25 | 1.1 | 6 / 0 |
+| GenApp | No-KB | 29/31 | by gate | 29/31 | 0 | 29/29 | 1.0 | 2 / 0 |
+| GenApp | Claude Code | not run | not run | not run | not run | not run | not run | not run |
+| Health APIs | Harness | 25/29 | by gate | 25/29 | 0 | 25/25 | 1.0 | 1 / 3 |
+| Health APIs | No-KB | 21/29 | by gate | 21/29 | 3 | 18/21 | 1.1 | 4 / 4 |
+| Health APIs | Claude Code | invalid | invalid | invalid | invalid | invalid | invalid | invalid |
 <!-- END:main -->
+
+*Finding.* On CardDemo, the only estate with a valid baseline, plain Claude Code and the harness reach the same
+coverage (25 of 31 programs with a Java class), and the baseline's tree compiles. The baseline took 16 minutes against
+84, but its headless session ended while its own sub-agents were still working (6 programs got no class) and nothing
+checks its code beyond compilation, whereas every harness-merged package passed QA's tests before reaching `main`.
+Across the three estates the harness merged 75 of 91 packages, 71 of them on the first submission. Its 16 unmerged
+packages (Table 9) were mostly generation limits, not gate rejections: 7 ran out of step budget, 4 exhausted their
+attempts, 2 gave up, and 3 were blocked by a failed callee.
 
 **RQ2 (knowledge base).** How much does the Phase 0 KB contribute? The Harness and No-KB rows of Table 6 differ only
 in `--no-kb`, and Table 7 adds their token and time cost.
+
+*Finding.* The KB's effect is not consistent. Removing it lowered merges on CardDemo (20 against 25) and Health APIs
+(21 against 25) but raised them on GenApp (29 against 25), 70 against 75 in total. The unmerged sets of the two arms
+barely overlap (3 programs on CardDemo, none on GenApp, 1 on Health APIs), which suggests that run-to-run variance
+explains a large part of the differences. The KB did not reduce effort either: attempts per merged package were 1.0 to
+1.1 in both arms, and the KB arm used 16% to 36% more tokens per migrated program.
 
 **RQ3 (cost).** What does each arm cost per migrated program? Table 7 reports wall clock, tokens and Claude Code's
 reported USD cost.
@@ -305,64 +324,78 @@ Table: Table 7: RQ2 and RQ3: cost per dataset and arm. Harness tokens include en
 
 | Dataset | Arm | Minutes | Tokens in (k) | Tokens out (k) | USD | Tokens / class (k) | Minutes / class |
 |---|---|---|---|---|---|---|---|
-| CardDemo | Harness | – | – | – | n/a | – | – |
-| CardDemo | No-KB | – | – | – | n/a | – | – |
-| CardDemo | Claude Code | – | – | – | – | – | – |
-| GenApp | Harness | – | – | – | n/a | – | – |
-| GenApp | No-KB | – | – | – | n/a | – | – |
-| GenApp | Claude Code | – | – | – | – | – | – |
-| Health APIs | Harness | – | – | – | n/a | – | – |
-| Health APIs | No-KB | – | – | – | n/a | – | – |
-| Health APIs | Claude Code | – | – | – | – | – | – |
+| CardDemo | Harness | 84 | 15567 | 1974 | n/a | 702 | 3.3 |
+| CardDemo | No-KB | 83 | 10395 | 1730 | n/a | 606 | 4.2 |
+| CardDemo | Claude Code | 16 | 26164 | 1692 | 3.84 | 1114 | 0.6 |
+| GenApp | Harness | 70 | 9583 | 2036 | n/a | 465 | 2.8 |
+| GenApp | No-KB | 78 | 8773 | 1948 | n/a | 370 | 2.7 |
+| GenApp | Claude Code | not run | not run | not run | not run | not run | not run |
+| Health APIs | Harness | 65 | 8462 | 1974 | n/a | 417 | 2.6 |
+| Health APIs | No-KB | 59 | 4977 | 1465 | n/a | 307 | 2.8 |
+| Health APIs | Claude Code | invalid | invalid | invalid | invalid | invalid | invalid |
 <!-- END:cost -->
+
+*Finding.* Both harness arms needed about the same wall clock in total (219 and 220 minutes over the three estates) and
+the harness used more tokens: 33.6M input and 6.0M output against 24.1M and 5.1M, i.e. about 528k against 418k tokens
+per migrated program (26% more). Engineer and QA agents both count; QA agents alone used 3.7M of the 8.5M input tokens
+on Health APIs. Claude Code's CardDemo run cost 3.84 USD and 1.7M output tokens, but its input figure is dominated by
+cache reads and is not comparable with the harness (the harness runs on a subscription login and reports no USD).
 
 **RQ4 (gates and failure modes).** What do the gates catch, how trustworthy is the verifier, and why do packages
 fail? Table 8 reports the verifier's validation on the planted-bug corpus, and Table 9 classifies unmerged packages.
 
-Table: Table 8: RQ4a: verifier validation on the planted-bug corpus (Java: 14 programs; Python and Go: a 6-program subset). Source: verifier self-test.
+Table: Table 8: RQ4a: verifier validation on the planted-bug corpus (Java: 14 programs, 101 paragraphs, all tiers; Python and Go: a 6-program, 39-paragraph subset, fast mode without T3). Source: verifier self-test.
 
 | Measure | Java | Python | Go |
 |---|---|---|---|
-| False positives on correct translations | – | – | – |
-| Paragraphs accepted / total | – | – | – |
-| Paragraphs at level 2 or 3 (proof) | – | – | – |
-| Planted bugs caught (all) | – | – | – |
-| Planted bugs caught by T0 / T1 / T2 / T3 | – | – | – |
+| False positives on correct translations | 0 | 0 | 0 |
+| Paragraphs accepted / total | 97 / 101 | 39 / 39 | 39 / 39 |
+| Paragraphs at level 2 or 3 (proof) | 18 | 16 | 16 |
+| Planted bugs caught (all) | 75% (41/55) | 75% (18/24) | 88% (21/24) |
+| Caught, of those that change behaviour | 80% (41/51) | 90% (18/20) | 91% (21/23) |
+| Caught by T0 / T1 / T2 / T3 | 4 / 37 / 7 / 0 | 1 / 16 / 11 / n/a | 1 / 20 / 12 / n/a |
 
 <!-- BEGIN:failures -->
 Table: Table 9: RQ4b: reasons packages were not merged (harness arms).
 
 | Dataset | Arm | Out of step budget | Attempts exhausted | Model gave up | Blocked by callee | Other |
 |---|---|---|---|---|---|---|
-| CardDemo | Harness | – | – | – | – | – |
-| CardDemo | No-KB | – | – | – | – | – |
-| GenApp | Harness | – | – | – | – | – |
-| GenApp | No-KB | – | – | – | – | – |
-| Health APIs | Harness | – | – | – | – | – |
-| Health APIs | No-KB | – | – | – | – | – |
+| CardDemo | Harness | 3 | 2 | 1 | 0 | 0 |
+| CardDemo | No-KB | 7 | 1 | 3 | 0 | 0 |
+| GenApp | Harness | 3 | 2 | 1 | 0 | 0 |
+| GenApp | No-KB | 2 | 0 | 0 | 0 | 0 |
+| Health APIs | Harness | 1 | 0 | 0 | 3 | 0 |
+| Health APIs | No-KB | 2 | 2 | 0 | 4 | 0 |
 <!-- END:failures -->
 
-**Blind quality ratings.** Table 10 will hold the mean ratings (1 to 5) over the sampled programs, in the layout used
-by agentic knowledge-management studies [12].
+*Finding.* On the verifier corpus there were no false positives, and differential testing (T1) does almost all the
+catching: of 55 planted Java bugs, 41 (75%) were caught, 37 by T1, 7 by exhaustive enumeration (T2a, only for programs
+small enough) and none by bounded proofs or contracts (T2b, T3), which were eligible for only 7% and 16% of
+paragraphs. This misses the 90% target of our proposal (80% of the bugs that change behaviour). In the ablation,
+no verified-lane program was run, so the repair loop on verifier counterexamples was not exercised (zero repair rounds
+in all six harness runs). The gate that did work was QA-first testing: 4 packages per arm (4 of 91) failed a QA test and
+were merged after one repair. The defects were concrete, for example a message length of 23 instead of 24 characters for
+the "Transaction ended" text (GenApp `LGTESTP3` in the Harness arm, Health APIs `HCAZMENU` in No-KB), a missing
+`MAPFAIL` branch on the first `RECEIVE` (`HCMAPL01`), a missing `LINK` to the error queue program and an unguarded
+absent COMMAREA (`LGAPDB01`), and a `NumberFormatException` on empty input (`COTRN00C`). Unmerged programs were not
+systematically larger than merged ones (CardDemo harness: 565 against 691 lines on average).
 
-Table: Table 10: Mean blind ratings by arm (1 to 5, sampled programs).
-
-| Arm | Fidelity | Coherence | Completeness | Conciseness | Overall |
-|---|---|---|---|---|---|
-| Claude Code | – | – | – | – | – |
-| No-KB | – | – | – | – | – |
-| Harness | – | – | – | – | – |
-
-**Qualitative findings.** *To be written after the runs: representative counterexamples caught by the gate, QA tests
-that disputed a program's reading, packages that failed and why, and rater comments.*
+**Hypotheses.** *H1* (harness covers at least as much as plain Claude Code and attaches evidence it lacks) is
+inconclusive: a tie on the one valid comparison, with QA evidence but five times the wall clock. *H2* (harness at least
+as good as No-KB) holds only in part: more packages merged overall (75 against 70) and equal attempts, but reversed on
+GenApp and 26% more tokens. *H3* (gates catch real defects) holds in part: no false positives and real QA catches, but
+the 90% detection target was missed (75%). *H4* (more tokens per run, but not per evidenced program) cannot be
+evaluated, since the baseline has no tests to count as evidence; the first half holds.
 
 ## 4.4 Threats to Validity
 
 *Construct.* On the tests lane the oracle is QA's reading of the COBOL, not the COBOL's own output, so QA-gated merges
 are weaker evidence than verified-lane passes; the Claude Code arm has no QA tests and is judged only by coverage and
-compilation. *Internal.* Runs are not deterministic and each cell is one repetition; members ran on different machines
-and plan limits, so wall-clock time is only roughly comparable; the lean configuration removes the reviewer and planner
-agent. *External.* Three estates and one small model at low effort: conclusions may not transfer to other estates,
+compilation. *Internal.* Runs are not deterministic and each cell is one repetition; only one of three plain-agent
+baselines is valid, and its session ended before its sub-agents finished; members ran on different machines and plan
+limits, so wall-clock time is only roughly comparable; the lean configuration removes the reviewer and planner agent.
+The scorer also puts three CardDemo programs in the verified scope that cannot be linked against GnuCOBOL (calls to
+`CEEDAYS`, `MVSWAIT`, `CBSTM03B`); this is a scoping issue, not evidence about the Java. *External.* Three estates and one small model at low effort: conclusions may not transfer to other estates,
 dialects (the reference is GnuCOBOL 3.2, not IBM Enterprise COBOL) or models. The verifier ablation cannot be answered on
 these datasets because none has verified-lane programs. *Conclusion.* Without repetitions we report counts, not
 significance, and treat differences as indicative.
@@ -391,23 +424,32 @@ manner of recent agentic architecture-knowledge work [12].
 
 We presented a verification-first agentic harness that decomposes COBOL-to-Java migration into extraction, planning,
 generation and validation roles under a deterministic orchestrator, so that code reaches the migrated repository only
-after an independent check, and unattempted or weakly evidenced work is labelled rather than hidden. An ablation on three
-real estates with a plain-agent baseline is designed and its metrics are fixed; the findings will be reported in
-Section 4.3 once the runs are final.
+after an independent check, and unattempted or weakly evidenced work is labelled rather than hidden. In an ablation on three
+real CICS, DB2 and VSAM estates the harness migrated 75 of 91 packages, each passing QA's tests, but the effect of its knowledge base was inconsistent across estates, it cost about 26% more tokens per
+program, and a plain agent matched its coverage on the one valid comparison. The verifier itself has no false
+positives on its corpus and catches 75% of planted Java bugs, below our target. The study is therefore best read as
+evidence about the tests lane at scale, not yet about verified equivalence with a real model.
 
-Future work: run second and third repetitions and the verified-lane datasets to answer the verifier ablation; add
-rater-based quality review; extend the verifier to more constructs (`DIVIDE`, `REDEFINES`, automatic loop invariants);
+Future work: rerun the plain-agent baseline on GenApp and Health APIs, and add second and third repetitions; run the
+verified-lane datasets (for example `cwxt-payroll`) with a real model to exercise counterexample repair and the
+no-verifier arm; add a blind rating study of the migrated Java by raters who did not run the arm, scoring fidelity,
+coherence, completeness, conciseness and overall quality as in the AgenticAKM user study [12]; extend the verifier to more constructs (`DIVIDE`, `REDEFINES`, automatic loop invariants);
 build target profiles for Python and Go (the verifier already supports them); generate solved semantics (`PIC`
 truncation, `ROUNDED`, `COMP-3`) from templates over the runtime library instead of asking the model; and route work by
 difficulty, escalating from a small to a larger model on repeated failure.
 
 # AI-Use Disclosure and Availability
 
-The evaluated system calls Claude Haiku 5.5 through Claude Code. During development the authors used Claude Code (several
-Claude models) for implementation, test writing and drafting of documentation and of this report; generated code was run
-against the repository's unit and end-to-end tests and reviewed by the authors, and every number in the report comes from
-saved run evidence. *[Authors: confirm and add prompts or session records as the course requires.]* Code, datasets,
-scripts and results: <https://github.com/moonIsHere11/autoSE-project->.
+*Inside the system:* the engineer, QA and curator agents use Claude Haiku 5.5 through the local Claude Code CLI in the
+ablation runs, Groq-hosted models during development, and small local Ollama models for Phase 0's optional paragraph
+summaries. All prompts are in the repository (`harness/prompt.py`, `migrate/`, `bench/claude_code_arm.sh`) and every model
+output of the ablation runs is logged in `test/results/*/*/r1/`. *Building the system:* Claude Code was used as a coding
+assistant for substantial parts of the implementation, tests and documentation (68 of 167 commits carry a Co-Authored-By
+trailer; the specs and plans it worked from are in `docs/superpowers/`). Its output was checked by the unit and
+end-to-end tests, lint and type checks, the independent oracles of the Phase 0 evaluation and the verifier. *This report*
+was drafted with Claude Code from the repository's documents and saved run evidence; its tables are produced by
+`report/fill_results.py` or copied from `docs/RESULTS.md`. Code, datasets, scripts and results:
+<https://github.com/moonIsHere11/autoSE-project->.
 
 # References
 
