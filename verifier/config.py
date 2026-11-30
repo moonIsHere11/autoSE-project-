@@ -91,6 +91,7 @@ class T2Config(_Strict):
     mutants: int = 5
     mutants_fast: int = 3
     min_kill_rate: float = 0.6
+    jbmc_memory_mb: int = 5120  # per JBMC container (the default sandbox cap is limits.memory_mb)
     t1u_fast: int = 200
     t1u_full: int = 1000
     fast_budget_s: float = 120.0  # total T2b time per program in fast mode; later units are SKIPPED
@@ -143,3 +144,27 @@ def load_config(path: str | Path | None = None) -> VerifierConfig:
     with open(path, "rb") as fh:
         data = tomllib.load(fh)
     return VerifierConfig.model_validate(data)
+
+
+VALIDATED_DIALECTS = ("default",)
+
+
+class UnsupportedDialect(ValueError):
+    """The requested COBOL dialect is outside what the verifier's semantic model was validated for."""
+
+
+def config_for_dialect(dialect: str | None) -> VerifierConfig:
+    """The VerifierConfig for a workspace's `config.yaml: source.dialect`.
+
+    One function shared by the Phase 2 adapter and Phase 0 (Phase 0 TEAM_NOTES 2), so the KB and the oracle
+    can never use different dialects. Only `-std=default` is accepted: the data-layout model (`datadiv`,
+    e.g. `binary-size: 1-2-4-8`) and the COBOL interpreter were measured and validated for it only, and other
+    dialects change layouts (e.g. `-std=ibm` stores PIC 9(4) COMP in 2 bytes instead of 1)."""
+    d = (dialect or "default").strip().lower()
+    if d not in VALIDATED_DIALECTS:
+        raise UnsupportedDialect(
+            f"COBOL dialect {dialect!r} is not supported: the verifier's layout model and interpreter are "
+            f"validated for {', '.join(VALIDATED_DIALECTS)} only (set config.yaml source.dialect: default)")
+    cfg = VerifierConfig()
+    cfg.cobol.std = d
+    return cfg

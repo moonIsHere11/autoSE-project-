@@ -17,7 +17,8 @@ from phase0.schemas import stale
 from phase0.target import REPO, RUNTIME_SOURCES, load_gaps
 
 GAP_ID = re.compile(r"\bG-[A-Z]+\b")
-REFERENCING = ("phase1/phase1", "phase2/phase2_adapter", "integration")
+# the agent and adapter moved from phase1/ and phase2/ to harness/, extras/ and adapters/ on the phase2 branch
+REFERENCING = ("phase1/phase1", "phase2/phase2_adapter", "harness", "extras", "adapters", "integration")
 TASK_GAPS = frozenset({"G-TRUNCATE", "G-OVERFLOW", "G-ROUNDING", "G-SIGN", "G-STORAGE", "G-NUMALPHA", "G-PACKED",
                        "G-GROUPMOVE", "G-GOTO", "G-FALLTHROUGH", "G-DIVZERO"})
 

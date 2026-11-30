@@ -16,7 +16,8 @@ def test_every_referenced_gap_exists() -> None:
     required = {"G-TRUNCATE", "G-OVERFLOW", "G-ROUNDING", "G-SIGN", "G-STORAGE", "G-NUMALPHA", "G-PACKED",
                 "G-GROUPMOVE", "G-GOTO", "G-FALLTHROUGH", "G-DIVZERO"}
     found = referenced_gap_ids()
-    assert found >= {"G-TRUNCATE", "G-SIGN", "G-GOTO"}  # the scan itself works
+    # the scan itself works (G-GOTO was only emitted by the old phase1/ hazard scanner, not on this branch)
+    assert found >= {"G-TRUNCATE", "G-SIGN"}
     assert sorted((found | required) - have) == []
 
 

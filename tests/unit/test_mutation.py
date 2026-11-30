@@ -113,3 +113,14 @@ def test_python_and_go_operators(tmp_path: Path) -> None:
     go = find_mutants(_write(tmp_path / "g", "calc/calc.go", GO), "go")
     assert {"truncation", "rounding", "loop_bound", "comparison", "sign", "size_error",
             "branch_swap"} <= {m.category for m in go}
+
+
+def test_small_samples_cover_all_categories_across_programs(tmp_path: Path) -> None:
+    # 3 mutants per program used to take the alphabetically first categories everywhere (RESULTS.md, 6 Nov)
+    seen: set[str] = set()
+    for i in range(14):
+        root = _write(tmp_path / f"p{i}", f"src/Prog{i}.java", JAVA.replace("class Calc", f"class Prog{i}"))
+        sample = sample_mutants(find_mutants(root, "java"), 3, seed=1)
+        assert len({m.category for m in sample}) == 3  # still stratified within a program
+        seen |= {m.category for m in sample}
+    assert len(seen) >= 8, seen

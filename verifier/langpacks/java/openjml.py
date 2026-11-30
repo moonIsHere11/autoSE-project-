@@ -144,6 +144,13 @@ def classify(out: EscOutcome, method: str, *, has_unannotated_loop: bool = False
     if b.status == "ERROR":
         return MethodVerdict(Status.ERROR, f"prover error on {b.signature}", seconds=b.seconds)
     if b.status == "INFEASIBLE" or b.infeasible:
+        if calls_unspecified:
+            # the unit calls a method without a contract: its path through that callee is only constrained by
+            # OpenJML's default spec, so neither a proof nor a refutation is possible here (INVENTORY
+            # VALIDATE-RECORD, LIMITATIONS.md); an infeasible-path report is not evidence about the candidate
+            return MethodVerdict(Status.NOT_APPLICABLE, "callee without a contract (ESC also reported "
+                                 "'Invariants+Preconditions appear to be contradictory'; not diagnosed)",
+                                 seconds=b.seconds)
         return MethodVerdict(Status.ERROR, "contradictory preconditions (vacuous contract)", seconds=b.seconds)
     if b.status == "no warnings" and not b.warnings and not b.unknown:
         return MethodVerdict(Status.PASS, "all contracts verified", seconds=b.seconds)

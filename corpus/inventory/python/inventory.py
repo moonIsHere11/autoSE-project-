@@ -198,7 +198,9 @@ class Inventory:
         elif self.ws_qty < self.ws_reorder:
             self.ws_status = "R"
             self.ws_reorder_count = (self.ws_reorder_count + 1) % 10000
-        self.ws_total_value = self.ws_total_value + self.ws_amount
+        # ADD without ON SIZE ERROR: S9(11)V99 keeps the low-order 13 digits (sign kept)
+        total = self.ws_total_value + self.ws_amount
+        self.ws_total_value = (abs(total) % 10**13) * (1 if total >= 0 else -1)
 
     def reject_item(self) -> None:
         self.ws_status = "X"

@@ -173,6 +173,7 @@ class DataItem:
     occurs: int | None = None
     occurs_min: int | None = None
     depending_on: str | None = None
+    depending_on_qualifiers: list[str] = field(default_factory=list)  # DEPENDING ON X OF A OF B -> [A, B]
     redefines: str | None = None
     value: ValueLit | None = None
     values_88: list[tuple[ValueLit, ValueLit | None]] = field(default_factory=list)
@@ -424,6 +425,9 @@ class EntryParser:
                 if self._accept_word("DEPENDING"):
                     self._accept_word("ON")
                     item.depending_on = self._next().text.upper()
+                    # qualified object: DEPENDING ON LEN OF REC [IN ...] (CardDemo CSUTLDTC)
+                    while self._accept_word("OF", "IN"):
+                        item.depending_on_qualifiers.append(self._next().text.upper())
                 elif self._accept_word("ASCENDING", "DESCENDING"):
                     self._accept_word("KEY")
                     self._accept_word("IS")

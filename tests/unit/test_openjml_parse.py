@@ -63,3 +63,13 @@ def test_same_method_name_in_two_classes_is_disambiguated_by_class() -> None:
     out = parse_esc_output(text, 0)
     assert classify(out, "mainPara").status == Status.ERROR  # ambiguous without the class
     assert classify(out, "mainPara", cls="corpus.Feecalc").status == Status.PASS
+
+
+def test_infeasible_is_error_unless_the_unit_calls_an_uncontracted_method() -> None:
+    out = parse_esc_output(
+        "Starting proof of Inv.validateRecord() with prover z3-5.1.0\n"
+        "src/Inv.java:9: verify: Invariants+Preconditions appear to be contradictory in method Inv.validateRecord()\n"
+        "Completed proof of Inv.validateRecord() with prover z3-5.1.0 - with warnings [1.20 secs]\n", 6)
+    assert classify(out, "validateRecord").status == Status.ERROR  # our contract is vacuous: verifier problem
+    v = classify(out, "validateRecord", calls_unspecified=True)
+    assert v.status == Status.NOT_APPLICABLE and "callee without a contract" in v.reason

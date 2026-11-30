@@ -260,10 +260,13 @@ def javap(runner: DockerRunner, work: Path, classes_dir: str, extra_mounts: list
 
 def run_jbmc(runner: DockerRunner, work: Path, classpath: list[str], cls: str, function: str, *,
              unwind: int | None, timeout_s: float, tag: str, extra_mounts: list[Mount] | None = None,
-             input_prefix: str = "in_", extra_flags: list[str] | None = None) -> JbmcOutcome:
-    """Run one JBMC entry point; the JSON output is kept as `<work>/<tag>.json`."""
+             input_prefix: str = "in_", extra_flags: list[str] | None = None, trace: bool = True) -> JbmcOutcome:
+    """Run one JBMC entry point; the JSON output is kept as `<work>/<tag>.json`.
+
+    `trace=False` asks only for the verdict: a counterexample trace over a large symbolic state can need more
+    memory than the proof itself (the vacuity run's `assert false` on MERGE2's record state was killed at 5 GB)."""
     cp = ":".join([*classpath, CPROVER_JAR])
-    flags = ["--sat-solver", "cadical", "--java-assume-inputs-non-null", "--json-ui", "--trace"]
+    flags = ["--sat-solver", "cadical", "--java-assume-inputs-non-null", "--json-ui"] + (["--trace"] if trace else [])
     if unwind is not None:
         flags = ["--unwind", str(unwind), "--unwinding-assertions", *flags]
     flags = [*(extra_flags or []), *flags]

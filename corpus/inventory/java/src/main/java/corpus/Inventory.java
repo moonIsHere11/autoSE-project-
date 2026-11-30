@@ -152,7 +152,8 @@ public class Inventory {
             wsStatus = "R";
             wsReorderCount = (wsReorderCount + 1) % 10000;
         }
-        wsTotalValue = wsTotalValue + wsAmount;
+        // ADD without ON SIZE ERROR: S9(11)V99 keeps the low-order 13 digits (Java's % keeps the sign)
+        wsTotalValue = (wsTotalValue + wsAmount) % 10000000000000L;
     }
 
     void rejectItem() {

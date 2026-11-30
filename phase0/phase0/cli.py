@@ -58,7 +58,11 @@ def cmd_build(a: argparse.Namespace) -> int:
     from phase0.toolbox import make_toolbox
 
     ws = Workspace(Path(a.workspace))
-    res = build(ws, make_toolbox(ws.cache))
+    try:
+        tb = make_toolbox(ws.cache, ws.config.dialect)
+    except ValueError as exc:  # verifier.config.UnsupportedDialect: same refusal as Phase 2's adapter
+        raise ContractError(str(exc)) from exc
+    res = build(ws, tb)
     print(json.dumps({"kb_version": res.kb_version, "timings_s": res.timings, "lines": res.lines}))
     return 0
 

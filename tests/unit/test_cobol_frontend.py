@@ -41,6 +41,59 @@ def test_detect_format() -> None:
     free = "IDENTIFICATION DIVISION.\nPROGRAM-ID. X.\n*> c\n"
     assert detect_format(fixed) == "fixed"
     assert detect_format(free) == "free"
+    # sequence-numbered fixed format: the header still starts in Area A (column 8)
+    assert detect_format("000100 IDENTIFICATION DIVISION.\n000200 PROGRAM-ID. X.\n") == "fixed"
+
+
+def test_detect_format_free_with_deep_indentation() -> None:
+    # Phase 0 TEAM_NOTES 7: free format whose continuation lines are indented past column 7
+    deep = " " * 35
+    free = ("IDENTIFICATION DIVISION.\nPROGRAM-ID. PAYROLL.\nDATA DIVISION.\nWORKING-STORAGE SECTION.\n"
+            + "".join(f"01 WS-F{i} PIC 9(3)\n{deep}VALUE {i}.\n" for i in range(10)))
+    assert detect_format(free) == "free"
+
+
+def test_occurs_depending_on_a_qualified_name() -> None:
+    # Phase 0 TEAM_NOTES 6 (CardDemo CSUTLDTC): DEPENDING ON <name> OF <group>
+    [p] = _parse("""
+IDENTIFICATION DIVISION.
+PROGRAM-ID. ODO.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 WS-DATE-TO-TEST.
+02 VSTRING-LENGTH PIC S9(4) BINARY.
+02 VSTRING-TEXT.
+03 VSTRING-CHAR PIC X OCCURS 0 TO 256 TIMES
+DEPENDING ON VSTRING-LENGTH
+OF WS-DATE-TO-TEST.
+01 WS-AFTER PIC 9(3).
+PROCEDURE DIVISION.
+MAIN-PARA.
+STOP RUN.
+""")
+    assert not p.parse_errors, p.parse_errors
+    ch = p.resolve("VSTRING-CHAR")
+    assert ch is not None and ch.depending_on == "VSTRING-LENGTH"
+    assert ch.depending_on_qualifiers == ["WS-DATE-TO-TEST"]
+    assert p.resolve("WS-AFTER") is not None  # parsing continued past the clause
+
+
+def test_paragraph_before_section_ends_at_its_last_line() -> None:
+    # Phase 0 TEAM_NOTES 5: the last paragraph before a SECTION header kept end_line == its header line
+    [p] = _parse("""
+IDENTIFICATION DIVISION.
+PROGRAM-ID. SECT.
+PROCEDURE DIVISION.
+A-PARA.
+DISPLAY "A".
+DISPLAY "B".
+S2 SECTION.
+B-PARA.
+DISPLAY "C".
+STOP RUN.
+""")
+    a = next(x for x in p.paragraphs if x.name == "A-PARA")
+    assert a.end_line == a.line + 2
 
 
 SAMPLE = """
