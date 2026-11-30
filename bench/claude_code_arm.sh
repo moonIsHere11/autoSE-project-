@@ -10,13 +10,30 @@ mkdir -p "$RUN"; RUN=$(cd "$RUN" && pwd)
 [ -e "$RUN/source" ] || cp -r "$IN" "$RUN/source"
 mkdir -p "$RUN/migrated"
 PYTHONPATH="$HERE" python3 -c "
+from pathlib import Path
 from migrate import conventions
-print('# Task\n\nMigrate every COBOL program in ../source to Java 17 in this directory (src/main/java/app/...).')
-print('Programs using EXEC SQL / EXEC CICS / indexed files may be skipped. Build with ./build.sh (JDK 17 with the')
-print('cobolrt jar on the classpath, the same toolchain the checker uses; output goes to build/).\n')
-print(conventions.JAVA); print(); print(conventions.CALL)
-print('\nYour Java will be judged by an independent checker that runs each program against the real COBOL')
-print('(GnuCOBOL) on many inputs and compares stdout, output files and exit code byte for byte.')
+from migrate.score import discover
+progs, out_of_scope = discover(Path('$RUN/source'))
+BUILD = ('Build with ./build.sh (JDK 17 with the cobolrt jar on the classpath, the same toolchain the checker uses; '
+         'output goes to build/).\n')
+if out_of_scope:
+    # Tests-lane estate (EXEC CICS / EXEC SQL / VSAM ...): the harness arms migrate these programs too, so this arm
+    # must not be allowed to skip them. It gets the same ports convention the harness engineers get.
+    print('# Task\n\nMigrate EVERY COBOL program in ../source to Java 17 in this directory (src/main/java/app/...). '
+          'No program may be skipped.')
+    print('Programs that use EXEC SQL / EXEC CICS / indexed files / SORT, or call services outside this repo, cannot be '
+          'run against the COBOL by the checker; migrate them following the tests-lane convention below. ' + BUILD)
+    print(conventions.JAVA); print(); print(conventions.CALL); print(); print(conventions.PORTS)
+    print('\nIn this arm there is no QA agent: you write the Ports files yourself (interfaces plus the Env class, no real')
+    print('database or CICS), and writing unit tests is optional. Every program needs a Java class that compiles with')
+    print('./build.sh. Programs the checker can run are compared with GnuCOBOL; the others are judged by whether they')
+    print('compile and follow these conventions.')
+else:
+    print('# Task\n\nMigrate every COBOL program in ../source to Java 17 in this directory (src/main/java/app/...).')
+    print('Programs using EXEC SQL / EXEC CICS / indexed files may be skipped. ' + BUILD)
+    print(conventions.JAVA); print(); print(conventions.CALL)
+    print('\nYour Java will be judged by an independent checker that runs each program against the real COBOL')
+    print('(GnuCOBOL) on many inputs and compares stdout, output files and exit code byte for byte.')
 " > "$RUN/migrated/CLAUDE.md"
 # Same JDK as the harness arms and the verifier (the host javac may be older, e.g. Java 8).
 cat > "$RUN/migrated/build.sh" <<EOF
