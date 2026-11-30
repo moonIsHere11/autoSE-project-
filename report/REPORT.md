@@ -220,8 +220,8 @@ Table: Table 4: Study datasets (all real, unmodified code).
 | GenApp (IBM CICS) | 31 | 9.0k | 0 / 31 | insurance customer and policy transactions on CICS, DB2 and VSAM |
 | Health APIs (IBM) | 29 | 6.1k | 0 / 29 | patients, medications, thresholds, visits; CICS and DB2 with wrapper programs |
 
-**Configurations (arms).** As in a baseline-versus-agentic user study, we compare the system with a single-agent
-baseline, and add an ablation. Every arm uses the same model, Haiku 5.5 (`claude-haiku-5-5`) at effort `low`, through
+**Configurations (arms).** We compare the system with a single-agent baseline (plain Claude Code), and add an
+ablation. Every arm uses the same model, Haiku 5.5 (`claude-haiku-5-5`) at effort `low`, through
 the Claude Code CLI, on the same input:
 
 * **Harness**: the full lean harness described above;
@@ -246,7 +246,7 @@ Table: Table 5: Metrics, what each measures and which arms it applies to. [wide]
 | Metric | Definition | Arms |
 |---|---|---|
 | Class coverage | COBOL programs with a Java class in the final tree / programs | all |
-| Builds | final tree compiles with JDK 17 | all (gate-enforced for harness arms) |
+| Builds | final tree compiles with JDK 17 | all (harness arms: each merge is built by the gate; the final tree is not rebuilt) |
 | Merged | work packages merged to `main` / total | harness, no-KB |
 | QA-gated merged | tests-lane packages whose QA tests passed / total | harness, no-KB |
 | QA catches | tests-lane packages where a QA test failed at least once before green | harness, no-KB |
@@ -319,7 +319,7 @@ Table: Table 7: RQ2 and RQ3: cost per dataset and arm. Harness tokens include en
 **RQ4 (gates and failure modes).** What do the gates catch, how trustworthy is the verifier, and why do packages
 fail? Table 8 reports the verifier's validation on the planted-bug corpus, and Table 9 classifies unmerged packages.
 
-Table: Table 8: RQ4a: verifier validation on the 14-program corpus (Java, Python, Go). Source: verifier self-test.
+Table: Table 8: RQ4a: verifier validation on the planted-bug corpus (Java: 14 programs; Python and Go: a 6-program subset). Source: verifier self-test.
 
 | Measure | Java | Python | Go |
 |---|---|---|---|
