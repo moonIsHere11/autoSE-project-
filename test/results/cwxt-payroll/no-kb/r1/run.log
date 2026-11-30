@@ -1,0 +1,48 @@
+[init] /home/mohit/Acads/sem_5/autose/autoSE-project-/.claude/worktrees/bench-medium-haiku/bench/repos/cwxt-payroll -> /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cwxt-payroll/no-kb/r1/source
+[notes] 0 note(s) recorded in the KB overlay
+[kb] build --workspace (Phase 0) ...
+[kb] 3 programs, 1 copybooks, KB 158c894a7481 (2s)
+[plan] draft: 1 modules over 3 programs, 0 open question(s)
+
+Architecture plan:
+  emp                      domain    CWXTCOB, CWXTDATE, CWXTSUBC
+Migration order (callees first):
+  wave 1: WP-CWXTDATE, WP-CWXTSUBC
+  wave 2: WP-CWXTCOB
+Lanes: 3 verified (against GnuCOBOL), 0 tests (QA-written tests; the verifier cannot run them)
+[plan] written to /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cwxt-payroll/no-kb/r1/plan/ (architecture.md, order.md)
+[migrate] engineers: claude-haiku-5-5; gate tier: bounded; workers: 4
+[wave 0] scaffold committed on main (aa4ac22e): AGENTS.md, conventions, 1 module packages
+[wave 1] 2 package(s) in parallel (workers=4): WP-CWXTDATE, WP-CWXTSUBC
+[WP-CWXTDATE] engineer started on CWXTDATE -> app.emp
+[WP-CWXTSUBC] engineer started on CWXTSUBC -> app.emp
+[WP-CWXTDATE] submit #1 -> GREEN (S-0001)
+[WP-CWXTDATE] merged into main (eb133f89) after 1 submission(s)
+[WP-CWXTSUBC] submit #1 -> GREEN (S-0001)
+[WP-CWXTSUBC] merged into main (a1f5ae60) after 1 submission(s)
+[wave 2] 1 package(s) in parallel (workers=4): WP-CWXTCOB
+[WP-CWXTCOB] engineer started on CWXTCOB -> app.emp
+[WP-CWXTCOB] FAILED: max_steps after 0 submission(s); branch wp/WP-CWXTCOB kept for a human
+[module m01] module gate: re-verifying 2 program(s) on main (tier bounded) ...
+[module m01] module gate GREEN (partial: some packages were not merged)
+
+{
+ "packages": {
+  "failed": [
+   "WP-CWXTCOB"
+  ],
+  "merged": [
+   "WP-CWXTDATE",
+   "WP-CWXTSUBC"
+  ]
+ },
+ "modules": {
+  "m01": "green"
+ }
+}
+
+Report: /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cwxt-payroll/no-kb/r1/REPORT.md
+Migrated repo (main = verified code only): /home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cwxt-payroll/no-kb/r1/migrated
+[score] cwxt-payroll/no-kb/r1: verifying 2 program(s) (1 without a Java class) ...
+[score] 2/3 programs pass; paragraphs {'proven': 0, 'bounded': 0, 'tested': 7, 'unchecked': 0}
+2/3 programs have a Java class

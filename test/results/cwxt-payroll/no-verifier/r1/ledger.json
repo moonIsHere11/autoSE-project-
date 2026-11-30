@@ -1,0 +1,122 @@
+{
+  "kb_version": "158c894a7481737201d855743e2fdc821a05240457b9171bf703b3f6d39559ef",
+  "totals": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 0,
+    "unchecked": 0
+  },
+  "lanes": {
+    "verified": {
+      "packages": 3,
+      "merged": 2
+    },
+    "tests": {
+      "packages": 0,
+      "merged": 0
+    }
+  },
+  "packages": {
+    "WP-CWXTDATE": {
+      "status": "merged",
+      "programs": [
+        "CWXTDATE"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "37940b57c6179e4ce62c8f51d1242076085c3aaf",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 18566,
+        "tokens_out": 7936
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-CWXTSUBC": {
+      "status": "merged",
+      "programs": [
+        "CWXTSUBC"
+      ],
+      "module": "m01",
+      "wave": 1,
+      "reason": "",
+      "attempts": 1,
+      "commit": "e58ceeab2f0d17fa221398ae1f26102f8e35d3d7",
+      "lane": "verified",
+      "lane_reason": "",
+      "counterexamples": [],
+      "review": null,
+      "usage": {
+        "tokens_in": 108419,
+        "tokens_out": 132449
+      },
+      "test_failures": [],
+      "qa": null
+    },
+    "WP-CWXTCOB": {
+      "status": "failed",
+      "programs": [
+        "CWXTCOB"
+      ],
+      "module": "m01",
+      "wave": 2,
+      "reason": "max_steps after 0 submission(s)",
+      "attempts": 0,
+      "commit": null,
+      "lane": "verified",
+      "lane_reason": ""
+    }
+  },
+  "programs": {
+    "CWXTDATE": {
+      "package": "WP-CWXTDATE",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "CWXTSUBC": {
+      "package": "WP-CWXTSUBC",
+      "status": "merged",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [],
+      "composed": false
+    },
+    "CWXTCOB": {
+      "package": "WP-CWXTCOB",
+      "status": "failed",
+      "levels": {},
+      "lane": "verified",
+      "lane_reason": "",
+      "calls": [
+        "CWXTDATE",
+        "CWXTSUBC"
+      ],
+      "composed": false
+    }
+  },
+  "modules": {
+    "m01": {
+      "packages": [
+        "WP-CWXTCOB",
+        "WP-CWXTDATE",
+        "WP-CWXTSUBC"
+      ],
+      "gate": null,
+      "complete": null,
+      "gate_summary": null,
+      "levels": {}
+    }
+  },
+  "paragraphs": {}
+}

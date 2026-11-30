@@ -205,6 +205,15 @@ Each member only adds files under their own dataset's folder, so there are no me
   `bin/migrate resume out/ablation/REPO/ARM/rN --llm claudecode:claude-haiku-5-5` and score it again
   (`bin/migrate score out/ablation/REPO/ARM/rN`). Add `--retry-failed` to retry failed packages. After a resume,
   copy the evidence yourself or delete the run directory and rerun the arm.
+* **Usage limit hit (`DISCARDED: model calls failed`):** a run cut short by your account's 5-hour limit or an API error
+  is not a result (packages fail instantly with `llm_error` and would score as zeros), so `run_arm.sh` throws it away
+  (log kept as `out/ablation/REPO/ARM/rN.discarded.log`), exits non-zero, and `run_dataset.sh` stops. Wait for the limit
+  to reset (the message says when) and rerun the same command; finished arms are skipped. A big dataset can use
+  most of a window by itself (`genapp`: about 10M input tokens over 2.3 hours for two arms), so run one big
+  dataset per window, or small datasets first.
+* **`runtimes/build/java` is a symlink:** do not do that. The verifier bind-mounts `runtimes/build` into its container and
+  the link dangles there, so every subprogram driver fails to compile ("cannot find symbol Display") and looks like a
+  model failure. `run_arm.sh` refuses to start; run `make runtimes` in this checkout.
 * **`run_arm.sh` says the run directory exists:** an earlier run was interrupted or you are repeating an arm. Resume
   it as above, delete it, or use the next repetition number.
 * **Packages `failed` or `blocked`:** the run exits 1, which is normal on big estates. Evidence is still saved. The

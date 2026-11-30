@@ -1,0 +1,47 @@
+{
+  "arm": "cwxt-payroll/claude-code/r1",
+  "source": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cwxt-payroll/claude-code/r1/source",
+  "target": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cwxt-payroll/claude-code/r1/migrated",
+  "seconds": 16.0,
+  "programs_in_scope": 3,
+  "programs_passed": 2,
+  "pass_rate": 0.667,
+  "paragraphs": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 7,
+    "unchecked": 20
+  },
+  "out_of_scope": {},
+  "programs": {
+    "CWXTCOB": {
+      "passed": false,
+      "blockers": [
+        "0000-MAINLINE: T1 NOT_APPLICABLE: class app.emp.Cwxtcob has no `public static int call(byte[]... args)` entry point (CALL convention, docs/INTERFACE.md section 8)",
+        "1000-PROCESS-DATA: T1 NOT_APPLICABLE: class app.emp.Cwxtcob has no `public static int call(byte[]... args)` entry point (CALL convention, docs/INTERFACE.md section 8)",
+        "2000-PROCESS-HOURLY: T1 NOT_APPLICABLE: class app.emp.Cwxtcob has no `public static int call(byte[]... args)` entry point (CALL convention, docs/INTERFACE.md section 8)",
+        "3000-PROCESS-SALES: T1 NOT_APPLICABLE: class app.emp.Cwxtcob has no `public static int call(byte[]... args)` entry point (CALL convention, docs/INTERFACE.md section 8)",
+        "4000-PROCESS-MANAGEMENT: T1 NOT_APPLICABLE: class app.emp.Cwxtcob has no `public static int call(byte[]... args)` entry point (CALL convention, docs/INTERFACE.md section 8)"
+      ],
+      "levels": {
+        "unchecked": 20
+      }
+    },
+    "CWXTDATE": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 4
+      }
+    },
+    "CWXTSUBC": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 3
+      }
+    }
+  },
+  "verifier_verdict": "red",
+  "verifier_summary": "27 paragraph(s) checked: 0 proven/bounded by T2, 20 blocked.\nBlocked units: CWXTCOB::0000-MAINLINE: T1 NOT_APPLICABLE: class app.emp.Cwxtcob has no `public static int call(byte[]... args)` entry point (CALL convention, docs/INTERFACE.md section 8); CWXTCOB::1000-PROCESS-DATA: T1 NOT_APPLICABLE: class app.emp.Cwxtcob has no `public static int call(byte[]... args)` entry point (CALL convention, docs/INTERFACE.md section 8); CWXTCOB::2000-PROCESS-HOURLY: T1 NOT_APPLICABLE: class app.emp.Cwxtcob has"
+}
