@@ -42,7 +42,6 @@ Linux or WSL, Docker, Python 3.11+, git, about 16 GB RAM. For model runs: the Cl
 make venv        # ~/.venvs/cobol-verifier
 make image       # Docker image cobol-verifier-toolchain:0.1.0 (GnuCOBOL 3.2, JDK 17)
 make runtimes    # runtimes/build/java/cobolrt.jar
-export PATH=$HOME/.venvs/cobol-verifier/bin:$PATH                         # bin/migrate runs `python3`
 ```
 
 ## Tests
