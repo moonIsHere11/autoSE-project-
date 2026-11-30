@@ -1,0 +1,1 @@
+{"file": "TicTacTOBOL.cbl", "program": "TIC-TAC-TOBOL", "out_of_scope": ["uses SCREEN SECTION"], "nondet": ["FUNCTION RANDOM (line 160)", "FUNCTION RANDOM (line 162)"], "accepts": ["stdin(loop)"], "files": ["FD-WINMASKS:INPUT:LINE SEQUENTIAL"], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

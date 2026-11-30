@@ -1,0 +1,5 @@
+{"file": "ACCTCURR.cbl", "program": "ACCTCURR", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "ACCTPTNR.cbl", "program": "ACCTPTNR", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "GETLOAN.cbl", "program": "GETLOAN", "out_of_scope": ["uses EXEC CICS"], "nondet": ["FUNCTION CURRENT-DATE (line 59)"], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "GETNAME.cbl", "program": "GETNAME", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "WEBHOME.cbl", "program": "WEBHOME", "out_of_scope": ["uses EXEC CICS"], "nondet": ["FUNCTION CURRENT-DATE (line 554)", "FUNCTION CURRENT-DATE (line 555)", "FUNCTION CURRENT-DATE (line 556)"], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

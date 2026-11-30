@@ -1,0 +1,111 @@
+[
+ {
+  "file": "fizzbuzz.cob",
+  "program": "FIZZBUZZ",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe fizzbuzz.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "001\n002\nFizz\n004\nBuzz\nFizz\n007\n008\nFizz\nBuzz\n011\nFizz\n013\n014\nFizzBuzz\n016\n017\nFizz\n019\nBuzz\nFizz\n022\n023\nFizz\nBuzz\n026\nFizz\n028\n029\nFizzBuzz\n031\n032\nFizz\n034\nBuzz\nFizz\n037\n038\nFizz\nBuzz\n041\nFizz\n043\n044\nFizzBuzz\n046\n047\nFizz\n049\nBuzz\nFizz\n052\n053\nFizz\nBuzz\n056\nFizz\n058\n059\nFizzBuzz\n061\n062\nFizz\n064",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "hellocbl.cob",
+  "program": "HELLOCBL",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [
+   "SOME-CBL:INPUT:SEQUENTIAL:SOMECBL"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe hellocbl.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "hellotso.cob",
+  "program": "HELLOTSO",
+  "out_of_scope": [],
+  "nondet": [],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [
+   "stdin"
+  ],
+  "files": [],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe hellotso.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "Hello from TSO! I am a COBOL program, who are you?\nHello, 0, and goodbye.\n",
+  "run_stderr_head": ""
+ },
+ {
+  "file": "topaccts.cob",
+  "program": "TOPACCTS",
+  "out_of_scope": [],
+  "nondet": [
+   "FUNCTION CURRENT-DATE (line 68)"
+  ],
+  "call_problem": null,
+  "callees": [],
+  "subprogram": false,
+  "format": "fixed",
+  "flags": [
+   "-std=default",
+   "-fformat=fixed"
+  ],
+  "accepts": [],
+  "files": [
+   "CUST-RECS:INPUT:SEQUENTIAL:CUSTRECS",
+   "TOP-FILE:OUTPUT:SEQUENTIAL:TOPFILE"
+  ],
+  "ir": true,
+  "in_scope_frontend": true,
+  "build_cmd": "cobc -x -std=default -fformat=fixed -I . -o /src/__smoke.exe topaccts.cob",
+  "build": "OK",
+  "build_warnings": 0,
+  "run_exit": "0",
+  "run_terminated": true,
+  "run_stdout_head": "",
+  "run_stderr_head": ""
+ }
+]

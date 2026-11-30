@@ -1,0 +1,10 @@
+{"file": "ASYNCPNT.cbl", "program": "ASYNCPNT", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "CRDTCHK.cbl", "program": "CRDTCHK", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "CSSTATS2.cbl", "program": "CSSTATS2", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "CSSTATUS.cbl", "program": "CSSTATUS", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "GETADDR.cbl", "program": "GETADDR", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "GETNAME.cbl", "program": "GETNAME", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "GETPOL.cbl", "program": "GETPOL", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "GETSPND.cbl", "program": "GETSPND", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "SEQPNT.cbl", "program": "SEQPNT", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "UPDCSDB.cbl", "program": "UPDCSDB", "out_of_scope": ["uses EXEC CICS"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

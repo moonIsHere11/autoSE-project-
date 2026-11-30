@@ -1,0 +1,1 @@
+{"file": "zconcbl.cbl", "error": "cobc -E: zconcbl.cbl:66: error: ZCONREQ: No such file or directory\n   64 |       * INCLUDE THE COPYBOOK FOR REQUEST AND RESPONSE DATA STRUCTURE\n   65 |       *\n   66 >        COPY ZCONREQ.\n   67 |        COPY ZCONRESP.\n   68 |       *\nzconcbl.cbl:67: error: ZCONRESP: No such file or directory\n   65 |       *"}

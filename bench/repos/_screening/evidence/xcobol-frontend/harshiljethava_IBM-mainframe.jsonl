@@ -1,0 +1,4 @@
+{"file": "CNINE.CBL", "error": "parse: CNINE.CBL:29: unterminated literal"}
+{"file": "CELEVEN.CBL", "program": "CELEVEN", "out_of_scope": [], "nondet": [], "accepts": ["stdin(loop)"], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "CFIVE.CBL", "program": "CFIVE", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "CTEN.CBL", "program": "CTEN", "out_of_scope": [], "nondet": [], "accepts": ["stdin(loop)"], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

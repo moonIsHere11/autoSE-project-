@@ -1,0 +1,1 @@
+{"file": "didzorchcancelmovienight.cbl", "program": "DIDZORCHCANCELMOVIENIGHT", "out_of_scope": [], "nondet": ["ACCEPT FROM DAY-OF-WEEK (line 18)"], "accepts": ["dow", "stdin"], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

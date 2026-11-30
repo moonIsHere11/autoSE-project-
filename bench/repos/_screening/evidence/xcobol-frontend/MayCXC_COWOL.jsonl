@@ -1,0 +1,4 @@
+{"file": "fizzbuzz.cob", "program": "FIZZBUZZ", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "hellocbl.cob", "program": "HELLOCBL", "out_of_scope": [], "nondet": [], "accepts": [], "files": ["SOME-CBL:INPUT:SEQUENTIAL"], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "hellotso.cob", "program": "HELLOTSO", "out_of_scope": [], "nondet": [], "accepts": ["stdin"], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "topaccts.cob", "program": "TOPACCTS", "out_of_scope": [], "nondet": ["FUNCTION CURRENT-DATE (line 68)"], "accepts": [], "files": ["CUST-RECS:INPUT:SEQUENTIAL", "TOP-FILE:OUTPUT:SEQUENTIAL"], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

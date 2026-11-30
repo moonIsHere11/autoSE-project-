@@ -1,0 +1,2 @@
+{"file": "sign-guest-book.cbl", "program": "SIGN-GUEST-BOOK", "out_of_scope": ["uses EXEC SQL"], "nondet": [], "accepts": ["env"], "files": ["FD-WEB-INPUT:INPUT:SEQUENTIAL:DYNAMIC"], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "view-guest-book.cbl", "program": "VIEW-GUEST-BOOK", "out_of_scope": ["uses EXEC SQL"], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}

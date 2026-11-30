@@ -1,0 +1,287 @@
+{
+ "files": [
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 29,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "fizzbuzz.cob",
+   "programs": [
+    "FIZZBUZZ"
+   ],
+   "sha256": "57418b5254e51f3e391f93e32fafb56e4d56277bc777910a3189d6ec5099ceb0",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 31,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "hellocbl.cob",
+   "programs": [
+    "HELLOCBL"
+   ],
+   "sha256": "865bc66da775a7e142cfb2346c49df72089dbdbdffa0ecd6f042fe071a655565",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": null,
+   "jcl_steps": [
+    {
+     "job": "HELLOJCL",
+     "kind": "exec",
+     "line": "2",
+     "proc": "IGYWCL",
+     "step": "HELLOIGY"
+    },
+    {
+     "job": "HELLOJCL",
+     "kind": "exec",
+     "line": "6",
+     "program": "HELLOCBL",
+     "step": "HELLORUN"
+    },
+    {
+     "dd": "STEPLIB",
+     "disp": "SHR",
+     "dsn": "&SYSUID..LOAD",
+     "job": "HELLOJCL",
+     "kind": "dd",
+     "line": "7",
+     "step": "HELLORUN"
+    },
+    {
+     "dd": "SOMECBL",
+     "disp": "SHR",
+     "dsn": "&SYSUID..SOURCE(SOMECBL)",
+     "job": "HELLOJCL",
+     "kind": "dd",
+     "line": "8",
+     "step": "HELLORUN"
+    },
+    {
+     "dd": "SYSOUT",
+     "job": "HELLOJCL",
+     "kind": "dd",
+     "line": "9",
+     "step": "HELLORUN"
+    },
+    {
+     "dd": "CEEDUMP",
+     "job": "HELLOJCL",
+     "kind": "dd",
+     "line": "10",
+     "step": "HELLORUN"
+    },
+    {
+     "dd": "SYSUDUMP",
+     "job": "HELLOJCL",
+     "kind": "dd",
+     "line": "11",
+     "step": "HELLORUN"
+    }
+   ],
+   "kind": "jcl",
+   "lines": 13,
+   "parse_reason": null,
+   "parse_status": "not-parsed",
+   "path": "hellocbl.jcl",
+   "programs": [],
+   "sha256": "cf137210636c568a948073bf322f602c22080c4908c5aafca0ffd38e62d1702e",
+   "subkind": "job"
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 18,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "hellotso.cob",
+   "programs": [
+    "HELLOTSO"
+   ],
+   "sha256": "3d95e0b53da8a6ebcf95508322b29810335184c18eb130dddfd4e7c9b59d2133",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": null,
+   "jcl_steps": [
+    {
+     "job": "HELLOJCL",
+     "kind": "exec",
+     "line": "2",
+     "proc": "IGYWCL",
+     "step": "HELLOIGY"
+    },
+    {
+     "job": "HELLOJCL",
+     "kind": "exec",
+     "line": "6",
+     "program": "HELLOTSO",
+     "step": "HELLORUN"
+    },
+    {
+     "dd": "STEPLIB",
+     "disp": "SHR",
+     "dsn": "&SYSUID..LOAD",
+     "job": "HELLOJCL",
+     "kind": "dd",
+     "line": "8",
+     "step": "HELLORUN"
+    },
+    {
+     "dd": "SYSOUT",
+     "job": "HELLOJCL",
+     "kind": "dd",
+     "line": "9",
+     "step": "HELLORUN"
+    },
+    {
+     "dd": "CEEDUMP",
+     "job": "HELLOJCL",
+     "kind": "dd",
+     "line": "10",
+     "step": "HELLORUN"
+    },
+    {
+     "dd": "SYSUDUMP",
+     "job": "HELLOJCL",
+     "kind": "dd",
+     "line": "11",
+     "step": "HELLORUN"
+    }
+   ],
+   "kind": "jcl",
+   "lines": 13,
+   "parse_reason": null,
+   "parse_status": "not-parsed",
+   "path": "hellotso.jcl",
+   "programs": [],
+   "sha256": "a17cfd140c987e2c6453f326a472ee003f2a32aceee185d42a69d08e19a415fa",
+   "subkind": "job"
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": null,
+   "jcl_steps": [],
+   "kind": "other",
+   "lines": 17,
+   "parse_reason": null,
+   "parse_status": "not-parsed",
+   "path": "ping.rexx",
+   "programs": [],
+   "sha256": "f94b8681bb2f20619904a7b3229e875f994ad1ddf650f476fab69ad2bf9ec398",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": "fixed",
+   "jcl_steps": [],
+   "kind": "program",
+   "lines": 108,
+   "parse_reason": null,
+   "parse_status": "strict",
+   "path": "topaccts.cob",
+   "programs": [
+    "TOPACCTS"
+   ],
+   "sha256": "262dfc02a7cb7157ff6ef002f00b7f8771d45b8710fcda44d03d3186cc671288",
+   "subkind": null
+  },
+  {
+   "calls": [],
+   "copybooks": [],
+   "format": null,
+   "jcl_steps": [
+    {
+     "job": "TOPJCL",
+     "kind": "exec",
+     "line": "2",
+     "proc": "IGYWCL",
+     "step": "TOPIGY"
+    },
+    {
+     "job": "TOPJCL",
+     "kind": "exec",
+     "line": "6",
+     "program": "TOPACCTS",
+     "step": "TOPRUN"
+    },
+    {
+     "dd": "STEPLIB",
+     "disp": "SHR",
+     "dsn": "&SYSUID..LOAD",
+     "job": "TOPJCL",
+     "kind": "dd",
+     "line": "7",
+     "step": "TOPRUN"
+    },
+    {
+     "dd": "TOPFILE",
+     "disp": "SHR",
+     "dsn": "&SYSUID..OUTPUT(TOPACCTS)",
+     "job": "TOPJCL",
+     "kind": "dd",
+     "line": "8",
+     "step": "TOPRUN"
+    },
+    {
+     "dd": "CUSTRECS",
+     "disp": "SHR",
+     "dsn": "MTM2020.PUBLIC.INPUT(CUSTRECS)",
+     "job": "TOPJCL",
+     "kind": "dd",
+     "line": "9",
+     "step": "TOPRUN"
+    },
+    {
+     "dd": "SYSOUT",
+     "job": "TOPJCL",
+     "kind": "dd",
+     "line": "10",
+     "step": "TOPRUN"
+    },
+    {
+     "dd": "CEEDUMP",
+     "job": "TOPJCL",
+     "kind": "dd",
+     "line": "11",
+     "step": "TOPRUN"
+    },
+    {
+     "dd": "SYSUDUMP",
+     "job": "TOPJCL",
+     "kind": "dd",
+     "line": "12",
+     "step": "TOPRUN"
+    }
+   ],
+   "kind": "jcl",
+   "lines": 14,
+   "parse_reason": null,
+   "parse_status": "not-parsed",
+   "path": "topaccts.jcl",
+   "programs": [],
+   "sha256": "f2c0a1ea21c4df0eea8e162a35dab08394aec3d1bfadf378163f811926eb31e4",
+   "subkind": "job"
+  }
+ ],
+ "schema_version": "1.1"
+}

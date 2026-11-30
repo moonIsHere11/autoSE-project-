@@ -1,0 +1,1 @@
+{"file": "geekcode.cob", "program": "GEEKCODE", "out_of_scope": [], "nondet": [], "accepts": ["cmdline", "stdin(loop)"], "files": ["GEEK-SIG:OUTPUT:LINE SEQUENTIAL"], "callees": [], "call_problem": "CALL 'system' at geekcode.cob:4095: program SYSTEM is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)", "subprogram": false, "ir": true}

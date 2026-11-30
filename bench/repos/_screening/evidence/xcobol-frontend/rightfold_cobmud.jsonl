@@ -1,0 +1,2 @@
+{"file": "command-look.cbl", "program": "COBMUD-COMMAND-LOOK", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "server.cob", "program": "COBMUD-SERVER", "out_of_scope": [], "nondet": [], "accepts": ["argument"], "files": [], "callees": ["COBMUD-COMMAND-LOOK"], "call_problem": "CALL 'zmq_ctx_new' at server.cob:46: program ZMQ_CTX_NEW is not defined in the COBOL directory (the GnuCOBOL oracle cannot be linked)", "subprogram": false, "ir": true}

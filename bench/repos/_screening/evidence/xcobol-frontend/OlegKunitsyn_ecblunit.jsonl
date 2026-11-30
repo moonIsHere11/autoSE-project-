@@ -1,0 +1,10 @@
+{"file": "ecblunit.cbl", "program": "ECBLUNIT", "out_of_scope": [], "nondet": ["ACCEPT FROM TIME (line 120)", "ACCEPT FROM TIME (line 130)"], "accepts": ["time"], "files": [], "callees": [], "call_problem": "dynamic CALL test-pointer at ecblunit.cbl:126: the CALL target is not known statically", "subprogram": true, "ir": true}
+{"file": "ecblunit.cbl", "program": "ECBLUERR", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "ecblunit.cbl", "program": "ECBLUEQ", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "ecblunit.cbl", "program": "ECBLUNEQ", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "ecblunit.cbl", "program": "ECBLUREQ", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": true, "ir": true}
+{"file": "tests.cbl", "program": "TESTEQ", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": ["ECBLUEQ"], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "tests.cbl", "program": "TESTNEQ", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": ["ECBLUNEQ"], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "tests.cbl", "program": "TESTREQ", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": ["ECBLUREQ"], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "tests.cbl", "program": "TESTERR", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": [], "call_problem": null, "subprogram": false, "ir": true}
+{"file": "tests.cbl", "program": "TESTDIFF", "out_of_scope": [], "nondet": [], "accepts": [], "files": [], "callees": ["ECBLUEQ", "ECBLUREQ"], "call_problem": null, "subprogram": false, "ir": true}
