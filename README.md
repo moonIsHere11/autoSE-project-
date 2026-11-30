@@ -59,7 +59,7 @@ python3 -m unittest discover -s tests/migrate -t .   # harness end-to-end (git +
 bin/migrate run demo/estate --out /tmp/demo-run --llm replay:demo/replay --notes-file demo/notes.txt --yes
 ```
 
-`demo/estate` is a small batch system (copybooks, a shared subprogram, a JCL job, one out-of-scope EXEC SQL
+Takes about 5-10 minutes (every submission is verified against GnuCOBOL in Docker). `demo/estate` is a small batch system (copybooks, a shared subprogram, a JCL job, one out-of-scope EXEC SQL
 program). The replay stand-in drives the same tools a model would; the KB, plan, worktrees, verifier (including
 the counterexamples that catch two planted bugs), merges and report are real.
 
