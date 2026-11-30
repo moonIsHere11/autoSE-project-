@@ -13,6 +13,10 @@ dependencies = [
   "tree-sitter-java==0.23.5",
   "tree-sitter-python==0.25.0",
   "tree-sitter-go==0.25.0",
+  "pyyaml>=6",
+  "networkx==3.6.1",
+  "numpy>=2",
+  "scipy>=1.14",
 ]
 
 [project.optional-dependencies]
