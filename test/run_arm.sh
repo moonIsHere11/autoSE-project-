@@ -63,6 +63,14 @@ START=$(date +%s)
 echo "[$LABEL] running (log: $LOG)"
 sh -c "$RUNCMD" > "$LOG" 2>&1; RUNRC=$?
 MID=$(date +%s)
+# A run cut short by the account's usage limit (or any model-call error) is not a result: packages fail instantly with
+# llm_error and the scorer would record zeros. Discard it, keep the log aside, and stop so the caller can retry later.
+if grep -qE "llm_error|hit your .*limit" "$LOG" 2>/dev/null || grep -q '"is_error": *true' "$RUN/claude_result.json" 2>/dev/null; then
+  mv "$LOG" "$OUTROOT/$REPO/$ARM/r$REP.discarded.log" 2>/dev/null; rm -rf "$SAVE" "$RUN"
+  echo "[$LABEL] DISCARDED: model calls failed (usage limit or API error). Log: $OUTROOT/$REPO/$ARM/r$REP.discarded.log"
+  echo "         Wait for the limit to reset, then rerun the same command."
+  exit 3
+fi
 echo "[$LABEL] run finished, exit $RUNRC after $((MID - START))s; scoring ..."
 sh -c "$SCORECMD" >> "$LOG" 2>&1; SCORERC=$?
 END=$(date +%s)

@@ -1,0 +1,3 @@
+{"label": "cwxt-payroll/no-verifier/r1", "repo": "cwxt-payroll", "arm": "no-verifier", "rep": 1, "member": "moonishere", "model": "claude-haiku-5-5",
+ "workers": 4, "attempts": 3, "lean": true, "harness_commit": "a6ead23", "run_exit": 1, "score_exit": 0,
+ "run_seconds": 870, "score_seconds": 17, "finished": "2026-11-30T23:38:22+05:30"}

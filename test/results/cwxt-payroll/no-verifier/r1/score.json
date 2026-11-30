@@ -1,0 +1,45 @@
+{
+  "arm": "cwxt-payroll/no-verifier/r1",
+  "source": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cwxt-payroll/no-verifier/r1/source",
+  "target": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/cwxt-payroll/no-verifier/r1/migrated",
+  "seconds": 15.7,
+  "programs_in_scope": 3,
+  "programs_passed": 1,
+  "pass_rate": 0.333,
+  "paragraphs": {
+    "proven": 0,
+    "bounded": 0,
+    "tested": 7,
+    "unchecked": 0
+  },
+  "out_of_scope": {},
+  "programs": {
+    "CWXTCOB": {
+      "passed": false,
+      "blockers": [
+        "no Java class Cwxtcob"
+      ],
+      "levels": {}
+    },
+    "CWXTDATE": {
+      "passed": true,
+      "blockers": [],
+      "levels": {
+        "tested": 4
+      }
+    },
+    "CWXTSUBC": {
+      "passed": false,
+      "blockers": [
+        "0000-MAINLINE: T0 FAIL, T0 FAIL",
+        "1000-PROCESS-SALES: T0 FAIL, T0 FAIL",
+        "2000-PROCESS-MANAGEMENT: T0 FAIL, T0 FAIL"
+      ],
+      "levels": {
+        "tested": 3
+      }
+    }
+  },
+  "verifier_verdict": "red",
+  "verifier_summary": "7 paragraph(s) checked: 0 proven/bounded by T2, 3 blocked.\nBlocked units: CWXTSUBC::0000-MAINLINE: T0 FAIL, T0 FAIL; CWXTSUBC::1000-PROCESS-SALES: T0 FAIL, T0 FAIL; CWXTSUBC::2000-PROCESS-MANAGEMENT: T0 FAIL, T0 FAIL"
+}
