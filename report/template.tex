@@ -1,0 +1,59 @@
+% Two-column, ACM-sigconf-like layout (acmart is not installed here). Used by report/build.sh via pandoc.
+\documentclass[9pt,twocolumn]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgtermes}
+\usepackage[scale=0.88]{tgheros}
+\usepackage[scale=0.84]{tgcursor}
+\usepackage{microtype}
+\usepackage[letterpaper,top=0.72in,bottom=0.82in,left=0.66in,right=0.66in,columnsep=0.28in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,array,xcolor,caption,enumitem,titlesec,url,etoolbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\urlstyle{same}
+
+\setcounter{secnumdepth}{-\maxdimen}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\setlength{\parindent}{9pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\hbadness=3000
+\setlist{nosep,leftmargin=1.4em}
+
+\titleformat{\section}{\sffamily\bfseries\fontsize{9.5}{11}\selectfont}{}{0pt}{\MakeUppercase}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{9}{10.5}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 1pt}{2pt}
+
+\captionsetup{font={small,sf},labelfont=bf,labelsep=colon,skip=3pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+% float placement: let floats share pages with text instead of collecting on float-only pages
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{6}\setcounter{dbltopnumber}{3}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}\renewcommand{\dbltopfraction}{0.92}\renewcommand{\dblfloatpagefraction}{0.9}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{3pt}
+
+\newcommand{\toprulec}{\specialrule{0.8pt}{0pt}{1pt}}
+\makeatletter
+\renewcommand{\maketitle}{}
+\makeatother
+
+\begin{document}
+\twocolumn[
+\begin{center}
+{\sffamily\bfseries\fontsize{17}{20}\selectfont $title$\par}
+\vspace{8pt}
+{\sffamily\fontsize{10}{12}\selectfont
+$for(author)$\begin{minipage}[t]{0.30\textwidth}\centering\textbf{$author.name$}\end{minipage}\hfill$endfor$\par}
+\vspace{3pt}
+{\small\sffamily $affiliation$\par}
+{\small\sffamily\itshape $venue$\par}
+\end{center}
+\vspace{6pt}
+]
+$body$
+\end{document}
