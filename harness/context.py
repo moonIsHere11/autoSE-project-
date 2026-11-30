@@ -49,6 +49,18 @@ def elide(msgs: list[dict], budget: int, keep_last: int) -> int:
     return before - size(msgs)
 
 
+def fit(msgs: list[dict], cap: int, extra: int = 0) -> int:
+    """Hard cap (in place): elide with a shrinking tail until size(msgs) + extra <= cap. `extra` is what the
+    request adds besides the messages (tool schemas). The system prompt, the task message and the newest
+    message always stay intact; returns characters saved."""
+    saved = 0
+    for keep in (8, 6, 4, 3, 2, 1):
+        if size(msgs) + extra <= cap:
+            break
+        saved += elide(msgs, 0, keep)
+    return saved
+
+
 class ContextManager:
     def __init__(self, budget: int = 36000, keep_last: int | None = None):
         self.budget = budget

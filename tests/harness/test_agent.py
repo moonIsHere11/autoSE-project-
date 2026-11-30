@@ -135,6 +135,24 @@ class AgentTests(unittest.TestCase):
         a.set_budget(max_steps=1)
         self.assertEqual(a.spec.max_steps, 1)
 
+    def test_max_prompt_chars_elides_old_output_first(self):
+        sizes = []
+
+        def measure(msgs):
+            sizes.append(sum(len(m.get("content") or "") + sum(len(c["function"]["arguments"])
+                                                              for c in m.get("tool_calls") or []) for m in msgs))
+            return call("write", {"path": "x" * 3000}, len(sizes))
+
+        steps = [measure] * 5 + [call("finish", {"name": "ok"}, 99)]
+        agent = self.agent(steps, result_schema=RESULT, max_prompt_chars=9000, context_budget=10 ** 6)
+        result = agent.run("task")
+        self.assertEqual(result.stop_reason, "finished")
+        tools = len(json.dumps([t.schema() for t in agent._offered()]))
+        self.assertTrue(all(s + tools <= 9000 for s in sizes[1:]), (sizes, tools))
+        last = self.llm.seen[-1]
+        self.assertEqual(last["role"], "tool")  # the newest tool result is never elided
+        self.assertEqual(result.messages[1]["content"], "task")  # nor the task message
+
     def test_events_written(self):
         with tempfile.TemporaryDirectory() as d:
             ev = EventLog(Path(d) / "e.jsonl", "R")

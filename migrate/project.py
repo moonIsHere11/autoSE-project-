@@ -26,9 +26,14 @@ REPO = Path(__file__).resolve().parents[1]
 STAGES = ("init", "notes", "kb", "plan", "migrate", "report")
 DEFAULTS = {
     "target": {"language": "java", "version": "21"},
-    "gate": {"required_tier": "bounded", "module_tier": "bounded"},
+    "gate": {"required_tier": "bounded", "module_tier": "bounded",
+             "mode": "verifier"},   # ablation: "build" = the in-run gate only compiles (score afterwards)
     "budgets": {"attempts_per_package": 5, "steps_per_package": 60, "check_retries_on_error": 2},
     "orchestrator": {"workers": 2, "reviewer": True},
+    # engineer context: sized for large-context models; `--compact` shrinks it for small token-per-minute limits
+    "engineer": {"context_budget": 60000, "keep_last": None, "inline_source_lines": 260, "packet_budget": 5000,
+                 "max_prompt_chars": None, "kb_facts_chars": None, "deny_tools": [],
+                 "use_kb": True},   # ablation: False = no KB facts, notes or KB tools for engineers
     "harness": {"llm": {"adapter": "groq", "model": "openai/gpt-oss-120b"}},
     "planner": {"architecture": {}},
     "verifier": {"python": str(Path.home() / ".venvs" / "cobol-verifier" / "bin" / "python"), "mode": "fast",

@@ -141,12 +141,16 @@ class Gate:
         return prev
 
     # ---- check ----
-    def check(self, wp: str, programs: list[str], tree: Path, tier: str | None = None) -> GateResult:
+    def check(self, wp: str, programs: list[str], tree: Path, tier: str | None = None,
+              verifier: bool | None = None) -> GateResult:
+        """verifier=None follows config gate.mode ("verifier" | "build"); the scorer forces True."""
         tier = tier or self.project.config["gate"]["required_tier"]
         sid, sdir = self.next_sid(wp)
         target = sdir / "target"
         shutil.copytree(tree, target, ignore=SNAPSHOT_IGNORE)
         self.prune_java(target, programs)
+        if verifier is False or (verifier is None and self.project.config["gate"].get("mode") == "build"):
+            return self.build_only(wp, sid, target)
         prev = self.previous_report(wp, sid)
         args = {"cobol": str(self.cobol_view(programs)), "target": str(target), "units": ",".join(programs),
                 "tiers": TIERS[tier], "out": str(sdir), "sid": sid, "mode": self.project.config["verifier"]["mode"],
@@ -161,19 +165,40 @@ class Gate:
                                  summary=res.summary[:300])
         return res
 
+    def build_only(self, wp: str, sid: str, target: Path) -> GateResult:
+        """Ablation gate: compile only (no differential testing, no proofs)."""
+        files = [str(f.relative_to(target)) for f in target.rglob("*.java")]
+        jar = REPO / "runtimes" / "build" / "java" / "cobolrt.jar"
+        out = target.parent / "classes"
+        out.mkdir(exist_ok=True)
+        r = subprocess.run(["javac", "-nowarn", "-encoding", "ISO-8859-1", "-cp", str(jar), "-d", str(out), *files],
+                           cwd=target, capture_output=True, text=True, timeout=300) if files else None
+        ok = r is not None and r.returncode == 0
+        msg = "no Java files" if r is None else (r.stdout + r.stderr).strip()[:4000]
+        res = GateResult("green" if ok else "red", "build-only gate (ablation): " + ("compiles" if ok else "build failed"),
+                         sid, [] if ok else [{"severity": "blocker", "category": "build_error", "message": msg,
+                                              "location": None, "kb_refs": []}])
+        (target.parent / "gate.json").write_text(json.dumps({"verdict": res.status, "summary": res.summary}))
+        self.project.events.emit("gate_finished", unit_id=wp, submission_id=sid, verdict=res.status, mode="build")
+        return res
+
     def _run_verifier(self, args: dict) -> dict:
-        py = self.project.config["verifier"]["python"]
-        cmd = [py, "-m", "migrate.gate_runner"] + [x for k, v in args.items() if v for x in (f"--{k}", str(v))]
-        env = {**os.environ, "PYTHONPATH": str(REPO) + (os.pathsep + os.environ["PYTHONPATH"]
-                                                          if os.environ.get("PYTHONPATH") else "")}
-        try:
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=3600, env=env, cwd=REPO)
-        except subprocess.TimeoutExpired:
-            return {"verdict": "error", "summary": "verifier timed out after 3600 s"}
-        except OSError as e:
-            return {"verdict": "error", "summary": f"cannot start the verifier ({py}): {e}"}
-        lines = [ln for ln in r.stdout.strip().splitlines() if ln.startswith("{")]
-        if not lines:
-            return {"verdict": "error", "summary": f"verifier produced no result (exit {r.returncode}): "
-                                                   f"{(r.stderr or r.stdout)[-1500:]}"}
-        return json.loads(lines[-1])
+        return run_verifier(args, self.project.config["verifier"]["python"])
+
+
+def run_verifier(args: dict, py: str) -> dict:
+    """migrate.gate_runner under the verifier venv; returns its JSON result (an error verdict on any failure)."""
+    cmd = [py, "-m", "migrate.gate_runner"] + [x for k, v in args.items() if v for x in (f"--{k}", str(v))]
+    env = {**os.environ, "PYTHONPATH": str(REPO) + (os.pathsep + os.environ["PYTHONPATH"]
+                                                      if os.environ.get("PYTHONPATH") else "")}
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=3600, env=env, cwd=REPO)
+    except subprocess.TimeoutExpired:
+        return {"verdict": "error", "summary": "verifier timed out after 3600 s"}
+    except OSError as e:
+        return {"verdict": "error", "summary": f"cannot start the verifier ({py}): {e}"}
+    lines = [ln for ln in r.stdout.strip().splitlines() if ln.startswith("{")]
+    if not lines:
+        return {"verdict": "error", "summary": f"verifier produced no result (exit {r.returncode}): "
+                                               f"{(r.stderr or r.stdout)[-1500:]}"}
+    return json.loads(lines[-1])

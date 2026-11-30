@@ -156,6 +156,16 @@ def overrides(args) -> dict:
         o.setdefault("budgets", {})["attempts_per_package"] = args.attempts
     if args.target:
         o.setdefault("target", {})["language"] = args.target
+    if getattr(args, "no_kb", False):
+        o.setdefault("engineer", {})["use_kb"] = False
+    if getattr(args, "no_verifier", False):
+        o.setdefault("gate", {})["mode"] = "build"
+    if args.compact:  # small token-per-minute limits (e.g. Groq free tier: 8k tokens/min incl. reserved output)
+        # 8000 tokens/min = prompt + reserved output; ~3.9 chars/token measured on these prompts
+        o.setdefault("engineer", {}).update(context_budget=14000, keep_last=4, inline_source_lines=120,
+                                            packet_budget=0, max_prompt_chars=22000, kb_facts_chars=1500,
+                                            deny_tools=["list_project", "search_source", "kb_notes"])
+        o.setdefault("harness", {}).setdefault("llm", {})["max_tokens"] = 2000
     return o
 
 
@@ -188,6 +198,25 @@ def cmd_status(args) -> int:
     return 0
 
 
+def cmd_score(args) -> int:
+    from .score import score
+    if args.run:
+        root = Path(args.run).resolve()
+        src, tgt, out = root / "source", root / "migrated", root / "score"
+    else:
+        if not (args.source and args.target and args.out):
+            raise BadInput("give a run directory, or --source, --target and --out")
+        src, tgt, out = Path(args.source), Path(args.target), Path(args.out)
+    score(src, tgt, out, arm=args.arm or (Path(args.run).name if args.run else Path(args.target).name), log=say)
+    return 0
+
+
+def cmd_table(args) -> int:
+    from .score import table
+    say(table([json.loads(Path(f).read_text()) for f in args.scores]))
+    return 0
+
+
 def cmd_report(args) -> int:
     say(str(stage_report(Project(Path(args.out)))))
     return 0
@@ -209,6 +238,11 @@ def main(argv=None) -> int:
         x.add_argument("--workers", type=int)
         x.add_argument("--tier", choices=["tested", "bounded", "proven"])
         x.add_argument("--attempts", type=int, help="verifier submissions per work package (default 5)")
+        x.add_argument("--no-kb", action="store_true", help="ablation: engineers get no KB facts, notes or KB tools")
+        x.add_argument("--no-verifier", action="store_true",
+                       help="ablation: the in-run gate only compiles; judge the result with `migrate score`")
+        x.add_argument("--compact", action="store_true",
+                       help="small engineer context for low token-per-minute limits (Groq free tier)")
     for x in (r, sub.add_parser("resume", help="continue a run")):
         x.add_argument("--llm", help="groq:<model> | openai:<model> | anthropic:<model> | replay:<dir>")
         x.add_argument("--yes", action="store_true", help="no questions: accept the plan, no interactive notes")
@@ -218,9 +252,17 @@ def main(argv=None) -> int:
             x.set_defaults(no_plan_agent=False, plan=None, notes_file=None, no_notes=True)
     sub.add_parser("status").add_argument("out")
     sub.add_parser("report").add_argument("out")
+    sc = sub.add_parser("score", help="independent verifier score of a run's (or any) final Java")
+    sc.add_argument("run", nargs="?", help="a run directory (scores OUT/migrated against OUT/source)")
+    sc.add_argument("--source")
+    sc.add_argument("--target")
+    sc.add_argument("--out")
+    sc.add_argument("--arm", help="label for the results table")
+    sub.add_parser("table", help="markdown table of score.json files").add_argument("scores", nargs="+")
     args = ap.parse_args(argv)
     try:
-        return {"run": cmd_run, "resume": cmd_resume, "status": cmd_status, "report": cmd_report}[args.cmd](args)
+        return {"run": cmd_run, "resume": cmd_resume, "status": cmd_status, "report": cmd_report,
+                "score": cmd_score, "table": cmd_table}[args.cmd](args)
     except (BadInput, FileNotFoundError, FileExistsError, KbError, PlanError, ValueError) as e:
         say(f"error: {e}")
         return 2

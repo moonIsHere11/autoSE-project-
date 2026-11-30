@@ -14,7 +14,6 @@ from harness.registry import ToolRegistry
 from . import conventions
 from .tools import WorkContext, pascal, register_read_tools, register_review_tools, register_work_tools
 
-INLINE_SOURCE_LINES = 260
 
 ROLE = """You are a senior engineer on a COBOL-to-Java {ver} migration team. You own exactly one work package:
 the COBOL program(s) named in the brief. Write their Java translation in your package, build it, and submit it
@@ -71,14 +70,25 @@ def brief(ctx: WorkContext, module_name: str, module_purpose: str) -> str:
           + (", and bounded model checking that each eligible paragraph's method equals the COBOL paragraph for "
              "every value its PICs allow (T2)" if tier != "tested" else "")
           + ". Any counterexample blocks the merge. Proofs the tools cannot attempt are recorded, not blocking.",
-          "", "## KB facts", ""]
-    for p in wp.programs:
-        L += [facts.describe_program(p), ""]
-        packet = facts.context_packet(ctx.project.root, p, 5000)
+          ""]
+    if ctx.project.config["gate"].get("mode") == "build":  # ablation: no verifier in the loop
+        L[-2] = ("`submit` compiles the repository (javac). There is no other check: make the Java reproduce the COBOL "
+                 "exactly by reading it carefully.")
+    use_kb = ctx.project.config["engineer"].get("use_kb", True)
+    if use_kb:
+        L += ["## KB facts", ""]
+    cap = ctx.project.config["engineer"].get("kb_facts_chars")
+    for p in (wp.programs if use_kb else []):
+        text = facts.describe_program(p)
+        if cap and len(text) > cap:
+            text = text[:cap].rsplit("\n", 1)[0] + f"\n... (truncated; kb_program {p} has the rest)"
+        L += [text, ""]
+        eng = ctx.project.config["engineer"]
+        packet = facts.context_packet(ctx.project.root, p, eng["packet_budget"]) if eng["packet_budget"] else ""
         if packet:
             L += [packet, ""]
-    notes = ctx.overlay.notes.for_programs(wp.programs)
-    learned = ctx.overlay.learned_for(wp.programs)
+    notes = ctx.overlay.notes.for_programs(wp.programs) if use_kb else []
+    learned = ctx.overlay.learned_for(wp.programs) if use_kb else []
     if notes or learned:
         L += ["## Team notes and curated facts", ""]
         L += [f"- {n['text']}" for n in notes] + [f"- ({f['kind']}) {f['subject']}: {f['detail']}" for f in learned]
@@ -86,7 +96,7 @@ def brief(ctx: WorkContext, module_name: str, module_purpose: str) -> str:
     for p in wp.programs:
         f = facts.source_file(p)
         text = f.read_text(errors="replace").splitlines()
-        if len(text) <= INLINE_SOURCE_LINES:
+        if len(text) <= ctx.project.config["engineer"]["inline_source_lines"]:
             L += [f"## COBOL source of {p} ({facts.program_files()[p]['path']})", "```cobol"]
             L += [f"{i:>5}| {line.rstrip()}" for i, line in enumerate(text, 1)] + ["```", ""]
         else:
@@ -104,10 +114,15 @@ def engineer(llm, ctx: WorkContext, module_name: str, module_purpose: str, *, ev
     prompt.set("conventions", conventions.JAVA + "\n\n" + conventions.CALL)
     prompt.set("notes", lambda: "Your notes so far:\n" + (ctx.pad.read() or "(none)"))
     budgets = ctx.project.config["budgets"]
+    eng = ctx.project.config["engineer"]
     spec = AgentSpec(f"engineer/{ctx.wp.id}", prompt,
                      ToolPolicy(allow_tags={"read", "write", "build", "verify", "kb_write"},
+                                deny=set(eng.get("deny_tools") or []) | (
+                                    set() if eng.get("use_kb", True) else {"kb_program", "kb_fields", "kb_notes",
+                                                                           "report_finding"}),
                                 guards={"write_file": lambda a: ctx.write_refusal(str(a.get("path", "")))}),
-                     max_steps=budgets["steps_per_package"], context_budget=60000)
+                     max_steps=budgets["steps_per_package"], context_budget=eng["context_budget"],
+                     keep_last=eng["keep_last"], max_prompt_chars=eng.get("max_prompt_chars"))
     agent = Agent(llm, reg, spec, events=events, log=log)
     agent.add_stop_condition("green", lambda st: ctx.state["green"])
     agent.add_stop_condition("attempts_exhausted", lambda st: ctx.state["attempts"] >= ctx.max_attempts)

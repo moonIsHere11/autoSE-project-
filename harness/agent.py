@@ -19,7 +19,7 @@ import json
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Iterable
 
-from .context import ContextManager
+from .context import ContextManager, fit
 from .events import EventLog
 from .llm import LLMError
 from .policy import ToolPolicy
@@ -41,6 +41,7 @@ class AgentSpec:
     max_steps: int = 40
     max_tokens: int | None = None
     context_budget: int = 36000
+    max_prompt_chars: int | None = None   # hard cap on one request (messages + tool schemas), e.g. for low TPM limits
     keep_last: int | None = None
     max_malformed: int = 6
     max_nudges: int = 3
@@ -209,6 +210,8 @@ class Agent:
             steps += 1
             msgs[0]["content"] = spec.prompt.render()
             saved = self.context.prepare(msgs)
+            if spec.max_prompt_chars is not None:
+                saved += fit(msgs, spec.max_prompt_chars, len(json.dumps([t.schema() for t in self._offered()])))
             if saved:
                 self._emit("context_compacted", chars_saved=saved)
             for hook in self._hooks["before_model"]:

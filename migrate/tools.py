@@ -170,12 +170,18 @@ def register_work_tools(reg: ToolRegistry, ctx: WorkContext, on_result=None) -> 
         if refusal:
             return f"ERROR: {refusal}"
         p = ctx.tree / path.strip().removeprefix("./")
+        if ctx.state.get("writes_since_build", 0) >= 3:
+            return "ERROR: you have rewritten files 3 times without building. Call build now, then submit."
+        if p.exists() and p.read_text() == content:
+            return f"{path} already has exactly this content. Do not rewrite it: call build, then submit."
         p.write_text(content)
-        return f"wrote {len(content)} chars to {path}"
+        ctx.state["writes_since_build"] = ctx.state.get("writes_since_build", 0) + 1
+        return f"wrote {len(content)} chars to {path}. Next: build (fix compile errors), then submit."
 
     @reg.tool("build", "Compile the repository (javac, cobolrt on the classpath); returns compiler output.",
               tags=("build",))
     def build():
+        ctx.state["writes_since_build"] = 0
         return build_project(ctx.tree)
 
     @reg.tool("submit", "Freeze the package and run the independent verifier: build + static checks, differential "

@@ -213,6 +213,8 @@ class Orchestrator:
 
     # ---- module gates ----
     def module_gates(self) -> None:
+        if self.p.config["gate"].get("mode") == "build":
+            return  # ablation without a verifier: nothing to re-verify (the scorer judges the result)
         st = self.p.state()
         for module_id, wps in self.order.modules.items():
             if st.get("modules", {}).get(module_id, {}).get("status"):
