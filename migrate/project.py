@@ -25,7 +25,7 @@ from harness.events import EventLog
 REPO = Path(__file__).resolve().parents[1]
 STAGES = ("init", "notes", "kb", "plan", "migrate", "report")
 DEFAULTS = {
-    "target": {"language": "java", "version": "21"},
+    "target": {"language": "java", "version": "17"},   # the verifier image compiles with JDK 17
     "gate": {"required_tier": "bounded", "module_tier": "bounded",
              "mode": "verifier"},   # ablation: "build" = the in-run gate only compiles (score afterwards)
     "budgets": {"attempts_per_package": 5, "steps_per_package": 60, "check_retries_on_error": 2},

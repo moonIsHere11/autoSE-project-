@@ -41,3 +41,26 @@ LAYOUT = """\
 Repository layout: src/main/java/<package path>/<Class>.java. One package per planned module. `verification/`
 holds the evidence for every merged work package (verifier verdicts, counterexamples found and fixed).
 Build: ./build.sh (javac with the cobolrt jar on the classpath)."""
+
+PORTS = """\
+Tests lane (programs the verifier cannot run against GnuCOBOL: EXEC SQL, EXEC CICS, indexed/relative files, SORT,
+calls to programs outside the estate, or a callee in this lane). Contract first:
+- QA writes `<Class>Ports.java` in the program's package BEFORE the engineer starts: one nested interface per
+  external system the program touches (e.g. `Db` with one method per distinct EXEC SQL statement, `Cics` with one
+  method per CICS command used, `Store` for an indexed file: read/write/rewrite/delete/start/readNext by key),
+  records passed as the COBOL layout (byte[] of the record length, or String for alphanumeric records), status
+  results as the COBOL codes (SQLCODE, EIBRESP, FILE STATUS). A nested `Env` class holds one instance of each port.
+- QA writes the tests `src/test/java/<package path>/<Class>Test.java` (plain Java, `public static void main`, the
+  `testkit.Check` helpers, in-memory fakes of the ports) BEFORE the code exists. Expected values come from reading
+  the COBOL carefully, never from running the Java.
+- In this lane ALL input and output except stdout goes through ports, plain sequential files included (a `Files` port:
+  open/read/write/close by the ASSIGN name, records as byte[] or String); stdout stays System.out.
+- Tests use only: `<Class>.run(env, args)` (or `<Class>.env = env; <Class>.call(...)` for a subprogram), the Ports
+  file, their own fakes, `testkit.Check` and `Check.stdout(...)`. Nothing else of the program class (black box).
+- The program class keeps the normal conventions (fields, one method per paragraph) and adds
+      public static int run(<Class>Ports.Env env, String[] args)
+  which runs the whole program against `env` and returns RETURN-CODE; `main` calls it with production adapters
+  (JDBC, a file-backed store, ...) and exits with that code. A subprogram keeps `call(byte[]... args)` and reads
+  its ports from `<Class>.env` (a public static field the tests set).
+- The engineer never edits QA's files. If a test looks wrong, the engineer reports it (report_finding, kind
+  `test_dispute`, evidence src:FILE:LINE); a human decides."""

@@ -7,7 +7,6 @@ import shutil
 import tempfile
 from pathlib import Path
 
-import yaml
 
 from planner.architecture.plan import ArchitecturePlan, Assignment, Module
 from planner.kb import Program
@@ -37,8 +36,8 @@ MODULES = {"m01": ("billing", ["DATEFMT", "BILLING"]), "m02": ("reports", ["REPO
 
 
 class StubKb:
-    def __init__(self):
-        self._programs = [Program(p, f"{p}.cbl", 9, "batch", 1.0, calls=tuple(c)) for p, c in CALLS.items()]
+    def __init__(self, calls=None):
+        self._programs = [Program(p, f"{p}.cbl", 9, "batch", 1.0, calls=tuple(c)) for p, c in (calls or CALLS).items()]
 
     def programs(self):
         return list(self._programs)
@@ -47,13 +46,19 @@ class StubKb:
         return "kbtest"
 
 
-def make_project(root: Path | None = None, config: dict | None = None, modules: dict | None = None):
+def make_project(root: Path | None = None, config: dict | None = None, modules: dict | None = None,
+                 calls: dict | None = None, scope: dict | None = None, sources: dict | None = None,
+                 java: dict | None = None, qa: dict | None = None, bugs: dict | None = None):
     """Returns (Project, replay_dir). The run directory has source/, kb/, plan/ and config.yaml."""
     from migrate.project import Project
+    calls = calls or CALLS
     root = Path(root or tempfile.mkdtemp(prefix="migrate-test-"))
     src = root / "in"
     src.mkdir(parents=True)
-    for pid in CALLS:
+    for pid in calls:
+        if sources and pid in sources:
+            (src / f"{pid}.cbl").write_text(sources[pid])
+            continue
         using = " USING LK-DATE" if pid == "DATEFMT" else ""
         body = "CALL 'DATEFMT' USING WS-X" if pid == "BILLING" else "DISPLAY 'HI'"
         (src / f"{pid}.cbl").write_text(COBOL.format(pid=pid, using=using, body=body,
@@ -67,16 +72,16 @@ def make_project(root: Path | None = None, config: dict | None = None, modules: 
     kb = p.kb / "source"
     kb.mkdir(parents=True)
     inv = [{"path": f"{pid}.cbl", "kind": "program", "programs": [pid], "calls": c, "copybooks": [],
-            "parse_status": "strict", "lines": 9} for pid, c in CALLS.items()]
+            "parse_status": "strict", "lines": 9} for pid, c in calls.items()]
     inv.append({"path": "COMMON.cpy", "kind": "copybook", "programs": [], "calls": [], "copybooks": []})
     (kb / "inventory.json").write_text(json.dumps({"schema_version": "1.1", "files": inv}))
     units = [{"unit_id": f"{pid}.MAIN-PARA", "program": pid, "kind": "paragraph", "performs": [],
               "calls": c, "hazards": [], "span": {"file": f"{pid}.cbl", "start_line": 7, "end_line": 9}}
-             for pid, c in CALLS.items()]
+             for pid, c in calls.items()]
     (kb / "units.json").write_text(json.dumps(units))
     fields = [{"program": pid, "name": "WS-X", "level": 1, "pic": "9(3)", "usage": "DISPLAY", "offset": 0,
                "byte_length": 3, "section": "working-storage", "semantic_type": {"kind": "decimal", "scale": 0}}
-              for pid in CALLS]
+              for pid in calls]
     (kb / "data_dictionary.json").write_text(json.dumps(fields))
     (kb / "call_graph.json").write_text(json.dumps({"edges": []}))
     (kb / "data_flow.json").write_text(json.dumps({"fields": [], "files": []}))
@@ -85,7 +90,7 @@ def make_project(root: Path | None = None, config: dict | None = None, modules: 
     plan = ArchitecturePlan(modules=[Module(mid, name, f"{name} purpose", "domain",
                                             [Assignment(x, 1.0) for x in progs]) for mid, (name, progs) in modules.items()])
     plan.layout = {mid: f"src/main/java/app/{name}/" for mid, (name, _) in modules.items()}
-    order = make_order(plan, StubKb())
+    order = make_order(plan, StubKb(calls), scope=scope)
     p.plan_dir.mkdir()
     (p.plan_dir / "architecture.json").write_text(json.dumps(plan.to_dict()))
     (p.plan_dir / "order.json").write_text(json.dumps(order.to_dict()))
@@ -93,9 +98,12 @@ def make_project(root: Path | None = None, config: dict | None = None, modules: 
         p.set_stage(s)
     replay = root / "replay"
     (replay / "java").mkdir(parents=True)
-    for cls, text in JAVA.items():
+    for cls, text in (java or JAVA).items():
         (replay / "java" / f"{cls}.java").write_text(text)
-    (replay / "bugs.json").write_text(json.dumps(BUGS))
+    (replay / "qa").mkdir()
+    for name, text in (qa or {}).items():
+        (replay / "qa" / name).write_text(text)
+    (replay / "bugs.json").write_text(json.dumps(BUGS if bugs is None else bugs))
     return p, replay
 
 

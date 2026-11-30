@@ -28,9 +28,11 @@ class WorkPackage:
     package: str                     # target-language package, e.g. app.accounts
     path: str                        # source directory in the migrated repo, e.g. src/main/java/app/accounts/
     depends_on: list[str] = field(default_factory=list)   # package ids (callees)
-    wave: int = 0                    # 0 for skipped/blocked packages
-    status: str = "planned"          # planned | skipped | blocked
+    wave: int = 0
+    status: str = "planned"          # every program is migrated; kept for older order files
     reason: str = ""
+    lane: str = "verified"           # verified: the verifier runs it against GnuCOBOL | tests: generated tests only
+    lane_reason: str = ""            # why the verifier cannot run it (its own construct, or a callee's)
 
 
 @dataclass
@@ -94,24 +96,27 @@ def make_order(plan: ArchitecturePlan, kb: KnowledgeSource, scope: dict[str, str
         packages[c] = WorkPackage(ids[c], ps, module.id, _package(path), path,
                                   depends_on=sorted(ids[d] for d in cond.successors(c)))
 
-    # leaf-first: process callees before callers (reverse topological order of caller -> callee edges)
+    # leaf-first: process callees before callers (reverse topological order of caller -> callee edges).
+    # Every program is migrated. A package goes to the tests lane when the verifier cannot run it: one of its
+    # programs is out of the verifier's scope, it calls a program outside the estate, or a callee is in the
+    # tests lane (the COBOL oracle of a caller links its callees).
     for c in reversed(list(nx.lexicographical_topological_sort(cond, key=lambda n: ids[n]))):
         w = packages[c]
-        skipped = [p for p in w.programs if p in scope]
+        unverifiable = [p for p in w.programs if p in scope]
         external = sorted({d for p in w.programs for d in calls.get(p, []) if d not in in_plan})
-        bad_deps = [packages[d] for d in cond.successors(c) if packages[d].status != "planned"]
-        if skipped:
-            w.status, w.reason = "skipped", "; ".join(f"{p}: {scope[p]}" if len(w.programs) > 1 else scope[p]
-                                                       for p in skipped)
+        test_deps = sorted((packages[d] for d in cond.successors(c) if packages[d].lane == "tests"),
+                           key=lambda x: x.id)
+        if unverifiable:
+            w.lane, w.lane_reason = "tests", "; ".join(f"{p}: {scope[p]}" if len(w.programs) > 1 else scope[p]
+                                                        for p in unverifiable)
         elif external:
-            w.status, w.reason = "blocked", f"calls {', '.join(external)}, which is not in the estate"
-        elif bad_deps:
-            w.status = "blocked"
-            w.reason = "calls " + ", ".join(f"{d.id} ({d.status})" for d in sorted(bad_deps, key=lambda x: x.id))
-        else:
-            w.wave = 1 + max((packages[d].wave for d in cond.successors(c)), default=0)
+            w.lane, w.lane_reason = "tests", f"calls {', '.join(external)}, which is not in the estate"
+        elif test_deps:
+            w.lane = "tests"
+            w.lane_reason = "calls " + ", ".join(f"{d.id} (tests lane)" for d in test_deps)
+        w.wave = 1 + max((packages[d].wave for d in cond.successors(c)), default=0)
 
-    ordered = sorted(packages.values(), key=lambda w: (w.wave == 0, w.wave, w.module, w.id))
+    ordered = sorted(packages.values(), key=lambda w: (w.wave, w.module, w.id))
     waves: list[list[str]] = []
     for w in ordered:
         if w.status == "planned":
@@ -126,17 +131,20 @@ def make_order(plan: ArchitecturePlan, kb: KnowledgeSource, scope: dict[str, str
 
 
 def render_order(order: MigrationOrder) -> str:
+    tests = [w for w in order.packages if w.lane == "tests"]
     L = ["# Migration order", "",
          f"KB {order.kb_version}. {len(order.packages)} work packages in {len(order.waves)} waves "
-         f"(wave 0 is the scaffold). Callees are always migrated, verified and merged before their callers.", ""]
+         f"(wave 0 is the scaffold). Callees are always migrated, checked and merged before their callers. "
+         f"Every program is migrated: {len(order.packages) - len(tests)} package(s) in the verified lane "
+         f"(differential testing against GnuCOBOL, proofs where possible), {len(tests)} in the tests lane "
+         f"(generated tests: the verifier cannot run them).", ""]
     for i, wave in enumerate(order.waves, 1):
-        L += [f"## Wave {i}", "", "| package | programs | module | Java package | needs |", "| --- | --- | --- | --- | --- |"]
+        L += [f"## Wave {i}", "", "| package | programs | module | Java package | lane | needs |",
+              "| --- | --- | --- | --- | --- | --- |"]
         for wid in wave:
             w = order.package(wid)
-            L.append(f"| {w.id} | {', '.join(w.programs)} | {w.module} | `{w.package}` | {', '.join(w.depends_on) or '-'} |")
+            lane = "verified" if w.lane == "verified" else f"tests ({w.lane_reason})"
+            L.append(f"| {w.id} | {', '.join(w.programs)} | {w.module} | `{w.package}` | {lane} | "
+                     f"{', '.join(w.depends_on) or '-'} |")
         L.append("")
-    rest = [w for w in order.packages if w.status != "planned"]
-    if rest:
-        L += ["## Not migrated", "", "| package | status | reason |", "| --- | --- | --- |"]
-        L += [f"| {w.id} | {w.status} | {w.reason} |" for w in rest]
     return "\n".join(L) + "\n"

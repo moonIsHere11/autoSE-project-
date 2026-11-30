@@ -78,9 +78,11 @@ def summary(plan: ArchitecturePlan, order: MigrationOrder) -> str:
     L.append("Migration order (callees first):")
     for i, wave in enumerate(order.waves, 1):
         L.append(f"  wave {i}: {', '.join(wave)}")
-    rest = [w for w in order.packages if w.status != "planned"]
-    for w in rest:
-        L.append(f"  not migrated: {w.id} ({w.status}: {w.reason})")
+    tests = [w for w in order.packages if w.lane == "tests"]
+    L.append(f"Lanes: {len(order.packages) - len(tests)} verified (against GnuCOBOL), {len(tests)} tests "
+             f"(QA-written tests; the verifier cannot run them)")
+    for w in tests:
+        L.append(f"  tests lane: {w.id} ({w.lane_reason})")
     if plan.open_questions:
         L.append(f"Open questions for the reviewer: {len(plan.open_questions)} (see plan/architecture.md)")
     return "\n".join(L)

@@ -85,6 +85,8 @@ class ReplayLLM:
         usage = {"prompt_tokens": 0, "completion_tokens": 0}
         if "package_diff" in names:
             return self._review(messages), usage
+        if "write_qa_file" in names:
+            return self._qa(messages), usage
         brief = messages[1]["content"]
         hist = self._history(messages)
         submits = [r for n, _, r in hist if n == "submit"]
@@ -119,6 +121,29 @@ class ReplayLLM:
                 return {"role": "assistant", "content": "", "tool_calls": [_call("submit", {}, self._id())]}, usage
             return {"role": "assistant", "content": "I cannot find the remaining defect."}, usage
         return {"role": "assistant", "content": "", "tool_calls": [_call("build", {}, self._id())]}, usage
+
+    def _qa(self, messages):
+        """QA: write the reference Ports and Test files named in the QA brief (from <dir>/qa/), check, finish."""
+        hist = self._history(messages)
+        last = hist[-1] if hist else None
+        if last and last[0] == "check_tests":
+            if last[2].startswith("exit=0"):
+                return {"role": "assistant", "content": "", "tool_calls": [_call(
+                    "finish", {"summary": "replay QA: reference contract and tests", "cases": 0}, self._id())]}
+            return {"role": "assistant", "content": f"My tests do not compile: {last[2][:200]}"}
+        if last and last[0] == "write_qa_file":
+            return {"role": "assistant", "content": "", "tool_calls": [_call("check_tests", {}, self._id())]}
+        brief = messages[1]["content"]
+        targets = re.findall(r"`([\w/.-]+(?:Ports|Test)\.java)`", brief)
+        calls = []
+        for path in targets:
+            src = self.dir / "qa" / Path(path).name
+            if not src.exists():
+                return {"role": "assistant", "content": f"No reference QA file {src.name} in {self.dir / 'qa'}."}
+            package = path.split("java/", 1)[1].rsplit("/", 1)[0].replace("/", ".")
+            text = re.sub(r"^package\s+[\w.]+;", f"package {package};", src.read_text(), count=1, flags=re.M)
+            calls.append(_call("write_qa_file", {"path": path, "content": text}, self._id()))
+        return {"role": "assistant", "content": "Writing the contract and tests.", "tool_calls": calls}
 
     def _review(self, messages):
         hist = self._history(messages)

@@ -24,13 +24,15 @@ from harness.context import Scratchpad
 from planner.architecture.plan import ArchitecturePlan
 from planner.ordering import MigrationOrder, WorkPackage
 
-from .engineer import engineer, review
+from .engineer import engineer, qa_author, review
 from .gate import Gate, GateResult, owner_of
 from .gitops import Repo
 from .kbstage import KbFacts, Overlay
 from .project import Project
 from .scaffold import scaffold
-from .tools import WorkContext
+from harness.registry import ToolRegistry
+
+from .tools import WorkContext, register_qa_tools
 
 TERMINAL = {"merged", "failed", "blocked", "skipped"}
 
@@ -69,11 +71,10 @@ class Orchestrator:
         current = self.p.state()["packages"]
         for w in self.order.packages:
             st = current.get(w.id, {}).get("status")
-            if w.status in ("skipped", "blocked"):
-                self.set_pkg(w.id, status=w.status, reason=w.reason, programs=w.programs, module=w.module)
-            elif st is None or st == "running" or (st == "failed" and self.retry_failed) or \
+            if st is None or st == "running" or (st == "failed" and self.retry_failed) or \
                     (st == "blocked" and self.retry_failed):
-                self.set_pkg(w.id, status="pending", programs=w.programs, module=w.module, wave=w.wave)
+                self.set_pkg(w.id, status="pending", programs=w.programs, module=w.module, wave=w.wave,
+                             lane=w.lane, lane_reason=w.lane_reason)
 
     # ---- the run ----
     def run(self) -> dict:
@@ -138,6 +139,12 @@ class Orchestrator:
                 self.say(f"[{w.id}] submit #{ctx.state['attempts']} -> {res.status.upper()} ({res.sid})"
                          + (f": {first}" if first and not res.green else ""))
 
+            if w.lane == "tests":
+                qa = self.run_qa(w, ctx, module)
+                if qa is not None:
+                    self.set_pkg(w.id, status="failed", reason=qa, seconds=round(time.time() - t0, 1))
+                    self.say(f"[{w.id}] FAILED: {qa}")
+                    return
             agent, message = engineer(self.llm, ctx, module.name, module.purpose, events=self.p.events,
                                       log=lambda *a: None, on_result=on_result)
             result = agent.run(message)
@@ -171,6 +178,30 @@ class Orchestrator:
         finally:
             self.repo.remove_worktree(w.id)
 
+    def run_qa(self, w: WorkPackage, ctx: WorkContext, module) -> str | None:
+        """Tests lane, contract first: QA writes the Ports file and the tests before the engineer starts. They are
+        committed and frozen (the engineer cannot edit them). Returns a failure reason, or None."""
+        self.say(f"[{w.id}] tests lane ({w.lane_reason}): QA writing the contract and tests")
+        reg = ToolRegistry(max_out=12000)
+        register_qa_tools(reg, ctx)
+        res = qa_author(self.llm, ctx, module.name, module.purpose, events=self.p.events, log=lambda *a: None)
+        check = reg.call("check_tests", {})
+        if not check.startswith("exit=0"):
+            retry = (f"Your tests for {w.id} do not compile against the program's black-box API stub yet. Fix every "
+                     f"error with write_qa_file, run check_tests until it passes, then finish.\n\n{check[:5000]}")
+            res = qa_author(self.llm, ctx, module.name, module.purpose, events=self.p.events, log=lambda *a: None,
+                            message=retry)
+            check = reg.call("check_tests", {})
+        ctx.state["qa"] = {"stop_reason": res.stop_reason, "summary": (res.output or {}).get("summary"),
+                           "cases": (res.output or {}).get("cases"), "usage": res.usage,
+                           "files": sorted(ctx.state.get("qa_files", set()))}
+        if not check.startswith("exit=0"):
+            return f"QA tests do not compile ({res.stop_reason}): {check[:300]}"
+        ctx.state["frozen"] = set(ctx.state.get("qa_files", set()))
+        self.repo.commit_all(f"{w.id}: QA contract and tests ({len(ctx.state['frozen'])} file(s))", cwd=ctx.tree)
+        self.say(f"[{w.id}] QA committed {len(ctx.state['frozen'])} file(s): {(res.output or {}).get('summary', '')[:120]}")
+        return None
+
     def restore_green_snapshot(self, w: WorkPackage, ctx: WorkContext, tree: Path) -> None:
         """Commit exactly what the verifier accepted (the agent may have written after its green submit)."""
         green = next(r for r in reversed(ctx.state["results"]) if r.green)
@@ -189,12 +220,16 @@ class Orchestrator:
         results = ctx.state["results"]
         cex = [c | {"sid": r.sid} for r in results if not r.green for c in r.counterexamples()]
         return {"package": w.id, "programs": w.programs, "module": w.module, "wave": w.wave,
+                "lane": w.lane, "lane_reason": w.lane_reason, "qa": ctx.state.get("qa"),
                 "kb_version": self.facts.version, "kb_overlay_version": self.overlay.version(),
                 "llm": getattr(self.llm, "model", "?"), "stop_reason": result.stop_reason, "steps": result.steps,
                 "usage": result.usage,
                 "submissions": [{"sid": r.sid, "verdict": r.status, "summary": r.summary, "report": r.report}
                                 for r in results],
-                "counterexamples": cex}
+                "counterexamples": cex,
+                "test_failures": [{"sid": r.sid, "message": f["message"][:600]} for r in results if not r.green
+                                  for f in r.findings if f.get("category") in ("test_failure", "build_error")
+                                  and w.lane == "tests"][:20]}
 
     def write_evidence(self, tree: Path, w: WorkPackage, evidence: dict) -> None:
         d = tree / "verification"
@@ -223,16 +258,17 @@ class Orchestrator:
             if not all(s in TERMINAL for s in statuses):
                 continue
             programs = [p for x in wps if st["packages"][x].get("status") == "merged"
-                        for p in self.order.package(x).programs]
+                        and self.order.package(x).lane == "verified" for p in self.order.package(x).programs]
             if not programs:
-                self.p.update_state(lambda s, m=module_id: s.setdefault("modules", {}).update(
-                    {m: {"status": "nothing merged"}}))
+                why = "no verified-lane package merged" if any(s == "merged" for s in statuses) else "nothing merged"
+                self.p.update_state(lambda s, m=module_id, y=why: s.setdefault("modules", {}).update(
+                    {m: {"status": y}}))
                 continue
             tier = self.p.config["gate"].get("module_tier", "bounded")
             self.say(f"[module {module_id}] module gate: re-verifying {len(programs)} program(s) on main "
                      f"(tier {tier}) ...")
             res = self.gate.check(f"module-{module_id}", programs, self.repo.path, tier=tier)
-            complete = all(s in ("merged", "skipped") for s in statuses)  # skipped = out of scope by design
+            complete = all(s == "merged" for s in statuses)
             entry = {"status": res.status, "sid": res.sid, "summary": res.summary, "report": res.report,
                      "programs": programs, "complete": complete}
             self.p.update_state(lambda s, m=module_id, e=entry: s.setdefault("modules", {}).update({m: e}))

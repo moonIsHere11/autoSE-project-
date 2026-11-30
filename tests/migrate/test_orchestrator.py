@@ -128,7 +128,7 @@ class OrchestratorTests(unittest.TestCase):
         for c in runner.calls:
             if "module-" in c["out"]:
                 continue
-            files = sorted(f.name for f in Path(c["target"]).rglob("*.java") if f.name != "package-info.java")
+            files = sorted(f.name for f in (Path(c["target"]) / "src" / "main").rglob("*.java") if f.name != "package-info.java")
             want = {"DATEFMT": ["Datefmt.java"], "BILLING": ["Billing.java", "Datefmt.java"],
                     "REPORT": ["Report.java"]}[c["units"]]
             self.assertEqual(files, want, c["units"])

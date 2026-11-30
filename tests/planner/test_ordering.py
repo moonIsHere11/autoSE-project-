@@ -76,23 +76,25 @@ class OrderTests(unittest.TestCase):
         self.assertEqual(ab.wave, 2)
         self.assertEqual(next(w for w in order.packages if w.programs == ["D"]).wave, 3)
 
-    def test_out_of_scope_skipped_and_callers_blocked(self):
+    def test_everything_is_migrated_unverifiable_goes_to_tests_lane(self):
         kb = StubKb({"A": ["SQLPGM"], "SQLPGM": [], "B": [], "C": ["A"]})
         order = make_order(FakePlan({"M": ["A", "SQLPGM", "B", "C"]}).plan, kb, scope={"SQLPGM": "uses EXEC SQL"})
-        st = {w.programs[0]: (w.status, w.reason) for w in order.packages}
-        self.assertEqual(st["SQLPGM"], ("skipped", "uses EXEC SQL"))
-        self.assertEqual(st["A"][0], "blocked")
-        self.assertIn("SQLPGM", st["A"][1])
-        self.assertEqual(st["C"][0], "blocked")  # transitively
-        self.assertEqual(st["B"][0], "planned")
-        self.assertNotIn("WP-A", [x for wave in order.waves for x in wave])
+        w = {x.programs[0]: x for x in order.packages}
+        self.assertTrue(all(x.status == "planned" for x in order.packages))
+        self.assertEqual((w["SQLPGM"].lane, w["SQLPGM"].lane_reason), ("tests", "uses EXEC SQL"))
+        self.assertEqual(w["A"].lane, "tests")                 # its callee cannot run in the oracle
+        self.assertIn("SQLPGM", w["A"].lane_reason)
+        self.assertEqual(w["C"].lane, "tests")                 # transitively
+        self.assertEqual((w["B"].lane, w["B"].lane_reason), ("verified", ""))
+        self.assertEqual((w["SQLPGM"].wave, w["A"].wave, w["C"].wave), (1, 2, 3))  # still callees first
+        self.assertIn("WP-A", [x for wave in order.waves for x in wave])
 
-    def test_call_outside_estate_blocks(self):
+    def test_call_outside_estate_goes_to_tests_lane(self):
         kb = StubKb({"A": ["EXTERNAL"], "B": []})
         order = make_order(FakePlan({"M": ["A", "B"]}).plan, kb)
         a = next(w for w in order.packages if w.programs == ["A"])
-        self.assertEqual(a.status, "blocked")
-        self.assertIn("EXTERNAL", a.reason)
+        self.assertEqual((a.status, a.lane, a.wave), ("planned", "tests", 1))
+        self.assertIn("EXTERNAL", a.lane_reason)
 
     def test_round_trip_and_render(self):
         d = json.loads(json.dumps(self.order.to_dict()))

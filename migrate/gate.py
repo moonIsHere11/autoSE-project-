@@ -15,8 +15,13 @@ from pathlib import Path
 from harness.feedback import format_verdict
 from harness.types import Verdict
 
+from . import jdk
 from .kbstage import KbFacts
 from .project import REPO, Project
+
+def _finding(message: str, category: str = "test_failure") -> dict:
+    return {"severity": "blocker", "category": category, "message": message, "location": None, "kb_refs": []}
+
 
 def owner_of(filename: str, classes: dict[str, str]) -> str | None:
     """The program owning a Java file in a package directory: the longest class name the file name starts with
@@ -142,13 +147,16 @@ class Gate:
 
     # ---- check ----
     def check(self, wp: str, programs: list[str], tree: Path, tier: str | None = None,
-              verifier: bool | None = None) -> GateResult:
-        """verifier=None follows config gate.mode ("verifier" | "build"); the scorer forces True."""
+              verifier: bool | None = None, lane: str = "verified") -> GateResult:
+        """verifier=None follows config gate.mode ("verifier" | "build"); the scorer forces True.
+        lane="tests": the package's QA tests decide (the verifier cannot run these programs)."""
         tier = tier or self.project.config["gate"]["required_tier"]
         sid, sdir = self.next_sid(wp)
         target = sdir / "target"
         shutil.copytree(tree, target, ignore=SNAPSHOT_IGNORE)
         self.prune_java(target, programs)
+        if lane == "tests":
+            return self.tests_check(wp, sid, target, programs)
         if verifier is False or (verifier is None and self.project.config["gate"].get("mode") == "build"):
             return self.build_only(wp, sid, target)
         prev = self.previous_report(wp, sid)
@@ -167,12 +175,9 @@ class Gate:
 
     def build_only(self, wp: str, sid: str, target: Path) -> GateResult:
         """Ablation gate: compile only (no differential testing, no proofs)."""
-        files = [str(f.relative_to(target)) for f in target.rglob("*.java")]
-        jar = REPO / "runtimes" / "build" / "java" / "cobolrt.jar"
-        out = target.parent / "classes"
-        out.mkdir(exist_ok=True)
-        r = subprocess.run(["javac", "-nowarn", "-encoding", "ISO-8859-1", "-cp", str(jar), "-d", str(out), *files],
-                           cwd=target, capture_output=True, text=True, timeout=300) if files else None
+        files = [str(f.relative_to(target.parent)) for f in (target / "src" / "main").rglob("*.java")] \
+            if (target / "src" / "main").exists() else []
+        r = jdk.javac(target.parent, files, "classes") if files else None  # mount the submission dir
         ok = r is not None and r.returncode == 0
         msg = "no Java files" if r is None else (r.stdout + r.stderr).strip()[:4000]
         res = GateResult("green" if ok else "red", "build-only gate (ablation): " + ("compiles" if ok else "build failed"),
@@ -180,6 +185,48 @@ class Gate:
                                               "location": None, "kb_refs": []}])
         (target.parent / "gate.json").write_text(json.dumps({"verdict": res.status, "summary": res.summary}))
         self.project.events.emit("gate_finished", unit_id=wp, submission_id=sid, verdict=res.status, mode="build")
+        return res
+
+    def tests_check(self, wp: str, sid: str, target: Path, programs: list[str]) -> GateResult:
+        """Tests lane: compile the main code with this package's QA tests (and the testkit), run every QA test
+        class; green when each exits 0. No COBOL oracle is involved."""
+        owners = self.owners()
+        tests = []
+        for p in programs:
+            path, cls = owners.get(p, ("", pascal(p)))
+            tdir = target / path.replace("src/main/java", "src/test/java", 1)
+            tests += sorted(f for f in tdir.glob(f"{cls}*Test.java")) if tdir.is_dir() else []
+        if not tests:
+            return self._result(wp, sid, target, "red", "tests lane: no QA tests found for this package",
+                                [_finding("no QA test class (src/test/java/<package>/<Class>Test.java)")], "tests")
+        rel = lambda f: str(f.relative_to(target.parent))  # noqa: E731 - compile from the submission dir
+        main = [rel(f) for f in (target / "src" / "main").rglob("*.java")]
+        kit = [rel(f) for f in (target / "src" / "test" / "java" / "testkit").glob("*.java")]
+        r = jdk.javac(target.parent, main + kit + [rel(t) for t in tests], "classes")
+        if r.returncode != 0:
+            return self._result(wp, sid, target, "red", "tests lane: code and tests do not compile together",
+                                [_finding((r.stdout + r.stderr).strip()[:4000], "build_error")], "tests")
+        findings, passed = [], 0
+        for t in tests:
+            fqcn = ".".join(t.relative_to(target / "src" / "test" / "java").with_suffix("").parts)
+            run = jdk.java(target.parent, ["classes"], fqcn, timeout=int(self.project.config["gate"].get(
+                "test_timeout_s", 120)))
+            out = (run.stdout + ("\n" + run.stderr if run.stderr.strip() else "")).strip()
+            (target.parent / f"{fqcn}.out").write_text(out)
+            if run.returncode == 0:
+                passed += 1
+            else:
+                fails = [ln for ln in out.splitlines() if ln.startswith("FAIL") or "Exception" in ln][:12]
+                findings.append(_finding(f"{fqcn} (exit {run.returncode}):\n" + "\n".join(fails or out.splitlines()[-15:])))
+        status = "green" if not findings else "red"
+        return self._result(wp, sid, target, status, f"tests lane: {passed}/{len(tests)} QA test class(es) pass",
+                            findings, "tests")
+
+    def _result(self, wp, sid, target, status, summary, findings, mode) -> GateResult:
+        res = GateResult(status, summary, sid, findings)
+        (target.parent / "gate.json").write_text(json.dumps({"verdict": status, "summary": summary,
+                                                              "findings": findings, "mode": mode}, indent=2))
+        self.project.events.emit("gate_finished", unit_id=wp, submission_id=sid, verdict=status, mode=mode)
         return res
 
     def _run_verifier(self, args: dict) -> dict:

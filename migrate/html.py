@@ -96,16 +96,21 @@ def render_html(p: Project, ledger: dict) -> str:
            "<p class=sub>proven: every input of the domain (exhaustive / complete bound / contracts) &middot; bounded: "
            "JBMC equivalence for every PIC-domain state up to a loop bound &middot; tested: differential testing "
            "against GnuCOBOL (no proof possible: I/O, division, strings; reasons in ledger.json)</p>",
+           f"<p class=sub>Lanes: verified {ledger['lanes']['verified']['merged']}/{ledger['lanes']['verified']['packages']}"
+           f" merged (judged against GnuCOBOL) &middot; tests {ledger['lanes']['tests']['merged']}/"
+           f"{ledger['lanes']['tests']['packages']} merged (QA-written tests; the verifier cannot run them)</p>",
            "<h2>Waves (callees first)</h2><div class=waves>"]
     for i, wave in enumerate(order.waves, 1):
         out.append(f"<div class=wave><h3>Wave {i}</h3>")
         for wid in wave:
             v = pk.get(wid, {})
             extra = f"{v.get('attempts')} submission(s)" if v.get("attempts") else e(v.get("reason", ""))[:80]
+            if v.get("lane") == "tests":
+                extra += f" &middot; <i>tests lane</i>: {e(v.get('lane_reason'))[:60]}"
             out.append(f"<div class='wp {e(v.get('status'))}'><b>{e(wid)}</b><br><span class=m>{e(v.get('module'))} "
                        f"&middot; {e(v.get('status'))} &middot; {extra}</span></div>")
         out.append("</div>")
-    rest = [(k, v) for k, v in pk.items() if v["status"] in ("skipped", "blocked") and not v.get("wave")]
+    rest = [(k, v) for k, v in pk.items() if v["status"] in ("blocked",) and not v.get("wave")]
     if rest:
         out.append("<div class=wave><h3>Not migrated</h3>" + "".join(
             f"<div class='wp {e(v['status'])}'><b>{e(k)}</b><br><span class=m>{e(v['status'])}: {e(v.get('reason'))}"
@@ -117,7 +122,9 @@ def render_html(p: Project, ledger: dict) -> str:
     out.append("</table><h2>Programs</h2><table><tr><th>program</th><th>status</th><th>levels</th><th>calls</th>"
                "<th>composed</th></tr>")
     for pr, v in sorted(ledger["programs"].items()):
-        out.append(f"<tr><td><b>{e(pr)}</b></td><td>{pill(v['status'])}</td><td>{bar(v['levels'])}</td>"
+        levels = bar(v["levels"]) if v.get("lane", "verified") == "verified" else \
+            f"<span class=m>tests lane: {e(v.get('lane_reason'))}</span>"
+        out.append(f"<tr><td><b>{e(pr)}</b></td><td>{pill(v['status'])}</td><td>{levels}</td>"
                    f"<td>{e(', '.join(v['calls']) or '-')}</td><td>{'yes' if v['composed'] else '-'}</td></tr>")
     out.append("</table><h2>Counterexample-guided repair</h2>")
     if not cex:

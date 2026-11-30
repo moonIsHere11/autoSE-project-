@@ -40,7 +40,14 @@ def agents_md(plan: ArchitecturePlan, order: MigrationOrder, notes: list[dict]) 
         wps = order.modules.get(m.id, [])
         pkg = next((order.package(w).package for w in wps), "")
         L.append(f"| {m.name} (`{m.id}`) | `{pkg}` | {m.purpose or '-'} | {', '.join(wps) or '-'} |")
-    L += ["", "## Frozen conventions", "", conventions.JAVA, "", conventions.CALL, "",
+    tests = [w for w in order.packages if getattr(w, "lane", "verified") == "tests"]
+    L += ["", "## Two lanes", "",
+          f"- verified lane ({len(order.packages) - len(tests)} packages): judged by the independent verifier "
+          "against the real COBOL (GnuCOBOL), with proofs where the tools reach.",
+          f"- tests lane ({len(tests)} packages): the verifier cannot run these programs (SQL, CICS, VSAM, ...); "
+          "QA writes contract-first tests and the code must pass them." + (
+              " Packages: " + ", ".join(f"{w.id} ({w.lane_reason})" for w in tests) if tests else ""),
+          "", "## Frozen conventions", "", conventions.JAVA, "", conventions.CALL, "", conventions.PORTS, "",
           "## Where things are", "",
           "- KB (facts about the COBOL): `../kb/` (Phase 0) and `../kb_overlay/` (team notes, curated agent findings).",
           "- Plan: `../plan/architecture.md`, `../plan/order.md`.",
@@ -57,6 +64,9 @@ def scaffold(project: Project, repo: Repo, plan: ArchitecturePlan, order: Migrat
     (root / "build.sh").write_text(BUILD_SH.replace("__COBOLRT__", str(COBOLRT)))
     (root / "build.sh").chmod(0o755)
     (root / ".gitignore").write_text("build/\n*.class\n")
+    kit = root / "src" / "test" / "java" / "testkit"
+    kit.mkdir(parents=True, exist_ok=True)
+    shutil.copy(Path(__file__).parent / "templates" / "Check.java", kit / "Check.java")
     (root / "verification").mkdir(exist_ok=True)
     (root / "verification" / "README.md").write_text(
         "Evidence for every merged work package: `<WP>.json` (verifier verdicts per paragraph, counterexamples "

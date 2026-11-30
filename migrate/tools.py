@@ -5,7 +5,6 @@ tags: read (KB, source, project files), write (the package's own files), build, 
 from __future__ import annotations
 
 import re
-import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -13,10 +12,10 @@ from harness.context import Scratchpad
 from harness.registry import I, S, ToolRegistry, obj
 from planner.ordering import MigrationOrder, WorkPackage
 
+from . import jdk
 from .gate import Gate, GateResult, owner_of, pascal
 from .kbstage import KbFacts, Overlay
 from .project import Project
-from .scaffold import COBOLRT
 
 MAX_READ = 400
 
@@ -50,10 +49,30 @@ class WorkContext:
             out[rel] = self.facts.source_dir / rel
         return out
 
+    @property
+    def test_dir(self) -> str:
+        return self.wp.path.replace("src/main/java", "src/test/java", 1)
+
+    def qa_refusal(self, path: str) -> str | None:
+        """QA may write only the package's Ports files and its test directory files named after its classes."""
+        p = Path(path.strip().removeprefix("./"))
+        if p.is_absolute() or ".." in p.parts:
+            return f"{path}: use a path relative to the repository root"
+        ports = {f"{self.wp.path}{c}Ports.java" for c in self.classes.values()}
+        if p.as_posix() in ports:
+            return None
+        if p.parent.as_posix().rstrip("/") == self.test_dir.rstrip("/") and p.suffix == ".java" and \
+                any(p.name.startswith(c) for c in self.classes.values()):
+            return None
+        return (f"{path}: QA writes only {', '.join(sorted(ports))} and {self.test_dir}<Class>*.java "
+                f"(e.g. {self.test_dir}{next(iter(self.classes.values()))}Test.java)")
+
     def write_refusal(self, path: str) -> str | None:
         p = Path(path.strip().removeprefix("./"))
         if p.is_absolute() or ".." in p.parts:
             return f"{path}: use a path relative to the repository root, inside {self.wp.path}"
+        if p.as_posix() in self.state.get("frozen", ()):
+            return f"{path} was written by QA and is frozen; implement against it (dispute it with report_finding)"
         if not str(p).startswith(self.wp.path.rstrip("/") + "/"):
             return (f"{path}: this package may only write under {self.wp.path} "
                     f"(classes {', '.join(c + '.java' for c in self.classes.values())} and their helpers)")
@@ -79,13 +98,12 @@ def _numbered(text: str, start: int, end: int) -> str:
 
 
 def build_project(tree: Path) -> str:
-    files = sorted(str(p.relative_to(tree)) for p in (tree / "src").rglob("*.java")) if (tree / "src").exists() else []
+    """Compile main code and tests (JDK 17 in the verifier's image, like the verifier itself)."""
+    src = tree / "src"
+    files = sorted(str(p.relative_to(tree)) for p in src.rglob("*.java")) if src.exists() else []
     if not files:
         return "exit=1 no Java sources yet"
-    out_dir = tree / "build" / "classes"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(["javac", "-nowarn", "-encoding", "ISO-8859-1", "-cp", str(COBOLRT), "-d", str(out_dir), *files],
-                       cwd=tree, capture_output=True, text=True, timeout=300)
+    r = jdk.javac(tree, files, "build/classes")
     text = (r.stdout + r.stderr).strip()
     return f"exit={r.returncode}" + (f"\n{text[:6000]}" if text else " (build ok)")
 
@@ -195,7 +213,7 @@ def register_work_tools(reg: ToolRegistry, ctx: WorkContext, on_result=None) -> 
         retries = ctx.project.config["budgets"]["check_retries_on_error"]
         res: GateResult | None = None
         for _ in range(1 + retries):  # verifier infrastructure errors do not cost an attempt
-            res = ctx.gate.check(ctx.wp.id, ctx.wp.programs, ctx.tree)
+            res = ctx.gate.check(ctx.wp.id, ctx.wp.programs, ctx.tree, lane=ctx.wp.lane)
             if res.status != "error":
                 break
         ctx.state["results"].append(res)
@@ -220,6 +238,53 @@ def register_work_tools(reg: ToolRegistry, ctx: WorkContext, on_result=None) -> 
             ctx.pad.append(append)
             return "noted"
         return ctx.pad.read() or "(empty)"
+
+
+def stub_class(ctx: WorkContext, program: str) -> str:
+    """The black-box API QA's tests may use, with empty bodies: lets QA compile its tests before any code exists."""
+    cls = pascal(program)
+    if ctx.facts.is_subprogram(program):
+        body = (f"    public static {cls}Ports.Env env;\n"
+                f"    public static int call(byte[]... args) {{ return 0; }}\n")
+    else:
+        body = f"    public static int run({cls}Ports.Env env, String[] args) {{ return 0; }}\n"
+    return f"package {ctx.wp.package};\n\npublic class {cls} {{\n{body}}}\n"
+
+
+def register_qa_tools(reg: ToolRegistry, ctx: WorkContext) -> None:
+    @reg.tool("write_qa_file", "Write a Ports file or a test file of this package (see your instructions for paths).",
+              obj(["path", "content"], path=S, content=S), tags=("qa_write",))
+    def write_qa_file(path, content):
+        refusal = ctx.qa_refusal(path)
+        if refusal:
+            return f"ERROR: {refusal}"
+        p = ctx.tree / path.strip().removeprefix("./")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(content)
+        ctx.state.setdefault("qa_files", set()).add(path.strip().removeprefix("./"))
+        return f"wrote {len(content)} chars to {path}. Next: check_tests."
+
+    @reg.tool("check_tests", "Compile your Ports file(s) and tests against a stub of the program's black-box API "
+                             "(run / call / env). Fix every error before finishing.", tags=("qa_write",))
+    def check_tests():
+        import shutil
+        import tempfile
+        files = sorted(ctx.state.get("qa_files", set()))
+        if not any(f.endswith("Ports.java") for f in files) or not any(f.endswith("Test.java") for f in files):
+            return "ERROR: write the Ports file and at least one <Class>Test.java first"
+        with tempfile.TemporaryDirectory(dir=ctx.project.root) as tmp:
+            t = Path(tmp)
+            for rel in files + ["src/test/java/testkit/Check.java"]:
+                (t / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ctx.tree / rel, t / rel)
+            for prog in ctx.wp.programs:
+                stub = t / ctx.wp.path / f"{pascal(prog)}.java"
+                stub.parent.mkdir(parents=True, exist_ok=True)
+                stub.write_text(stub_class(ctx, prog))
+            srcs = [str(f.relative_to(t)) for f in t.rglob("*.java")]
+            r = jdk.javac(t, srcs, "classes")
+        text = (r.stdout + r.stderr).strip()
+        return f"exit={r.returncode}" + (f"\n{text[:6000]}" if text else " (tests compile against the API stub)")
 
 
 def register_review_tools(reg: ToolRegistry, ctx: WorkContext, diff: str) -> None:
