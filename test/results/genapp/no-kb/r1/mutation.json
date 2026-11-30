@@ -1,0 +1,1035 @@
+{
+ "by_op": {
+  "int+1": {
+   "caught": 108,
+   "survived": 150,
+   "invalid": 0
+  },
+  "plus->minus": {
+   "caught": 6,
+   "survived": 7,
+   "invalid": 15
+  },
+  "lt->le": {
+   "caught": 6,
+   "survived": 13,
+   "invalid": 0
+  },
+  "ne->eq": {
+   "caught": 7,
+   "survived": 0,
+   "invalid": 0
+  },
+  "gt->ge": {
+   "caught": 6,
+   "survived": 2,
+   "invalid": 0
+  },
+  "eq->ne": {
+   "caught": 8,
+   "survived": 3,
+   "invalid": 0
+  },
+  "or->and": {
+   "caught": 4,
+   "survived": 0,
+   "invalid": 0
+  },
+  "minus->plus": {
+   "caught": 4,
+   "survived": 2,
+   "invalid": 0
+  },
+  "ge->gt": {
+   "caught": 1,
+   "survived": 1,
+   "invalid": 0
+  },
+  "le->lt": {
+   "caught": 0,
+   "survived": 1,
+   "invalid": 0
+  },
+  "and->or": {
+   "caught": 0,
+   "survived": 1,
+   "invalid": 0
+  },
+  "false->true": {
+   "caught": 3,
+   "survived": 0,
+   "invalid": 0
+  }
+ },
+ "logic_mutants": {
+  "caught": 45,
+  "survived": 30,
+  "kill_rate": 0.6
+ },
+ "literal_mutants": {
+  "caught": 108,
+  "survived": 150,
+  "kill_rate": 0.419
+ },
+ "run": "/home/mohit/Acads/sem_5/autose/autoSE-project-/out/ablation/genapp/no-kb/r1",
+ "per_program_cap": 12,
+ "seed": 0,
+ "programs": {
+  "LGACDB01": {
+   "baseline_passes": true,
+   "caught": 5,
+   "survived": 5,
+   "invalid": 2,
+   "survivors": [
+    {
+     "op": "lt->le",
+     "line": 202
+    },
+    {
+     "op": "int+1",
+     "line": 86
+    },
+    {
+     "op": "int+1",
+     "line": 75
+    },
+    {
+     "op": "int+1",
+     "line": 126
+    },
+    {
+     "op": "int+1",
+     "line": 44
+    }
+   ]
+  },
+  "LGACUS01": {
+   "baseline_passes": true,
+   "caught": 7,
+   "survived": 5,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 49
+    },
+    {
+     "op": "int+1",
+     "line": 117
+    },
+    {
+     "op": "int+1",
+     "line": 51
+    },
+    {
+     "op": "int+1",
+     "line": 67
+    },
+    {
+     "op": "int+1",
+     "line": 161
+    }
+   ]
+  },
+  "LGACVS01": {
+   "baseline_passes": true,
+   "caught": 4,
+   "survived": 7,
+   "invalid": 1,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 23
+    },
+    {
+     "op": "int+1",
+     "line": 125
+    },
+    {
+     "op": "int+1",
+     "line": 133
+    },
+    {
+     "op": "int+1",
+     "line": 131
+    },
+    {
+     "op": "int+1",
+     "line": 155
+    },
+    {
+     "op": "int+1",
+     "line": 128
+    },
+    {
+     "op": "int+1",
+     "line": 155
+    }
+   ]
+  },
+  "LGAPDB01": {
+   "baseline_passes": true,
+   "caught": 10,
+   "survived": 2,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 109
+    },
+    {
+     "op": "int+1",
+     "line": 145
+    }
+   ]
+  },
+  "LGAPOL01": {
+   "baseline_passes": true,
+   "caught": 6,
+   "survived": 5,
+   "invalid": 1,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 75
+    },
+    {
+     "op": "int+1",
+     "line": 66
+    },
+    {
+     "op": "lt->le",
+     "line": 86
+    },
+    {
+     "op": "int+1",
+     "line": 73
+    },
+    {
+     "op": "int+1",
+     "line": 75
+    }
+   ]
+  },
+  "LGAPVS01": {
+   "baseline_passes": true,
+   "caught": 0,
+   "survived": 11,
+   "invalid": 1,
+   "survivors": [
+    {
+     "op": "plus->minus",
+     "line": 75
+    },
+    {
+     "op": "plus->minus",
+     "line": 82
+    },
+    {
+     "op": "int+1",
+     "line": 150
+    },
+    {
+     "op": "int+1",
+     "line": 35
+    },
+    {
+     "op": "int+1",
+     "line": 94
+    },
+    {
+     "op": "lt->le",
+     "line": 183
+    },
+    {
+     "op": "int+1",
+     "line": 95
+    },
+    {
+     "op": "int+1",
+     "line": 145
+    },
+    {
+     "op": "int+1",
+     "line": 37
+    },
+    {
+     "op": "int+1",
+     "line": 131
+    },
+    {
+     "op": "int+1",
+     "line": 69
+    }
+   ]
+  },
+  "LGASTAT1": {
+   "baseline_passes": true,
+   "caught": 4,
+   "survived": 8,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 28
+    },
+    {
+     "op": "int+1",
+     "line": 96
+    },
+    {
+     "op": "lt->le",
+     "line": 127
+    },
+    {
+     "op": "int+1",
+     "line": 24
+    },
+    {
+     "op": "int+1",
+     "line": 81
+    },
+    {
+     "op": "int+1",
+     "line": 62
+    },
+    {
+     "op": "int+1",
+     "line": 58
+    },
+    {
+     "op": "int+1",
+     "line": 85
+    }
+   ]
+  },
+  "LGDPDB01": {
+   "baseline_passes": true,
+   "caught": 4,
+   "survived": 6,
+   "invalid": 2,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 213
+    },
+    {
+     "op": "int+1",
+     "line": 172
+    },
+    {
+     "op": "lt->le",
+     "line": 144
+    },
+    {
+     "op": "int+1",
+     "line": 210
+    },
+    {
+     "op": "int+1",
+     "line": 130
+    },
+    {
+     "op": "int+1",
+     "line": 126
+    }
+   ]
+  },
+  "LGDPOL01": {
+   "baseline_passes": true,
+   "caught": 4,
+   "survived": 8,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 70
+    },
+    {
+     "op": "minus->plus",
+     "line": 146
+    },
+    {
+     "op": "int+1",
+     "line": 146
+    },
+    {
+     "op": "int+1",
+     "line": 28
+    },
+    {
+     "op": "int+1",
+     "line": 29
+    },
+    {
+     "op": "int+1",
+     "line": 99
+    },
+    {
+     "op": "int+1",
+     "line": 131
+    },
+    {
+     "op": "int+1",
+     "line": 104
+    }
+   ]
+  },
+  "LGDPVS01": {
+   "baseline_passes": true,
+   "caught": 0,
+   "survived": 12,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "lt->le",
+     "line": 92
+    },
+    {
+     "op": "int+1",
+     "line": 53
+    },
+    {
+     "op": "lt->le",
+     "line": 103
+    },
+    {
+     "op": "int+1",
+     "line": 77
+    },
+    {
+     "op": "int+1",
+     "line": 173
+    },
+    {
+     "op": "int+1",
+     "line": 52
+    },
+    {
+     "op": "int+1",
+     "line": 88
+    },
+    {
+     "op": "int+1",
+     "line": 49
+    },
+    {
+     "op": "int+1",
+     "line": 47
+    },
+    {
+     "op": "int+1",
+     "line": 82
+    },
+    {
+     "op": "int+1",
+     "line": 85
+    },
+    {
+     "op": "lt->le",
+     "line": 133
+    }
+   ]
+  },
+  "LGICDB01": {
+   "baseline_passes": true,
+   "caught": 4,
+   "survived": 8,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 115
+    },
+    {
+     "op": "int+1",
+     "line": 180
+    },
+    {
+     "op": "int+1",
+     "line": 138
+    },
+    {
+     "op": "int+1",
+     "line": 136
+    },
+    {
+     "op": "lt->le",
+     "line": 270
+    },
+    {
+     "op": "int+1",
+     "line": 42
+    },
+    {
+     "op": "int+1",
+     "line": 192
+    },
+    {
+     "op": "int+1",
+     "line": 274
+    }
+   ]
+  },
+  "LGICUS01": {
+   "baseline_passes": true,
+   "caught": 5,
+   "survived": 7,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 95
+    },
+    {
+     "op": "int+1",
+     "line": 29
+    },
+    {
+     "op": "int+1",
+     "line": 100
+    },
+    {
+     "op": "int+1",
+     "line": 102
+    },
+    {
+     "op": "int+1",
+     "line": 103
+    },
+    {
+     "op": "int+1",
+     "line": 33
+    },
+    {
+     "op": "int+1",
+     "line": 130
+    }
+   ]
+  },
+  "LGICVS01": {
+   "baseline_passes": true,
+   "caught": 9,
+   "survived": 3,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 80
+    },
+    {
+     "op": "int+1",
+     "line": 55
+    },
+    {
+     "op": "int+1",
+     "line": 34
+    }
+   ]
+  },
+  "LGIPDB01": {
+   "baseline_passes": true,
+   "caught": 4,
+   "survived": 8,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "lt->le",
+     "line": 154
+    },
+    {
+     "op": "int+1",
+     "line": 58
+    },
+    {
+     "op": "int+1",
+     "line": 95
+    },
+    {
+     "op": "int+1",
+     "line": 57
+    },
+    {
+     "op": "le->lt",
+     "line": 130
+    },
+    {
+     "op": "plus->minus",
+     "line": 121
+    },
+    {
+     "op": "int+1",
+     "line": 78
+    },
+    {
+     "op": "int+1",
+     "line": 98
+    }
+   ]
+  },
+  "LGIPOL01": {
+   "baseline_passes": true,
+   "caught": 4,
+   "survived": 8,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 105
+    },
+    {
+     "op": "int+1",
+     "line": 100
+    },
+    {
+     "op": "int+1",
+     "line": 22
+    },
+    {
+     "op": "int+1",
+     "line": 123
+    },
+    {
+     "op": "int+1",
+     "line": 102
+    },
+    {
+     "op": "int+1",
+     "line": 106
+    },
+    {
+     "op": "int+1",
+     "line": 108
+    },
+    {
+     "op": "int+1",
+     "line": 32
+    }
+   ]
+  },
+  "LGIPVS01": {
+   "baseline_passes": true,
+   "caught": 8,
+   "survived": 3,
+   "invalid": 1,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 29
+    },
+    {
+     "op": "eq->ne",
+     "line": 245
+    },
+    {
+     "op": "int+1",
+     "line": 246
+    }
+   ]
+  },
+  "LGSETUP": {
+   "baseline_passes": true,
+   "caught": 7,
+   "survived": 3,
+   "invalid": 2,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 221
+    },
+    {
+     "op": "int+1",
+     "line": 210
+    },
+    {
+     "op": "int+1",
+     "line": 188
+    }
+   ]
+  },
+  "LGSTSQ": {
+   "baseline_passes": true,
+   "caught": 6,
+   "survived": 5,
+   "invalid": 1,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 170
+    },
+    {
+     "op": "eq->ne",
+     "line": 161
+    },
+    {
+     "op": "int+1",
+     "line": 189
+    },
+    {
+     "op": "int+1",
+     "line": 81
+    },
+    {
+     "op": "int+1",
+     "line": 180
+    }
+   ]
+  },
+  "LGTESTP1": {
+   "baseline_passes": true,
+   "caught": 5,
+   "survived": 7,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 122
+    },
+    {
+     "op": "int+1",
+     "line": 293
+    },
+    {
+     "op": "int+1",
+     "line": 183
+    },
+    {
+     "op": "int+1",
+     "line": 166
+    },
+    {
+     "op": "int+1",
+     "line": 283
+    },
+    {
+     "op": "int+1",
+     "line": 39
+    },
+    {
+     "op": "int+1",
+     "line": 125
+    }
+   ]
+  },
+  "LGTESTP2": {
+   "baseline_passes": true,
+   "caught": 9,
+   "survived": 3,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 268
+    },
+    {
+     "op": "int+1",
+     "line": 190
+    },
+    {
+     "op": "int+1",
+     "line": 354
+    }
+   ]
+  },
+  "LGTESTP3": {
+   "baseline_passes": true,
+   "caught": 6,
+   "survived": 6,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 290
+    },
+    {
+     "op": "and->or",
+     "line": 321
+    },
+    {
+     "op": "int+1",
+     "line": 150
+    },
+    {
+     "op": "int+1",
+     "line": 131
+    },
+    {
+     "op": "int+1",
+     "line": 43
+    },
+    {
+     "op": "gt->ge",
+     "line": 326
+    }
+   ]
+  },
+  "LGTESTP4": {
+   "baseline_passes": true,
+   "caught": 4,
+   "survived": 8,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 313
+    },
+    {
+     "op": "int+1",
+     "line": 312
+    },
+    {
+     "op": "int+1",
+     "line": 114
+    },
+    {
+     "op": "int+1",
+     "line": 145
+    },
+    {
+     "op": "int+1",
+     "line": 137
+    },
+    {
+     "op": "int+1",
+     "line": 142
+    },
+    {
+     "op": "int+1",
+     "line": 147
+    },
+    {
+     "op": "lt->le",
+     "line": 263
+    }
+   ]
+  },
+  "LGUCDB01": {
+   "baseline_passes": true,
+   "caught": 7,
+   "survived": 4,
+   "invalid": 1,
+   "survivors": [
+    {
+     "op": "lt->le",
+     "line": 143
+    },
+    {
+     "op": "int+1",
+     "line": 264
+    },
+    {
+     "op": "int+1",
+     "line": 143
+    },
+    {
+     "op": "int+1",
+     "line": 17
+    }
+   ]
+  },
+  "LGUCUS01": {
+   "baseline_passes": true,
+   "caught": 3,
+   "survived": 9,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 160
+    },
+    {
+     "op": "int+1",
+     "line": 140
+    },
+    {
+     "op": "minus->plus",
+     "line": 149
+    },
+    {
+     "op": "int+1",
+     "line": 109
+    },
+    {
+     "op": "int+1",
+     "line": 106
+    },
+    {
+     "op": "int+1",
+     "line": 64
+    },
+    {
+     "op": "int+1",
+     "line": 120
+    },
+    {
+     "op": "int+1",
+     "line": 16
+    },
+    {
+     "op": "int+1",
+     "line": 140
+    }
+   ]
+  },
+  "LGUCVS01": {
+   "baseline_passes": true,
+   "caught": 8,
+   "survived": 3,
+   "invalid": 1,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 105
+    },
+    {
+     "op": "int+1",
+     "line": 187
+    },
+    {
+     "op": "int+1",
+     "line": 186
+    }
+   ]
+  },
+  "LGUPDB01": {
+   "baseline_passes": true,
+   "caught": 4,
+   "survived": 8,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 54
+    },
+    {
+     "op": "int+1",
+     "line": 179
+    },
+    {
+     "op": "int+1",
+     "line": 194
+    },
+    {
+     "op": "int+1",
+     "line": 341
+    },
+    {
+     "op": "int+1",
+     "line": 276
+    },
+    {
+     "op": "int+1",
+     "line": 191
+    },
+    {
+     "op": "int+1",
+     "line": 200
+    },
+    {
+     "op": "int+1",
+     "line": 197
+    }
+   ]
+  },
+  "LGUPOL01": {
+   "baseline_passes": true,
+   "caught": 6,
+   "survived": 5,
+   "invalid": 1,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 23
+    },
+    {
+     "op": "int+1",
+     "line": 123
+    },
+    {
+     "op": "ge->gt",
+     "line": 155
+    },
+    {
+     "op": "int+1",
+     "line": 125
+    },
+    {
+     "op": "int+1",
+     "line": 14
+    }
+   ]
+  },
+  "LGUPVS01": {
+   "baseline_passes": true,
+   "caught": 10,
+   "survived": 1,
+   "invalid": 1,
+   "survivors": [
+    {
+     "op": "int+1",
+     "line": 257
+    }
+   ]
+  },
+  "LGWEBST5": {
+   "baseline_passes": true,
+   "caught": 0,
+   "survived": 12,
+   "invalid": 0,
+   "survivors": [
+    {
+     "op": "eq->ne",
+     "line": 245
+    },
+    {
+     "op": "plus->minus",
+     "line": 99
+    },
+    {
+     "op": "gt->ge",
+     "line": 329
+    },
+    {
+     "op": "plus->minus",
+     "line": 141
+    },
+    {
+     "op": "int+1",
+     "line": 286
+    },
+    {
+     "op": "int+1",
+     "line": 216
+    },
+    {
+     "op": "int+1",
+     "line": 237
+    },
+    {
+     "op": "plus->minus",
+     "line": 169
+    },
+    {
+     "op": "int+1",
+     "line": 76
+    },
+    {
+     "op": "int+1",
+     "line": 321
+    },
+    {
+     "op": "plus->minus",
+     "line": 159
+    },
+    {
+     "op": "lt->le",
+     "line": 275
+    }
+   ]
+  }
+ },
+ "caught": 153,
+ "survived": 180,
+ "invalid": 15,
+ "kill_rate": 0.459
+}

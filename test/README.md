@@ -184,6 +184,23 @@ Each harness `REPORT.md` shows, per package, the lane, the reason for it, attemp
 For Part B datasets, `score.json` `programs.<ID>.blockers` says why a program failed (T1 mismatch, build failure,
 no Java class), and `bin/migrate table test/results/REPO/*/*/score.json` gives the verifier-only table.
 
+### How strong is the tests-lane gate? (bug injection)
+
+On tests-lane datasets there is no COBOL oracle, so "merged" only means "the model's code agrees with the model's
+tests". `test/mutation.py` measures how much that is worth: it injects one small fault at a time into each merged
+program's Java (flip a comparison, `==` to `!=`, `+` to `-`, `&&` to `||`, change an integer literal, flip a boolean
+return), recompiles only that class, and runs that program's own QA test the way the gate does. A mutant the test fails
+on is *caught*. No model calls; about 5 minutes per run directory.
+
+```
+python3 test/mutation.py out/ablation/genapp/harness/r1 test/results/genapp/harness/r1/mutation.json --per-program 12
+```
+
+Report the **logic-fault** kill rate (comparisons, arithmetic, boolean), not the overall one: changing an integer literal
+is noisy (buffer sizes and offsets are often harmless). The kill rate is a lower bound, since some mutants are equivalent
+to the original. Result on `genapp` (12 mutants per program, seed 0): logic faults caught 59% (`harness`) and 60%
+(`no-kb`); boundary changes (`>=` to `>`, `<=` to `<`) are the weak spot. See `mutation.json` next to each arm's evidence.
+
 Hypotheses, not results: `harness` >= `no-kb` on merged/attempts; `claude-code` has high coverage but nothing
 checks it. A failed arm is a result: record it, do not retry until it passes.
 
@@ -230,6 +247,7 @@ Each member only adds files under their own dataset's folder, so there are no me
 | --- | --- |
 | `test/run_arm.sh`, `run_dataset.sh`, `table.sh` | runners and summary |
 | `test/stats.py`, `test/summarize.py` | coverage stats per run; results table |
+| `test/mutation.py` | bug injection: how many injected faults the QA tests catch |
 | `test/results/` | committed evidence, `REPO/ARM/rN/` |
 | `bin/migrate` | the harness CLI: `run`, `resume`, `status`, `report`, `score`, `table`; see `migrate/README.md` |
 | `bench/claude_code_arm.sh` | the Claude Code arm |
