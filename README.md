@@ -82,6 +82,8 @@ input; only the harness differs. `harness` = full lean harness; `no-kb` = withou
 | IBM CICS GenApp | 31 | 25 (70 min) | 29 (78 min) | invalid run (skipped every program; fixed in `7cf2ca4`) |
 | IBM Summit Health | 29 | 25 (65 min) | 21 (59 min) | invalid run (same cause) |
 
+**Verified lane** (`cwxt-payroll`, 3 programs, judged by the independent verifier against GnuCOBOL): verifier pass `harness` 2/3 (6 min, 81k tokens), `no-kb` 2/3 (17 min), `no-verifier` 1/3 (14 min, 267k tokens), `claude-code` 2/3 (14 min, $0.93). Without verifier feedback one more program is wrong and the run uses about 3x the tokens.
+
 Reading: the knowledge base helped on CardDemo (+5) and Health APIs (+4) but not on GenApp (-4); one repetition
 each and runs are not deterministic, so this is suggestive, not significant. All three datasets are tests lane only
 (CICS/DB2/VSAM), so they measure the harness's ability to migrate at scale, not verified equivalence; the
