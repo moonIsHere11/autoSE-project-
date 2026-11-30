@@ -132,6 +132,9 @@ def pipeline(p: Project, args) -> int:
         stage_kb(p)
     if not p.done("plan"):
         stage_plan(p, args)
+    if getattr(args, "until", None) == "plan":
+        say(f"[stop] --until plan: resume with `migrate resume {p.root}`")
+        return 0
     result = stage_migrate(p, args)
     report = stage_report(p)
     say("")
@@ -238,6 +241,7 @@ def main(argv=None) -> int:
         x.add_argument("--workers", type=int)
         x.add_argument("--tier", choices=["tested", "bounded", "proven"])
         x.add_argument("--attempts", type=int, help="verifier submissions per work package (default 5)")
+        x.add_argument("--until", choices=["plan"], help="stop after this stage (e.g. inspect the plan first)")
         x.add_argument("--no-kb", action="store_true", help="ablation: engineers get no KB facts, notes or KB tools")
         x.add_argument("--no-verifier", action="store_true",
                        help="ablation: the in-run gate only compiles; judge the result with `migrate score`")
