@@ -124,7 +124,7 @@ class Orchestrator:
     # ---- one package ----
     def run_package(self, w: WorkPackage) -> None:
         t0 = time.time()
-        self.set_pkg(w.id, status="running", started=t0)
+        self.set_pkg(w.id, status="running", started=t0, reason="")
         self.say(f"[{w.id}] engineer started on {', '.join(w.programs)} -> {w.package}")
         try:
             tree = self.repo.add_worktree(w.id)
@@ -152,7 +152,7 @@ class Orchestrator:
                     self.write_evidence(tree, w, evidence)
                     self.repo.commit_all(f"{w.id}: reviewer notes", cwd=tree)
                 commit = self.repo.merge(w.id, f"merge {w.id} ({', '.join(w.programs)}): verifier green")
-                self.set_pkg(w.id, status="merged", commit=commit, attempts=ctx.state["attempts"],
+                self.set_pkg(w.id, status="merged", reason="", commit=commit, attempts=ctx.state["attempts"],
                              seconds=round(time.time() - t0, 1), tokens=evidence["usage"],
                              counterexamples_fixed=len(evidence["counterexamples"]))
                 self.say(f"[{w.id}] merged into main ({commit[:8]}) after {ctx.state['attempts']} submission(s)")
