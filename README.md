@@ -1,4 +1,4 @@
-# AutoSE: a verified migration harness for legacy COBOL
+# A verified migration harness for legacy COBOL
 
 An agentic harness that migrates COBOL estates to Java. Engineer agents write the Java, but **the LLM never decides
 whether its code is correct**: an independent verifier compiles the Java and runs it against the real COBOL
