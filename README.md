@@ -6,7 +6,7 @@ whether its code is correct**: an independent verifier compiles the Java and run
 budget runs out. Programs the verifier cannot run (EXEC CICS / SQL, VSAM, calls outside the estate) go to a tests
 lane, where a QA agent writes ports and tests first and the engineer implements against them.
 
-Course project, Autonomous Software Engineering. Proposal: `Project Proposal - Verified Migration
+Course project, Autonomous Software Engineering. Final report: `report/REPORT.pdf`; proposal: `Project Proposal - Verified Migration
 Harness-1.pdf`; mid-submission report: `midreport.pdf`.
 
 ## Architecture
@@ -31,6 +31,7 @@ COBOL estate
 | `bench/repos/` | benchmark datasets (real, unmodified open-source COBOL; provenance in `bench/repos/README.md`) |
 | `test/` | ablation study platform and committed results (`test/README.md`, `test/results/`) |
 | `tests/` | unit and integration tests |
+| `report/` | final report (PDF, source, figures, build script) |
 | `docs/` | design, decisions, pipeline (`HARNESS_PIPELINE.md`), spec, limitations, results |
 
 ## Setup
@@ -78,19 +79,20 @@ input; only the harness differs. `harness` = full lean harness; `no-kb` = withou
 
 | dataset | programs | harness merged | no-kb merged | claude-code (Java class / builds) |
 | --- | --- | --- | --- | --- |
-| AWS CardDemo | 31 | 25 (84 min) | 20 (83 min) | 25 / yes (16 min, $3.84) |
-| IBM CICS GenApp | 31 | 25 (70 min) | 29 (78 min) | invalid run (skipped every program; fixed in `7cf2ca4`) |
-| IBM Summit Health | 29 | 25 (65 min) | 21 (59 min) | invalid run (same cause) |
+| AWS CardDemo | 31 | 25 (84 min) | 20 (83 min) | 18/31, partial (16 min, $3.84) |
+| IBM CICS GenApp | 31 | 25 (70 min) | 29 (78 min) | 19/31, partial (14 min, $2.61) |
+| IBM Summit Health | 29 | 25 (65 min) | 21 (59 min) | 17/29, partial (12 min, $2.14) |
 
 Reading: the knowledge base helped on CardDemo (+5) and Health APIs (+4) but not on GenApp (-4); one repetition
-each and runs are not deterministic, so this is suggestive, not significant. All three datasets are tests lane only
-(CICS/DB2/VSAM), so they measure the harness's ability to migrate at scale, not verified equivalence; the
-verified-lane datasets in `test/README.md` Part B are where the verifier ablation applies.
+each and runs are not deterministic, so this is suggestive, not significant. Claude Code was faster but produced
+partially broken trees with no verification. All three datasets are tests lane only (CICS/DB2/VSAM), so they
+measure the harness's ability to migrate at scale, not verified equivalence; the verified-lane datasets in
+`test/README.md` Part B are where the verifier ablation applies.
 
 ## Known failures and limitations
 
-* `claude-code` arm on CardDemo: the headless session ended while its own sub-agents were still working, so 6
-  programs got no class; it is scored on coverage and compilation only, never on behaviour.
+* `claude-code` arms: the headless sessions ended while sub-agents were still working on some estates;
+  scored on coverage and compilation only, never on behaviour.
 * The scorer reports `0/3` verified on CardDemo: it puts three programs in scope that cannot be linked against
   GnuCOBOL (calls to `CEEDAYS`, `MVSWAIT`, and `CBSTM03B` reported as undefined); this is a scorer scoping issue,
   not evidence about the Java.
