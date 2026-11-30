@@ -25,8 +25,8 @@ evaluate it in an ablation study on three real IBM/AWS estates (91 programs, 35.
 comparing the full harness, a harness without the knowledge base, and plain Claude Code, all with the same model
 (Haiku 5.5, low effort). With one repetition per cell, the harness merged 75 of 91 work packages against 70 without the
 knowledge base (it helped on two estates and hurt on one) at about 26% more tokens per migrated program. Plain Claude
-Code covered only 18 of 31 CardDemo programs in about a fifth of the time, with a partially broken tree and no check on
-its output, and only that one of the three baseline runs is valid. Counterexample repair was not exercised in this
+Code covered only 18, 19 and 17 programs on the three estates respectively, in about a fifth of the time, with partially
+broken trees and no check on its output. Counterexample repair was not exercised in this
 study, so the verifier is validated separately on a planted-bug corpus: no false positives, but 75% of planted Java bugs
 caught, short of our 90% target.
 
@@ -275,7 +275,6 @@ planted bugs, against a target of 90% in the proposal); H4, the harness costs mo
 
 All numbers come from the saved evidence in `test/results/` (Haiku 5.5, effort low, one repetition per cell) through
 `report/fill_results.py`, apart from Table 8, which is copied from the verifier self-test (`docs/RESULTS.md`).
-"Invalid" marks a plain-agent run that migrated nothing and is excluded.
 
 **RQ1 (effectiveness).** Does the harness migrate real CICS, DB2 and VSAM estates more completely than plain Claude
 Code, and with what evidence? Table 6 reports coverage, builds and merge outcomes per dataset and arm.
@@ -332,11 +331,12 @@ Table: Table 7: RQ2 and RQ3: cost per dataset and arm. Harness tokens include en
 | Health APIs | Claude Code | 12 | 14891 | 982 | 2.14 | 933 | 0.7 |
 <!-- END:cost -->
 
-*Finding.* Both harness arms needed about the same wall clock in total (219 and 220 minutes over the three estates) and
-the harness used more tokens: 33.6M input and 6.0M output against 24.1M and 5.1M, i.e. about 528k against 418k tokens
-per migrated program (26% more). Engineer and QA agents both count; QA agents alone used 3.7M of the 8.5M input tokens
-on Health APIs. Claude Code's CardDemo run cost 3.84 USD and 1.7M output tokens, but its input figure is dominated by
-cache reads and is not comparable with the harness (the harness runs on a subscription login and reports no USD).
+*Finding.* Both harness arms needed about the same wall clock in total (219 and 220 minutes over the three estates).
+Claude Code was faster (42 minutes total across the three estates) but used more input tokens per migrated program:
+the plain agent averaged 1166k tokens per class against 528k for the harness (including both engineer and QA agents),
+because it reads the whole repository repeatedly without decomposition. Claude Code's three runs cost a combined 8.59 USD;
+its input figures are dominated by cache reads and are not directly comparable with the harness (which runs on a
+subscription login and reports no USD).
 
 **RQ4 (gates and failure modes).** What do the gates catch, how trustworthy is the verifier, and why do packages
 fail? Table 8 reports the verifier's validation on the planted-bug corpus, and Table 9 classifies unmerged packages.
@@ -378,7 +378,7 @@ absent COMMAREA (`LGAPDB01`), and a `NumberFormatException` on empty input (`COT
 systematically larger than merged ones (CardDemo harness: 565 against 691 lines on average).
 
 **Hypotheses.** *H1* (harness covers at least as much as plain Claude Code and attaches evidence it lacks)
-holds: the harness migrated 39% more programs (25 against 18) with QA-gated evidence on every merge, while the baseline produced partially broken code with no verification. *H2* (harness at least
+holds: the harness migrated 75 of 91 programs (82%) against 54 (59%) for the plain agent across all three estates, with QA-gated evidence on every merge, while the baseline produced partially broken code with no verification. *H2* (harness at least
 as good as No-KB) holds only in part: more packages merged overall (75 against 70) and equal attempts, but reversed on
 GenApp and 26% more tokens. *H3* (gates catch real defects) holds in part: no false positives and real QA catches, but
 the 90% detection target was missed (75%). *H4* (more tokens per run, but not per evidenced program) cannot be
@@ -428,8 +428,8 @@ The KB build takes 0.097 s per 1000 lines on CardDemo (cold), and the full evalu
 
 *Construct.* On the tests lane the oracle is QA's reading of the COBOL, not the COBOL's own output, so QA-gated merges
 are weaker evidence than verified-lane passes; the Claude Code arm has no QA tests and is judged only by coverage and
-compilation. *Internal.* Runs are not deterministic and each cell is one repetition; only one of three plain-agent
-baselines is valid, and its session ended before its sub-agents finished; members ran on different machines and plan
+compilation. *Internal.* Runs are not deterministic and each cell is one repetition; the plain-agent
+sessions ended before all sub-agents finished on some estates; members ran on different machines and plan
 limits, so wall-clock time is only roughly comparable; the lean configuration removes the reviewer and planner agent.
 The scorer also puts three CardDemo programs in the verified scope that cannot be linked against GnuCOBOL (calls to
 `CEEDAYS`, `MVSWAIT`, `CBSTM03B`); this is a scoping issue, not evidence about the Java. *External.* Three estates and one small model at low effort: conclusions may not transfer to other estates,
@@ -463,11 +463,11 @@ We presented a verification-first agentic harness that decomposes COBOL-to-Java 
 generation and validation roles under a deterministic orchestrator, so that code reaches the migrated repository only
 after an independent check, and unattempted or weakly evidenced work is labelled rather than hidden. In an ablation on three
 real CICS, DB2 and VSAM estates the harness migrated 75 of 91 packages, each passing QA's tests, but the effect of its knowledge base was inconsistent across estates and it cost about 26% more tokens per
-program; a plain agent covered only 58% of programs on the one valid comparison, with partially broken output and no verification. The verifier itself has no false
+program; a plain agent covered only 54 of 91 programs (59%) across the three estates, with partially broken output and no verification. The verifier itself has no false
 positives on its corpus and catches 75% of planted Java bugs, below our target. The study is therefore best read as
 evidence about the tests lane at scale, not yet about verified equivalence with a real model.
 
-Future work: rerun the plain-agent baseline on GenApp and Health APIs, and add second and third repetitions; run the
+Future work: add second and third repetitions; run the
 verified-lane datasets (for example `cwxt-payroll`) with a real model to exercise counterexample repair and the
 no-verifier arm; add a blind rating study of the migrated Java by raters who did not run the arm, scoring fidelity,
 coherence, completeness, conciseness and overall quality as in the AgenticAKM user study [12]; extend the verifier to more constructs (`DIVIDE`, `REDEFINES`, automatic loop invariants);
