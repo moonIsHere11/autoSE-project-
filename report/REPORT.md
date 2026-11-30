@@ -25,7 +25,7 @@ evaluate it in an ablation study on three real IBM/AWS estates (91 programs, 35.
 comparing the full harness, a harness without the knowledge base, and plain Claude Code, all with the same model
 (Haiku 5.5, low effort). With one repetition per cell, the harness merged 75 of 91 work packages against 70 without the
 knowledge base (it helped on two estates and hurt on one) at about 26% more tokens per migrated program. Plain Claude
-Code reached the same coverage on CardDemo (25 of 31 programs) in about a fifth of the time, but without any check on
+Code covered only 18 of 31 CardDemo programs in about a fifth of the time, with a partially broken tree and no check on
 its output, and only that one of the three baseline runs is valid. Counterexample repair was not exercised in this
 study, so the verifier is validated separately on a planted-bug corpus: no false positives, but 75% of planted Java bugs
 caught, short of our 90% target.
@@ -290,7 +290,7 @@ Table: Table 6: RQ1 and RQ2: coverage and merge outcomes per dataset and arm (on
 |---|---|---|---|---|---|---|---|---|
 | CardDemo | Harness | 25/31 | by gate | 25/31 | 1 | 24/25 | 1.0 | 6 / 0 |
 | CardDemo | No-KB | 20/31 | by gate | 20/31 | 1 | 19/20 | 1.1 | 11 / 0 |
-| CardDemo | Claude Code | 25/31 | yes | n/a | n/a | n/a | n/a | n/a |
+| CardDemo | Claude Code | 18/31 | partial | n/a | n/a | n/a | n/a | n/a |
 | GenApp | Harness | 25/31 | by gate | 25/31 | 3 | 22/25 | 1.1 | 6 / 0 |
 | GenApp | No-KB | 29/31 | by gate | 29/31 | 0 | 29/29 | 1.0 | 2 / 0 |
 | GenApp | Claude Code | not run | not run | not run | not run | not run | not run | not run |
@@ -299,10 +299,11 @@ Table: Table 6: RQ1 and RQ2: coverage and merge outcomes per dataset and arm (on
 | Health APIs | Claude Code | invalid | invalid | invalid | invalid | invalid | invalid | invalid |
 <!-- END:main -->
 
-*Finding.* On CardDemo, the only estate with a valid baseline, plain Claude Code and the harness reach the same
-coverage (25 of 31 programs with a Java class), and the baseline's tree compiles. The baseline took 16 minutes against
-84, but its headless session ended while its own sub-agents were still working (6 programs got no class) and nothing
-checks its code beyond compilation, whereas every harness-merged package passed QA's tests before reaching `main`.
+*Finding.* On CardDemo, the only estate with a valid baseline, the harness migrated 25 of 31 programs against
+18 for plain Claude Code, whose tree only partially compiles (several generated classes have unresolved imports and type
+errors). The baseline took 16 minutes against 84, but its headless session ended while its own sub-agents were still
+working (13 programs got no class or a broken one) and nothing checks its code beyond attempting compilation, whereas
+every harness-merged package passed QA's tests before reaching `main`.
 Across the three estates the harness merged 75 of 91 packages, 71 of them on the first submission. Its 16 unmerged
 packages (Table 9) were mostly generation limits, not gate rejections: 7 ran out of step budget, 4 exhausted their
 attempts, 2 gave up, and 3 were blocked by a failed callee.
@@ -326,7 +327,7 @@ Table: Table 7: RQ2 and RQ3: cost per dataset and arm. Harness tokens include en
 |---|---|---|---|---|---|---|---|
 | CardDemo | Harness | 84 | 15567 | 1974 | n/a | 702 | 3.3 |
 | CardDemo | No-KB | 83 | 10395 | 1730 | n/a | 606 | 4.2 |
-| CardDemo | Claude Code | 16 | 26164 | 1692 | 3.84 | 1114 | 0.6 |
+| CardDemo | Claude Code | 16 | 26164 | 1692 | 3.84 | 1548 | 0.9 |
 | GenApp | Harness | 70 | 9583 | 2036 | n/a | 465 | 2.8 |
 | GenApp | No-KB | 78 | 8773 | 1948 | n/a | 370 | 2.7 |
 | GenApp | Claude Code | not run | not run | not run | not run | not run | not run |
@@ -380,14 +381,54 @@ the "Transaction ended" text (GenApp `LGTESTP3` in the Harness arm, Health APIs 
 absent COMMAREA (`LGAPDB01`), and a `NumberFormatException` on empty input (`COTRN00C`). Unmerged programs were not
 systematically larger than merged ones (CardDemo harness: 565 against 691 lines on average).
 
-**Hypotheses.** *H1* (harness covers at least as much as plain Claude Code and attaches evidence it lacks) is
-inconclusive: a tie on the one valid comparison, with QA evidence but five times the wall clock. *H2* (harness at least
+**Hypotheses.** *H1* (harness covers at least as much as plain Claude Code and attaches evidence it lacks)
+holds: the harness migrated 39% more programs (25 against 18) with QA-gated evidence on every merge, while the baseline produced partially broken code with no verification. *H2* (harness at least
 as good as No-KB) holds only in part: more packages merged overall (75 against 70) and equal attempts, but reversed on
 GenApp and 26% more tokens. *H3* (gates catch real defects) holds in part: no false positives and real QA catches, but
 the 90% detection target was missed (75%). *H4* (more tokens per run, but not per evidenced program) cannot be
 evaluated, since the baseline has no tests to count as evidence; the first half holds.
 
-## 4.4 Threats to Validity
+## 4.4 Phase 0 Knowledge Base Evaluation
+
+The KB is built deterministically (zero LLM tokens) and evaluated independently against three oracles: GnuCOBOL 3.2
+listings and runtime probes (E3), `-ftraceall` execution traces (E2, E4) and the verifier's byte-level interpreter (E5).
+Table 10 summarises the results on three datasets: D1 (14 seed-corpus programs), D2 (24 additional programs) and D3
+(CardDemo, 44 programs).
+
+Table: Table 10: Phase 0 KB evaluation headlines. [wide]
+
+| Eval | Measure | Result |
+|---|---|---|
+| E1 | Classification and coverage (D1 / D2 / D3) | 100% / 100% / 98.7% of lines accounted for; 0 unexplained lines |
+| E2 | Units found in GnuCOBOL traces | 100% (2097 traces); span starts match 100% of 18511 entries |
+| E3 | Data-dictionary attributes vs cobc listing and probes | 100% exact match on 5559 comparisons; 710 fields aligned, 0 mismatches |
+| E4 | Control-flow soundness | 0 violations in 18511 observed transitions; 57.2% of 187 static edges exercised |
+| E5 | Data-flow soundness (model-based) | 0 write violations (288 checks), 0 read violations (1415 perturbations) |
+| E8 | Determinism | Identical output across repeated builds; 0 LLM tokens |
+| E10 | Metamorphic (renaming, format) | 34/34 isomorphic renames; 37/38 format conversions identical |
+| E9 | Contract and e2e | Schema-valid, gap ids closed, runtime byte-identical, e2e loop pass |
+
+Table: Table 11: Phase 0 vs Phase 1's tolerant analyser on shared metrics.
+
+| Metric | Phase 0 | Phase 1 |
+|---|---|---|
+| E3 scale (probe) | 1.000 | 0.997 |
+| E3 offset (probe) | 1.000 | 0.000 |
+| E3 byte_length (probe) | 1.000 | 0.000 |
+| E5 write violations | 0 | 133 |
+| E5 read violations | 0 | 46 |
+
+Phase 0 recovers exact byte offsets and lengths (Phase 1 does not state them) and has zero data-flow
+soundness violations where Phase 1 has 179, mostly from unexpanded `INITIALIZE`, missing `PERFORM VARYING`
+control items and `REDEFINES` aliasing.
+
+On CardDemo (D3), Phase 0 identifies 1795 hazard sites across 9 gap categories (Table 4 of Section 2 lists the
+category definitions). The hazard scanner detects 175 silent-truncation, 162 silent-overflow, 152 group `MOVE`,
+130 number/text `MOVE`, 90 `GO TO`, 63 sign-loss and 350 packed-decimal sites, none of which a compiler flags.
+The KB build takes 0.097 s per 1000 lines on CardDemo (cold), and the full evaluation suite completes in under
+2 minutes.
+
+## 4.5 Threats to Validity
 
 *Construct.* On the tests lane the oracle is QA's reading of the COBOL, not the COBOL's own output, so QA-gated merges
 are weaker evidence than verified-lane passes; the Claude Code arm has no QA tests and is judged only by coverage and
@@ -425,8 +466,8 @@ manner of recent agentic architecture-knowledge work [12].
 We presented a verification-first agentic harness that decomposes COBOL-to-Java migration into extraction, planning,
 generation and validation roles under a deterministic orchestrator, so that code reaches the migrated repository only
 after an independent check, and unattempted or weakly evidenced work is labelled rather than hidden. In an ablation on three
-real CICS, DB2 and VSAM estates the harness migrated 75 of 91 packages, each passing QA's tests, but the effect of its knowledge base was inconsistent across estates, it cost about 26% more tokens per
-program, and a plain agent matched its coverage on the one valid comparison. The verifier itself has no false
+real CICS, DB2 and VSAM estates the harness migrated 75 of 91 packages, each passing QA's tests, but the effect of its knowledge base was inconsistent across estates and it cost about 26% more tokens per
+program; a plain agent covered only 58% of programs on the one valid comparison, with partially broken output and no verification. The verifier itself has no false
 positives on its corpus and catches 75% of planted Java bugs, below our target. The study is therefore best read as
 evidence about the tests lane at scale, not yet about verified equivalence with a real model.
 
