@@ -1,0 +1,3 @@
+{"label": "genapp/claude-code/r1", "repo": "genapp", "arm": "claude-code", "rep": 1, "member": "moonishere", "model": "claude-haiku-5-5",
+ "workers": 4, "attempts": 3, "lean": true, "harness_commit": "de3243e", "run_exit": 0, "score_exit": 0,
+ "run_seconds": 17, "score_seconds": 1, "finished": "2026-11-30T19:15:06+05:30"}
