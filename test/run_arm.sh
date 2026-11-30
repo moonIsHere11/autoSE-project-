@@ -60,6 +60,8 @@ MID=$(date +%s)
 echo "[$LABEL] run finished, exit $RUNRC after $((MID - START))s; scoring ..."
 sh -c "$SCORECMD" >> "$LOG" 2>&1; SCORERC=$?
 END=$(date +%s)
+STATFLAG=""; [ "$ARM" = claude-code ] && STATFLAG="--build"
+python3 "$HERE/test/stats.py" "$RUN" "$SAVE/stats.json" $STATFLAG >> "$LOG" 2>&1
 
 cp "$RUN/score/score.json" "$SAVE/" 2>/dev/null
 for f in REPORT.md ledger.json claude_result.json claude_time.json; do [ -f "$RUN/$f" ] && cp "$RUN/$f" "$SAVE/"; done
