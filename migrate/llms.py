@@ -10,7 +10,7 @@ Spec strings (`--llm` or config harness.llm):
                         or an `ant auth login` profile). Default model claude-opus-5-5.
     claudecode:<model>  Claude through the local Claude Code CLI (`claude -p`, your claude.ai login; no API key):
                         one headless, tool-less call per harness step, tool calls returned as schema-checked
-                        JSON. Default model claude-haiku-5-5.
+                        JSON. Default model claude-haiku-5-5 at effort low.
     replay:<dir>        deterministic stand-in (migrate.replay) for demos and tests, no network
 """
 from __future__ import annotations
@@ -209,11 +209,12 @@ class ClaudeCodeLLM:
     validated against a schema (`--json-schema`). The harness keeps the loop, the tools and the context."""
 
     def __init__(self, model: str = "claude-haiku-5-5", cli: str = "claude", timeout: int = 600,
-                 retries: int = 3, max_tokens: int | None = None, structured: bool = False):
+                 retries: int = 3, max_tokens: int | None = None, structured: bool = False, effort: str = "low"):
         # structured=True uses --json-schema, which Claude Code implements as an internal tool loop (~3 turns,
         # ~3x the tokens); the default asks for plain JSON and parses it here (1 turn), retrying when malformed.
         self.model, self.cli, self.timeout, self.retries = model, cli, timeout, retries
         self.structured = structured
+        self.effort = effort  # low by default: the study wants the least capable model setting that works
 
     @staticmethod
     def render(messages: list[dict], tools: list[dict] | None) -> tuple[str, str]:
@@ -242,7 +243,7 @@ class ClaudeCodeLLM:
         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
             f.write(system)
             sys_file = f.name
-        cmd = [self.cli, "-p", "--model", self.model, "--tools", "", "--strict-mcp-config",
+        cmd = [self.cli, "-p", "--model", self.model, "--effort", self.effort, "--tools", "", "--strict-mcp-config",
                "--mcp-config", '{"mcpServers":{}}', "--setting-sources", "", "--settings",
                '{"alwaysThinkingEnabled":false}', "--no-session-persistence", "--output-format", "json",
                "--system-prompt-file", sys_file] + (["--json-schema", json.dumps(CC_SCHEMA)] if self.structured else [])
