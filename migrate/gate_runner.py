@@ -36,7 +36,7 @@ def unit_blockers(u: dict) -> list[str]:
     if t0 not in ("PASS", None):
         out.append(f"T0 {t0}")
     t1 = (tiers.get("T1") or {}).get("status")
-    if t1 not in ("PASS", None):
+    if t1 not in ("PASS", None) and "T1 FAIL" not in out:
         out.append(f"T1 {t1}: {(tiers.get('T1') or {}).get('reason') or ''}".strip())
     for r in (u.get("acceptance") or {}).get("reasons", []):
         if not NON_BLOCKING.match(r) and not any(r.startswith(b.split(":")[0]) for b in out):

@@ -195,3 +195,32 @@ class NotesFileTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ClaudeCodeAdapterTests(unittest.TestCase):
+    def test_render_and_parse_with_fake_cli(self):
+        import os
+        import stat
+        from migrate.llms import ClaudeCodeLLM
+        d = Path(tempfile.mkdtemp())
+        fake = d / "claude"
+        fake.write_text("#!/bin/sh\ncat > " + str(d / "prompt.txt") + "\n"
+                        "echo '{\"is_error\": false, \"usage\": {\"input_tokens\": 10, \"cache_read_input_tokens\": 5, "
+                        "\"output_tokens\": 7}, \"structured_output\": {\"content\": \"reading\", \"tool_calls\": "
+                        "[{\"name\": \"read_source\", \"arguments\": {\"path\": \"A.cbl\"}}]}}'\n")
+        fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+        llm = ClaudeCodeLLM(cli=str(fake))
+        msgs = [{"role": "system", "content": "SYS"}, {"role": "user", "content": "the brief"},
+                call("build", {}, 1), {"role": "tool", "tool_call_id": "c1", "content": "exit=0 (build ok)"}]
+        tools = [{"type": "function", "function": {"name": "read_source", "description": "read",
+                                                   "parameters": {"type": "object"}}}]
+        msg, usage = llm.chat(msgs, tools)
+        self.assertEqual(json.loads(msg["tool_calls"][0]["function"]["arguments"]), {"path": "A.cbl"})
+        self.assertEqual(usage, {"prompt_tokens": 15, "completion_tokens": 7})
+        prompt = (d / "prompt.txt").read_text()
+        self.assertIn("the brief", prompt)
+        self.assertIn("-> build({})", prompt)
+        self.assertIn("RESULT of build", prompt)
+        system, _ = ClaudeCodeLLM.render(msgs, tools)
+        self.assertTrue(system.startswith("SYS") and "read_source" in system)
+        os.environ.pop("X", None)

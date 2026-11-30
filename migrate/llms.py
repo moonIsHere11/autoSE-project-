@@ -8,12 +8,17 @@ Spec strings (`--llm` or config harness.llm):
                         + OPENAI_API_KEY; works for OpenRouter, Ollama (/v1), vLLM, Together, ...
     anthropic:<model>   Claude through the official `anthropic` SDK (pip install anthropic; ANTHROPIC_API_KEY
                         or an `ant auth login` profile). Default model claude-opus-5-5.
+    claudecode:<model>  Claude through the local Claude Code CLI (`claude -p`, your claude.ai login; no API key):
+                        one headless, tool-less call per harness step, tool calls returned as schema-checked
+                        JSON. Default model claude-haiku-4-5.
     replay:<dir>        deterministic stand-in (migrate.replay) for demos and tests, no network
 """
 from __future__ import annotations
 
 import json
 import os
+import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -40,6 +45,8 @@ def make_llm(spec, **kw):
         return OpenAICompatLLM(model=model or "gpt-4o-mini", **kw)
     if adapter == "anthropic":
         return AnthropicLLM(model=model or "claude-opus-5-5", **kw)
+    if adapter == "claudecode":
+        return ClaudeCodeLLM(model=model or "claude-haiku-4-5", **kw)
     if adapter == "replay":
         from .replay import ReplayLLM
         return ReplayLLM(model or "demo/replay", **kw)
@@ -162,3 +169,101 @@ class AnthropicLLM:
         elif resp.stop_reason == "max_tokens":
             raise LLMError("response hit max_tokens before a tool call", recoverable=True)
         return msg, {"prompt_tokens": resp.usage.input_tokens, "completion_tokens": resp.usage.output_tokens}
+
+
+CC_SCHEMA = {"type": "object", "required": ["tool_calls"], "properties": {
+    "content": {"type": "string", "description": "one short sentence on what you are doing"},
+    "tool_calls": {"type": "array", "items": {"type": "object", "required": ["name", "arguments"], "properties": {
+        "name": {"type": "string"}, "arguments": {"type": "object"}}}}}}
+CC_PROTOCOL = """
+
+## How to act
+You act only through the tools below. Reply with JSON: {"content": "<one short sentence>", "tool_calls":
+[{"name": "<tool>", "arguments": {...}}]} -- one or more calls, arguments exactly as the tool's JSON schema says.
+The conversation so far (your earlier tool calls and their results) is in the user message.
+
+## Tools
+"""
+
+
+class ClaudeCodeLLM:
+    """The harness's model endpoint served by the local Claude Code CLI in headless mode (`claude -p`), on the
+    user's claude.ai login. Claude Code runs no tools, MCP servers, settings or hooks here (all disabled); every
+    harness step is one stateless call whose prompt is the rendered conversation, and whose answer is JSON
+    validated against a schema (`--json-schema`). The harness keeps the loop, the tools and the context."""
+
+    def __init__(self, model: str = "claude-haiku-4-5", cli: str = "claude", timeout: int = 600,
+                 retries: int = 3, max_tokens: int | None = None):
+        self.model, self.cli, self.timeout, self.retries = model, cli, timeout, retries
+
+    @staticmethod
+    def render(messages: list[dict], tools: list[dict] | None) -> tuple[str, str]:
+        system = messages[0]["content"] if messages and messages[0]["role"] == "system" else ""
+        catalog = "\n".join(f"- {t['function']['name']}: {t['function'].get('description', '')}\n  arguments schema: "
+                            f"{json.dumps(t['function'].get('parameters') or {})}" for t in tools or [])
+        names = {}
+        parts = []
+        for m in messages[1:] if system else messages:
+            if m["role"] == "user":
+                parts.append(f"=== USER ===\n{m['content']}")
+            elif m["role"] == "assistant":
+                calls = m.get("tool_calls") or []
+                for c in calls:
+                    names[c["id"]] = c["function"]["name"]
+                body = (m.get("content") or "").strip()
+                body += "".join(f"\n-> {c['function']['name']}({c['function']['arguments']})" for c in calls)
+                parts.append(f"=== YOU ===\n{body.strip()}")
+            elif m["role"] == "tool":
+                parts.append(f"=== RESULT of {names.get(m.get('tool_call_id'), 'tool')} ===\n{m['content']}")
+        parts.append("=== NOW ===\nGive your next tool call(s) as JSON.")
+        return system + CC_PROTOCOL + catalog, "\n\n".join(parts)
+
+    def chat(self, messages, tools=None):
+        system, prompt = self.render(messages, tools)
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write(system)
+            sys_file = f.name
+        cmd = [self.cli, "-p", "--model", self.model, "--tools", "", "--strict-mcp-config",
+               "--mcp-config", '{"mcpServers":{}}', "--setting-sources", "", "--settings",
+               '{"alwaysThinkingEnabled":false}', "--no-session-persistence", "--output-format", "json",
+               "--system-prompt-file", sys_file, "--json-schema", json.dumps(CC_SCHEMA)]
+        try:
+            for i in range(self.retries + 1):
+                try:
+                    r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=self.timeout)
+                except subprocess.TimeoutExpired:
+                    if i < self.retries:
+                        continue
+                    raise LLMError(f"claude -p timed out after {self.timeout}s")
+                try:
+                    out = json.loads(r.stdout)
+                except ValueError:
+                    if i < self.retries:
+                        time.sleep(5 * (i + 1))
+                        continue
+                    raise LLMError(f"claude -p failed (exit {r.returncode}): {(r.stderr or r.stdout)[-600:]}")
+                if out.get("is_error"):
+                    detail = str(out.get("result") or out.get("api_error_status") or out)[:600]
+                    if i < self.retries and any(k in detail.lower() for k in ("overloaded", "rate", "529", "timeout")):
+                        time.sleep(30 * (i + 1))
+                        continue
+                    raise LLMError(f"claude -p error: {detail}")
+                break
+        finally:
+            os.unlink(sys_file)
+        data = out.get("structured_output")
+        if data is None:
+            try:
+                data = json.loads(out.get("result") or "")
+            except ValueError:
+                raise LLMError("claude -p returned no structured output", recoverable=True)
+        calls = [{"id": f"cc-{time.time_ns()}-{i}", "type": "function",
+                  "function": {"name": c.get("name", ""), "arguments": json.dumps(c.get("arguments") or {})}}
+                 for i, c in enumerate(data.get("tool_calls") or []) if isinstance(c, dict)]
+        msg = {"role": "assistant", "content": data.get("content") or ""}
+        if calls:
+            msg["tool_calls"] = calls
+        u = out.get("usage") or {}
+        usage = {"prompt_tokens": (u.get("input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0)
+                 + (u.get("cache_creation_input_tokens") or 0), "completion_tokens": u.get("output_tokens") or 0}
+        return msg, usage
